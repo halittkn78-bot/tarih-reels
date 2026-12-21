@@ -14,19 +14,45 @@ function strip(html = '') {
  * Wikimedia Commons'ta görsel arar, uygun lisanslı ilk dikey/yeterince büyük görseli indirir.
  * Döndürür: { file, credit } ya da bulunamazsa null
  */
-export async function findImage(query, outBase) {
+async function search(query) {
   const url = new URL('https://commons.wikimedia.org/w/api.php');
   Object.entries({
     action: 'query', format: 'json', generator: 'search', gsrnamespace: '6',
     gsrsearch: `${query} filetype:bitmap`, gsrlimit: '15',
-    prop: 'imageinfo', iiprop: 'url|size|extmetadata|mime', iiurlwidth: '1280',
+    prop: 'imageinfo', iiprop: 'url|size|extmetadata|mime', iiurlwidth: '1280', maxlag: '5',
   }).forEach(([k, v]) => url.searchParams.set(k, v));
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    const res = await fetch(url, { headers: { 'User-Agent': UA, 'Api-User-Agent': UA } });
+    const text = await res.text();
+    let json = null;
+    try { json = JSON.parse(text); } catch { /* HTML hata sayfası */ }
+    if (res.ok && json && !json.error) {
+      return Object.values(json.query?.pages ?? {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
+    }
+    log(`Wikimedia yanıtı (${res.status}, deneme ${attempt}): ${(json?.error?.info ?? text).slice(0, 150)}`);
+    await new Promise((r) => setTimeout(r, 2000 * attempt));
+  }
+  return [];
+}
 
-  const res = await fetch(url, { headers: { 'User-Agent': UA } });
-  if (!res.ok) { log(`Wikimedia arama hatası ${res.status}`); return null; }
-  const pages = Object.values((await res.json()).query?.pages ?? {})
-    .sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
+/**
+ * Wikimedia Commons'ta görsel arar, uygun lisanslı ilk yeterince büyük görseli indirir.
+ * Bulamazsa sorguyu kısaltarak tekrar dener.
+ * Döndürür: { file, credit } ya da bulunamazsa null
+ */
+export async function findImage(query, outBase) {
+  const words = query.split(/\s+/);
+  const tries = [...new Set([query, words.slice(0, 3).join(' '), words.slice(0, 2).join(' ')])];
+  for (const q of tries) {
+    const r = await tryQuery(q, outBase);
+    if (r) return r;
+    await new Promise((res) => setTimeout(res, 800));
+  }
+  return null;
+}
 
+async function tryQuery(query, outBase) {
+  const pages = await search(query);
   const skipped = [];
   for (const p of pages) {
     const info = p.imageinfo?.[0];
