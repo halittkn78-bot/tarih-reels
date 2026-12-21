@@ -71,7 +71,7 @@ imageQuery, Wikimedia Commons'ta arama yapmak için İNGİLİZCE, 2-4 kelimelik,
 JSON:
 {
   "title": "video başlığı",
-  "caption": "Instagram açıklaması: ilk satır merak uyandıran tek cümle; ardından 1-2 cümle; sonra izleyiciye yorumlarda cevaplayacağı bir soru; sonra \"Bunu bilmeyen bir arkadaşına gönder 📩\"; en sonda konuyla ilgili 5-8 Türkçe hashtag (#tarih dahil)",
+  "caption": "Instagram açıklaması: ilk satır merak uyandıran tek cümle; ardından 1-2 cümle; sonra izleyiciye yorumlarda cevaplayacağı bir soru; sonra \"Bunu bilmeyen bir arkadaşına gönder 📩\"; en sonda TAM OLARAK 5 hashtag (Instagram en fazla 5'e izin veriyor): #tarih, #tarihinarkasi, ve videonun konusuna özel 3 Türkçe hashtag (kişi, yer ya da olay adı, örn. #pirireis #osmanlı)",
   "scenes": [
     {"type": "hook|date|image|fact|quote|outro", "narration": "seslendirilecek metin", "heading": "ekranda büyük yazı, en fazla 6 kelime", "sub": "isteğe bağlı küçük yazı", "year": "isteğe bağlı", "imageQuery": "zorunlu, İngilizce"}
   ],
