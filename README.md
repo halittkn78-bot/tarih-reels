@@ -82,7 +82,7 @@ Bir sorun olursa "⚠️ video üretilemedi" konulu bir e-posta gelir. E-posta h
 |---|---|
 | Durdurmak | Actions → Tarih videosu üret → `...` → **Disable workflow** |
 | Saatleri değiştirmek | `.github/workflows/video.yml` içindeki `cron` satırları (saatler UTC, Türkiye'den 3 saat geri) |
-| Sesi değiştirmek | Settings → Secrets and variables → Actions → **Variables** → `PIPER_VOICE` = `tr_TR-fettah-medium` veya `tr_TR-dfki-medium` |
+| Sesi değiştirmek | Settings → Secrets and variables → Actions → **Variables** → (şu an tek Türkçe Piper sesi `tr_TR-dfki-medium`; daha doğal ses için README'deki Google seçeneğine bakın) |
 | Daha dikkatli doğrulama | Aynı yerde `FACTCHECK_MODEL` = `opus` (daha çok Pro kotası harcar) |
 | Görünüm | `remotion/HistoryShort.jsx`: renkler, yazı tipleri, animasyonlar |
 

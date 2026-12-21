@@ -23,7 +23,7 @@ jobs:
       GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
       TTS_PROVIDER: piper
-      PIPER_VOICE: ${{ vars.PIPER_VOICE || 'tr_TR-fahrettin-medium' }}
+      PIPER_VOICE: ${{ vars.PIPER_VOICE || 'tr_TR-dfki-medium' }}
       PIPER_DATA_DIR: voices
       SCRIPT_MODEL: ${{ vars.SCRIPT_MODEL || 'sonnet' }}
       FACTCHECK_MODEL: ${{ vars.FACTCHECK_MODEL || 'sonnet' }}

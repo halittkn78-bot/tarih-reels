@@ -14,7 +14,7 @@ export async function synthesize(text, outFile) {
 
 /** Piper: bilgisayarınızda çalışan, tamamen ücretsiz ve çevrimdışı ses motoru. */
 function piper(text, outFile) {
-  const voice = env('PIPER_VOICE', 'tr_TR-fahrettin-medium');
+  const voice = env('PIPER_VOICE', 'tr_TR-dfki-medium');
   const python = env('PYTHON_CMD', process.platform === 'win32' ? 'python' : 'python3');
   const rate = Number(env('TTS_SPEAKING_RATE', '1.08'));
   const args = ['-m', 'piper', '-m', voice, '--data-dir', env('PIPER_DATA_DIR', 'voices'),
