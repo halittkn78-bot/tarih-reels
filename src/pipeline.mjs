@@ -63,7 +63,8 @@ export async function produceOne() {
       }
     });
 
-    const props = { title: script.title, scenes };
+    const handle = (process.env.INSTAGRAM_HANDLE || '').replace(/^@/, '');
+    const props = { title: script.title, scenes, handle };
     fs.writeFileSync(path.join(dir, 'props.json'), JSON.stringify(props, null, 2));
     log('Video oluşturuluyor...');
     await renderVideo(dir, props);
@@ -72,7 +73,7 @@ export async function produceOne() {
     Object.assign(meta, {
       status: 'pending',
       title: script.title,
-      caption: `${script.caption}${creditText}`,
+      caption: `${script.caption}${handle ? `\n\nDaha fazlası için @${handle} takip et 📜` : ''}${creditText}`,
       sources: script.sources ?? [],
       narration: scenes.map((s) => s.narration).join(' '),
       seconds: Math.round(scenes.reduce((a, s) => a + s.frames, 0) / FPS),

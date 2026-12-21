@@ -13,7 +13,7 @@ const GOLD = '#E3B45A';
 const INK = '#120E0A';
 const PAPER = '#F4EBDD';
 
-export const HistoryShort = ({ scenes, title }) => {
+export const HistoryShort = ({ scenes, title, handle }) => {
   const { durationInFrames } = useVideoConfig();
   const frame = useCurrentFrame();
   let from = 0;
@@ -22,7 +22,7 @@ export const HistoryShort = ({ scenes, title }) => {
       {scenes.map((s, i) => {
         const seq = (
           <Sequence key={i} from={from} durationInFrames={s.frames}>
-            <Scene scene={s} index={i} total={scenes.length} title={title} />
+            <Scene scene={s} index={i} total={scenes.length} title={title} handle={handle} />
             {s.audio ? <Audio src={staticFile(s.audio)} /> : null}
           </Sequence>
         );
@@ -39,7 +39,7 @@ export const HistoryShort = ({ scenes, title }) => {
   );
 };
 
-const Scene = ({ scene, index, total, title }) => {
+const Scene = ({ scene, index, total, title, handle }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const fadeIn = interpolate(frame, [0, 8], [0, 1], { extrapolateRight: 'clamp' });
@@ -54,7 +54,7 @@ const Scene = ({ scene, index, total, title }) => {
         {scene.type === 'fact' && <Fact scene={scene} pop={pop} />}
         {scene.type === 'quote' && <Quote scene={scene} pop={pop} />}
         {scene.type === 'image' && scene.heading && <ImageTitle scene={scene} pop={pop} />}
-        {scene.type === 'outro' && <Outro scene={scene} pop={pop} title={title} />}
+        {scene.type === 'outro' && <Outro scene={scene} pop={pop} title={title} handle={handle} />}
       </AbsoluteFill>
       <Captions text={scene.narration} frames={durationInFrames} />
       {scene.credit ? (
@@ -160,13 +160,14 @@ const ImageTitle = ({ scene, pop }) => (
   </div>
 );
 
-const Outro = ({ scene, pop }) => (
+const Outro = ({ scene, pop, handle }) => (
   <div style={{ marginTop: 260, textAlign: 'center', transform: `scale(${0.9 + pop * 0.1})`, opacity: pop }}>
     <div style={heading(90)}>{scene.heading || 'Tarihten bir sayfa daha'}</div>
     <div style={{
       display: 'inline-block', marginTop: 60, padding: '24px 56px', borderRadius: 60,
       background: GOLD, color: INK, fontFamily: SANS, fontWeight: 800, fontSize: 44,
     }}>Takip et, devamı gelsin</div>
+    {handle ? <div style={{ ...sub, marginTop: 28, color: PAPER, fontWeight: 800 }}>@{handle}</div> : null}
   </div>
 );
 
