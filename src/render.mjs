@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { bundle } from '@remotion/bundler';
-import { renderMedia, selectComposition } from '@remotion/renderer';
+import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import { ROOT } from './lib.mjs';
 
 /** jobDir içindeki ses ve görselleri kullanarak video.mp4 üretir. */
@@ -20,6 +20,17 @@ export async function renderVideo(jobDir, props) {
     outputLocation,
     inputProps: props,
     concurrency: 2,
+  });
+
+  // Reels kapak görseli
+  const coverProps = {
+    title: props.title, coverTitle: props.coverTitle, handle: props.handle,
+    image: props.scenes.find((s) => s.image)?.image,
+  };
+  const cover = await selectComposition({ serveUrl, id: 'Cover', inputProps: coverProps });
+  await renderStill({
+    composition: cover, serveUrl, inputProps: coverProps,
+    output: path.join(jobDir, 'kapak.jpg'), imageFormat: 'jpeg', jpegQuality: 92,
   });
   return outputLocation;
 }

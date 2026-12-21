@@ -33,12 +33,13 @@ const esc = (s = '') => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<':
 /** Hazır videoyu, açıklamayı ve editör notlarını kendinize e-postayla gönderir. */
 export async function sendJob(meta, videoFile) {
   const file = fitForEmail(videoFile, meta.seconds);
+  const coverFile = path.join(path.dirname(videoFile), 'kapak.jpg');
   const conf = { yuksek: '🟢 yüksek', orta: '🟡 orta', dusuk: '🔴 düşük' }[meta.factCheck?.confidence] ?? '❔';
   const notes = meta.factCheck?.notes ?? [];
   const html = `
     <h2>🎬 ${esc(meta.title)}</h2>
     <p>⏱ ${meta.seconds} sn · Doğruluk: ${conf}</p>
-    <p>Video ekte. Telefona indirip Instagram'da Reels olarak paylaşabilirsiniz.</p>
+    <p>Video ve kapak görseli ekte. Reels yüklerken <b>Kapağı düzenle → Film rulosundan ekle</b> ile kapak görselini seçin.</p>
     <h3>Açıklama (kopyalayın)</h3>
     <pre style="white-space:pre-wrap;font-family:inherit;background:#f4f1ea;padding:12px;border-radius:8px">${esc(meta.caption)}</pre>
     ${notes.length ? `<h3>📝 Editör notları (paylaşmadan önce göz atın)</h3><ul>${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
@@ -50,7 +51,10 @@ export async function sendJob(meta, videoFile) {
     subject: `🎬 Yeni video: ${meta.title}`,
     html,
     text: `${meta.title}\n\n${meta.caption}\n\nEditör notları:\n${notes.map((n) => `- ${n}`).join('\n')}`,
-    attachments: [{ filename: `${meta.id}.mp4`, path: file, contentType: 'video/mp4' }],
+    attachments: [
+      { filename: `${meta.id}.mp4`, path: file, contentType: 'video/mp4' },
+      ...(fs.existsSync(coverFile) ? [{ filename: `${meta.id}-kapak.jpg`, path: coverFile, contentType: 'image/jpeg' }] : []),
+    ],
   });
 }
 

@@ -213,3 +213,33 @@ const Grain = () => (
     background: 'repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px)',
   }} />
 );
+
+/**
+ * Reels kapak görseli (1080x1920). Profil ızgarası ortadaki 1080x1440 alanı gösterdiği için
+ * tüm yazılar o alanın içinde tutulur.
+ */
+export const Cover = ({ coverTitle, title, image, handle }) => {
+  const text = coverTitle || title;
+  return (
+    <AbsoluteFill style={{ backgroundColor: INK }}>
+      {image ? (
+        <Img src={staticFile(image)} style={{
+          width: '100%', height: '100%', objectFit: 'cover',
+          filter: 'sepia(0.35) contrast(1.08) brightness(0.8)',
+        }} />
+      ) : null}
+      <AbsoluteFill style={{
+        background: 'linear-gradient(180deg, rgba(18,14,10,0.35) 0%, rgba(18,14,10,0.15) 30%, rgba(18,14,10,0.75) 60%, rgba(18,14,10,0.95) 100%)',
+      }} />
+      <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', padding: '0 80px 330px' }}>
+        <div style={{
+          fontFamily: SANS, fontWeight: 800, fontSize: 34, letterSpacing: 8, color: GOLD,
+          textShadow: SHADOW, marginBottom: 24, paddingLeft: 8,
+        }}>TARİHİN ARKASI</div>
+        <div style={{ ...heading(118), textShadow: SHADOW }}>{text}</div>
+        <div style={{ width: 160, height: 8, background: GOLD, marginTop: 40 }} />
+        {handle ? <div style={{ ...sub, marginTop: 28, fontWeight: 800 }}>@{handle}</div> : null}
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};

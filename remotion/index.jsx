@@ -1,6 +1,6 @@
 import React from 'react';
-import { Composition, registerRoot } from 'remotion';
-import { HistoryShort } from './HistoryShort.jsx';
+import { Composition, Still, registerRoot } from 'remotion';
+import { HistoryShort, Cover } from './HistoryShort.jsx';
 
 export const FPS = 30;
 
@@ -16,6 +16,14 @@ const demo = {
 };
 
 const Root = () => (
+  <>
+  <Still
+    id="Cover"
+    component={Cover}
+    width={1080}
+    height={1920}
+    defaultProps={{ title: demo.title, coverTitle: 'Gemiler karadan nasıl yürüdü?', handle: 'tarihinarkasii' }}
+  />
   <Composition
     id="HistoryShort"
     component={HistoryShort}
@@ -28,6 +36,7 @@ const Root = () => (
       durationInFrames: Math.max(1, props.scenes.reduce((a, s) => a + s.frames, 0)),
     })}
   />
+  </>
 );
 
 registerRoot(Root);

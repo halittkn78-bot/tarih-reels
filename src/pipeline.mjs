@@ -65,7 +65,7 @@ export async function produceOne() {
     });
 
     const handle = (process.env.INSTAGRAM_HANDLE || '').replace(/^@/, '');
-    const props = { title: script.title, scenes, handle };
+    const props = { title: script.title, coverTitle: script.coverTitle, scenes, handle };
     fs.writeFileSync(path.join(dir, 'props.json'), JSON.stringify(props, null, 2));
     log('Video oluşturuluyor...');
     await renderVideo(dir, props);
