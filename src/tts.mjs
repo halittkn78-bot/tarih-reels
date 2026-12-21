@@ -77,7 +77,7 @@ export function wavDuration(buf) {
  */
 export async function geminiNarration(text, outFile) {
   const key = env('GEMINI_API_KEY');
-  const voice = env('GEMINI_VOICE', 'Fenrir');
+  const voice = env('GEMINI_VOICE', 'Puck');
   const models = env('GEMINI_TTS_MODELS', 'gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts').split(',');
   const prompt = `Read the following Turkish text aloud in Turkish as an energetic, gripping documentary narrator for a viral short video: fast pace, confident, dramatic emphasis on surprising facts, short pauses between paragraphs, never monotone. Only read the Turkish text, nothing else.\n\n${text}`;
   let lastErr;
