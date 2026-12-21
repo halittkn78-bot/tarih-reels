@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { OUTPUT_DIR, log, saveMeta, slugify } from './lib.mjs';
 import { pickTopic, writeScript, factCheck, rememberTopic } from './writer.mjs';
 import { synthesize } from './tts.mjs';
-import { findImage } from './images.mjs';
+import { findImage, startImageBudget } from './images.mjs';
 import { renderVideo } from './render.mjs';
 import { FPS } from './constants.mjs';
 
@@ -30,6 +30,7 @@ export async function produceOne() {
     rememberTopic(script.title || idea.title);
 
     const scenes = [];
+    startImageBudget(8);
     const credits = [];
     for (const [i, s] of script.scenes.entries()) {
       const scene = { ...s };

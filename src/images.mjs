@@ -14,6 +14,10 @@ function strip(html = '') {
  * Wikimedia Commons'ta görsel arar, uygun lisanslı ilk dikey/yeterince büyük görseli indirir.
  * Döndürür: { file, credit } ya da bulunamazsa null
  */
+// Bir videonun tüm görsel aramaları için toplam süre sınırı (Wikimedia meşgulken saatlerce beklemesin)
+let deadline = Infinity;
+export function startImageBudget(minutes) { deadline = Date.now() + minutes * 60_000; }
+
 async function search(query) {
   const url = new URL('https://commons.wikimedia.org/w/api.php');
   Object.entries({
@@ -21,7 +25,8 @@ async function search(query) {
     gsrsearch: `${query} filetype:bitmap`, gsrlimit: '15',
     prop: 'imageinfo', iiprop: 'url|size|extmetadata|mime', iiurlwidth: '1280', maxlag: '5',
   }).forEach(([k, v]) => url.searchParams.set(k, v));
-  for (let attempt = 1; attempt <= 8; attempt++) {
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    if (Date.now() > deadline) return [];
     const res = await fetch(url, { headers: { 'User-Agent': UA, 'Api-User-Agent': UA } });
     const text = await res.text();
     let json = null;
@@ -44,6 +49,7 @@ export async function findImage(query, outBase) {
   const words = query.split(/\s+/);
   const tries = [...new Set([query, words.slice(0, 3).join(' '), words.slice(0, 2).join(' ')])];
   for (const q of tries) {
+    if (Date.now() > deadline) { log(`Görsel süresi doldu, "${query}" atlandı`); return null; }
     const r = await tryQuery(q, outBase);
     if (r) return r;
     await new Promise((res) => setTimeout(res, 800));
