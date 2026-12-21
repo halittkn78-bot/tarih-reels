@@ -1,0 +1,90 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { log, saveMeta } from '../src/lib.mjs';
+import { synthesize, geminiNarration } from '../src/tts.mjs';
+import { findImage, startImageBudget } from '../src/images.mjs';
+import { renderVideo } from '../src/render.mjs';
+import { FPS } from '../src/constants.mjs';
+
+/** Hazır senaryodan ses, görsel ve video üretir (tarih sistemindeki adımların aynısı). */
+export async function buildFromScript(script, dir, meta) {
+  // Önce Gemini ile tek parça, enerjik anlatım dene; olmazsa sahne sahne Piper
+  let fullAudio = null;
+  if (process.env.GEMINI_API_KEY) {
+    try {
+      const seconds = await geminiNarration(script.scenes.map((s) => s.narration).join('\n\n'), path.join(dir, 'anlatim.wav'));
+      fullAudio = { file: 'anlatim.wav', seconds };
+      log(`Gemini seslendirmesi hazır (${seconds.toFixed(1)} sn)`);
+    } catch (e) {
+      log(`Gemini seslendirmesi olmadı, Piper kullanılıyor: ${e.message}`);
+    }
+  }
+
+  const scenes = [];
+  startImageBudget(8);
+  const credits = [];
+  for (const [i, s] of script.scenes.entries()) {
+    const scene = { ...s };
+    if (!fullAudio) {
+      const seconds = await synthesize(s.narration, path.join(dir, `scene-${i}.wav`));
+      scene.audio = `scene-${i}.wav`;
+      scene.frames = Math.ceil((seconds + 0.3) * FPS);
+    }
+
+    if (s.imageQuery) {
+      const img = await findImage(s.imageQuery, path.join(dir, `image-${i}`)).catch((e) => {
+        log(`Görsel hatası: ${e.message}`);
+        return null;
+      });
+      if (img) {
+        scene.image = path.basename(img.file);
+        scene.credit = img.credit;
+        credits.push(img.credit);
+      } else {
+        log(`"${s.imageQuery}" için uygun lisanslı görsel bulunamadı, görselsiz devam`);
+      }
+    }
+    scenes.push(scene);
+  }
+
+  // Tek parça seste sahne sürelerini metin uzunluğuna göre paylaştır
+  if (fullAudio) {
+    const total = scenes.reduce((a, s) => a + s.narration.length, 0);
+    const totalFrames = Math.ceil((fullAudio.seconds + 0.6) * FPS);
+    let used = 0;
+    scenes.forEach((s, i) => {
+      s.frames = i === scenes.length - 1
+        ? totalFrames - used
+        : Math.max(30, Math.round((s.narration.length / total) * totalFrames));
+      used += s.frames;
+    });
+  }
+
+  // Görseli bulunamayan sahnelere, videoda bulunan diğer görselleri sırayla ver
+  const found = scenes.filter((s) => s.image);
+  if (!found.length) throw new Error('Bu konu için hiç görsel bulunamadı; video boş görüneceği için gönderilmedi.');
+  scenes.forEach((s, i) => {
+    if (!s.image) {
+      const pick = found[i % found.length];
+      Object.assign(s, { image: pick.image, credit: pick.credit });
+    }
+  });
+
+  const handle = (process.env.VIRAL_INSTAGRAM_HANDLE || '').replace(/^@/, '');
+  const props = { title: script.title, coverTitle: script.coverTitle, scenes, handle, audio: fullAudio?.file, brand: process.env.VIRAL_BRAND || '' };
+  fs.writeFileSync(path.join(dir, 'props.json'), JSON.stringify(props, null, 2));
+  log('Video oluşturuluyor...');
+  await renderVideo(dir, props);
+
+  const creditText = credits.length ? `\n\nGörseller: ${[...new Set(credits)].join(' | ')}` : '';
+  Object.assign(meta, {
+    status: 'pending',
+    title: script.title,
+    caption: `${script.caption}${handle ? `\n\nDaha fazlası için @${handle} takip et` : ''}${creditText}`,
+    sources: script.sources ?? [],
+    narration: scenes.map((s) => s.narration).join(' '),
+    seconds: Math.round(scenes.reduce((a, s) => a + s.frames, 0) / FPS),
+  });
+  saveMeta(meta);
+  return meta;
+}

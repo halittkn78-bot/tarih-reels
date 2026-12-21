@@ -1,0 +1,89 @@
+name: Viral video üret
+
+on:
+  schedule:
+    # 10:17 UTC = Türkiye saatiyle 13:17
+    - cron: '17 10 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: video
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_VOICE: ${{ vars.VIRAL_VOICE || 'Puck' }}
+      GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      VIRAL_INSTAGRAM_HANDLE: ${{ vars.VIRAL_INSTAGRAM_HANDLE }}
+      VIRAL_BRAND: ${{ vars.VIRAL_BRAND }}
+      TTS_PROVIDER: piper
+      PIPER_VOICE: tr_TR-dfki-medium
+      PIPER_DATA_DIR: voices
+      SCRIPT_MODEL: sonnet
+      FACTCHECK_MODEL: sonnet
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sistem kütüphaneleri
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 \
+            libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 \
+            libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2 fonts-noto-core ffmpeg
+
+      - name: Paketler
+        run: |
+          npm install --no-audit --no-fund
+          npx remotion browser ensure
+          npm install -g @anthropic-ai/claude-code
+          pip install piper-tts
+
+      - name: Yedek ses (önbellekli)
+        uses: actions/cache@v4
+        with:
+          path: voices
+          key: piper-tr_TR-dfki-medium
+
+      - name: Yedek sesi indir
+        run: |
+          mkdir -p voices
+          if ! ls voices/${PIPER_VOICE}.onnx >/dev/null 2>&1; then
+            cd voices && python -m piper.download_voices "$PIPER_VOICE"
+          fi
+
+      - name: Viral video üret ve e-postayla gönder
+        run: node viral/run.mjs
+
+      - name: Videoyu yedek olarak sakla (7 gün)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: viral-video
+          path: output/viral-*/video.mp4
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Analizleri ve kullanımı kaydet
+        if: always()
+        run: |
+          git config user.name "tarih-reels-bot"
+          git config user.email "tarih-reels-bot@users.noreply.github.com"
+          git add viral/data
+          git diff --cached --quiet || (git commit -m "Viral: analiz ve kullanım güncellendi" && git pull --rebase -q && git push)

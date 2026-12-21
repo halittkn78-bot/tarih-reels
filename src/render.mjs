@@ -24,7 +24,7 @@ export async function renderVideo(jobDir, props) {
 
   // Reels kapak görseli
   const coverProps = {
-    title: props.title, coverTitle: props.coverTitle, handle: props.handle,
+    title: props.title, coverTitle: props.coverTitle, handle: props.handle, brand: props.brand,
     image: props.scenes.find((s) => s.image)?.image,
   };
   const cover = await selectComposition({ serveUrl, id: 'Cover', inputProps: coverProps });

@@ -219,8 +219,9 @@ const Grain = () => (
  * Reels kapak görseli (1080x1920). Profil ızgarası ortadaki 1080x1440 alanı gösterdiği için
  * tüm yazılar o alanın içinde tutulur.
  */
-export const Cover = ({ coverTitle, title, image, handle }) => {
+export const Cover = ({ coverTitle, title, image, handle, brand }) => {
   const text = coverTitle || title;
+  const label = brand === undefined ? 'TARİHİN ARKASI' : brand;
   return (
     <AbsoluteFill style={{ backgroundColor: INK }}>
       {image ? (
@@ -233,10 +234,10 @@ export const Cover = ({ coverTitle, title, image, handle }) => {
         background: 'linear-gradient(180deg, rgba(18,14,10,0.35) 0%, rgba(18,14,10,0.15) 30%, rgba(18,14,10,0.75) 60%, rgba(18,14,10,0.95) 100%)',
       }} />
       <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', padding: '0 80px 330px' }}>
-        <div style={{
+        {label ? <div style={{
           fontFamily: SANS, fontWeight: 800, fontSize: 34, letterSpacing: 8, color: GOLD,
           textShadow: SHADOW, marginBottom: 24, paddingLeft: 8,
-        }}>TARİHİN ARKASI</div>
+        }}>{label}</div> : null}
         <div style={{ ...heading(118), textShadow: SHADOW }}>{text}</div>
         <div style={{ width: 160, height: 8, background: GOLD, marginTop: 40 }} />
         {handle ? <div style={{ ...sub, marginTop: 28, fontWeight: 800 }}>@{handle}</div> : null}

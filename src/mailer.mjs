@@ -43,12 +43,13 @@ export async function sendJob(meta, videoFile) {
     <h3>Açıklama (kopyalayın)</h3>
     <pre style="white-space:pre-wrap;font-family:inherit;background:#f4f1ea;padding:12px;border-radius:8px">${esc(meta.caption)}</pre>
     ${notes.length ? `<h3>📝 Editör notları (paylaşmadan önce göz atın)</h3><ul>${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+    ${meta.styleNote ? `<h3>🎯 Referans videonun tarzı</h3>${meta.styleNote}` : ''}
     ${meta.sources?.length ? `<h3>📚 Kaynaklar</h3><ul>${meta.sources.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}`;
 
   await transport().sendMail({
-    from: `Tarih Reels <${env('GMAIL_ADDRESS')}>`,
+    from: `${meta.sender ?? 'Tarih Reels'} <${env('GMAIL_ADDRESS')}>`,
     to: env('GMAIL_TO', env('GMAIL_ADDRESS')),
-    subject: `🎬 Yeni video: ${meta.title}`,
+    subject: `${meta.subjectPrefix ?? '🎬 Yeni video'}: ${meta.title}`,
     html,
     text: `${meta.title}\n\n${meta.caption}\n\nEditör notları:\n${notes.map((n) => `- ${n}`).join('\n')}`,
     attachments: [
@@ -58,11 +59,11 @@ export async function sendJob(meta, videoFile) {
   });
 }
 
-export async function sendError(message) {
+export async function sendError(message, sender = 'Tarih Reels') {
   await transport().sendMail({
-    from: `Tarih Reels <${env('GMAIL_ADDRESS')}>`,
+    from: `${sender} <${env('GMAIL_ADDRESS')}>`,
     to: env('GMAIL_TO', env('GMAIL_ADDRESS')),
-    subject: '⚠️ Tarih Reels: video üretilemedi',
+    subject: `⚠️ ${sender}: video üretilemedi`,
     text: message,
   });
 }
