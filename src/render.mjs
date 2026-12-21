@@ -1,0 +1,25 @@
+import path from 'node:path';
+import { bundle } from '@remotion/bundler';
+import { renderMedia, selectComposition } from '@remotion/renderer';
+import { ROOT } from './lib.mjs';
+
+/** jobDir içindeki ses ve görselleri kullanarak video.mp4 üretir. */
+export async function renderVideo(jobDir, props) {
+  const serveUrl = await bundle({
+    entryPoint: path.join(ROOT, 'remotion', 'index.jsx'),
+    publicDir: jobDir, // staticFile('scene-0.wav') bu klasörden okunur
+  });
+  const composition = await selectComposition({ serveUrl, id: 'HistoryShort', inputProps: props });
+  const outputLocation = path.join(jobDir, 'video.mp4');
+  await renderMedia({
+    composition,
+    serveUrl,
+    codec: 'h264',
+    audioCodec: 'aac',
+    crf: 20,
+    outputLocation,
+    inputProps: props,
+    concurrency: 2,
+  });
+  return outputLocation;
+}
