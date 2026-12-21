@@ -139,9 +139,11 @@ const DateBlock = ({ scene, pop }) => {
 
 const Fact = ({ scene, pop }) => (
   <div style={{ marginTop: 200, transform: `translateY(${(1 - pop) * 80}px)`, opacity: pop }}>
-    <div style={{ fontFamily: SANS, fontWeight: 800, color: GOLD, fontSize: 34, letterSpacing: 6, textAlign: 'center', marginBottom: 24, textShadow: SHADOW }}>
-      BUNU BİLİYOR MUYDUNUZ?
-    </div>
+    {(scene.label ?? 'BUNU BİLİYOR MUYDUNUZ?') ? (
+      <div style={{ fontFamily: SANS, fontWeight: 800, color: GOLD, fontSize: 34, letterSpacing: 6, textAlign: 'center', marginBottom: 24, textShadow: SHADOW }}>
+        {scene.label ?? 'BUNU BİLİYOR MUYDUNUZ?'}
+      </div>
+    ) : null}
     <div style={{ ...heading(84), textShadow: SHADOW }}>{scene.heading}</div>
     <div style={{ width: 120 * pop, height: 6, background: GOLD, margin: '36px auto 0' }} />
   </div>

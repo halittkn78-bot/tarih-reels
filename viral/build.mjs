@@ -24,7 +24,8 @@ export async function buildFromScript(script, dir, meta) {
   startImageBudget(8);
   const credits = [];
   for (const [i, s] of script.scenes.entries()) {
-    const scene = { ...s };
+    // Viral videolarda tarihe özel "Bunu biliyor muydunuz?" etiketi çıkmasın (senaryo kendi etiketini verebilir)
+    const scene = { label: '', ...s };
     if (!fullAudio) {
       const seconds = await synthesize(s.narration, path.join(dir, `scene-${i}.wav`));
       scene.audio = `scene-${i}.wav`;
