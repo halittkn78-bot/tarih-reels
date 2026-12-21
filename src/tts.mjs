@@ -69,3 +69,57 @@ export function wavDuration(buf) {
   }
   throw new Error('WAV verisi okunamadı');
 }
+
+/**
+ * Gemini ile tüm anlatımı tek seferde, enerjik bir belgesel anlatıcısı sesiyle seslendirir.
+ * Google AI Studio'nun ücretsiz anahtarıyla çalışır (kart gerekmez). Tek istek, ücretsiz günlük
+ * kotayı korur. Döndürür: süre (saniye). Hata olursa çağıran taraf Piper'a döner.
+ */
+export async function geminiNarration(text, outFile) {
+  const key = env('GEMINI_API_KEY');
+  const voice = env('GEMINI_VOICE', 'Fenrir');
+  const models = env('GEMINI_TTS_MODELS', 'gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts').split(',');
+  const prompt = `Read the following Turkish text aloud in Turkish as an energetic, gripping documentary narrator for a viral short video: fast pace, confident, dramatic emphasis on surprising facts, short pauses between paragraphs, never monotone. Only read the Turkish text, nothing else.\n\n${text}`;
+  let lastErr;
+  for (const model of models) {
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model.trim()}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } },
+          },
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(`${model}: ${res.status} ${json.error?.message ?? ''}`.slice(0, 300));
+      const part = json.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
+      if (!part) throw new Error(`${model}: yanıtta ses yok`);
+      let buf = Buffer.from(part.inlineData.data, 'base64');
+      if (buf.toString('ascii', 0, 4) !== 'RIFF') buf = pcmToWav(buf, rateOf(part.inlineData.mimeType));
+      fs.writeFileSync(outFile, buf);
+      return wavDuration(buf);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr;
+}
+
+function rateOf(mime = '') {
+  const m = mime.match(/rate=(\d+)/);
+  return m ? Number(m[1]) : 24000;
+}
+
+/** Başlıksız 16 bit mono PCM'i WAV dosyasına çevirir. */
+function pcmToWav(pcm, rate) {
+  const h = Buffer.alloc(44);
+  h.write('RIFF', 0); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVE', 8);
+  h.write('fmt ', 12); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22);
+  h.writeUInt32LE(rate, 24); h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34);
+  h.write('data', 36); h.writeUInt32LE(pcm.length, 40);
+  return Buffer.concat([h, pcm]);
+}

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { OUTPUT_DIR, log, saveMeta, slugify } from './lib.mjs';
 import { pickTopic, writeScript, factCheck, rememberTopic } from './writer.mjs';
-import { synthesize } from './tts.mjs';
+import { synthesize, geminiNarration } from './tts.mjs';
 import { findImage, startImageBudget } from './images.mjs';
 import { renderVideo } from './render.mjs';
 import { FPS } from './constants.mjs';
@@ -29,14 +29,28 @@ export async function produceOne() {
     meta.factCheck = { confidence: checked.confidence, notes: checked.notes ?? [] };
     rememberTopic(script.title || idea.title);
 
+    // Önce Gemini ile tek parça, enerjik anlatım dene; olmazsa sahne sahne Piper
+    let fullAudio = null;
+    if (process.env.GEMINI_API_KEY) {
+      try {
+        const seconds = await geminiNarration(script.scenes.map((s) => s.narration).join('\n\n'), path.join(dir, 'anlatim.wav'));
+        fullAudio = { file: 'anlatim.wav', seconds };
+        log(`Gemini seslendirmesi hazır (${seconds.toFixed(1)} sn)`);
+      } catch (e) {
+        log(`Gemini seslendirmesi olmadı, Piper kullanılıyor: ${e.message}`);
+      }
+    }
+
     const scenes = [];
     startImageBudget(8);
     const credits = [];
     for (const [i, s] of script.scenes.entries()) {
       const scene = { ...s };
-      const seconds = await synthesize(s.narration, path.join(dir, `scene-${i}.wav`));
-      scene.audio = `scene-${i}.wav`;
-      scene.frames = Math.ceil((seconds + 0.3) * FPS);
+      if (!fullAudio) {
+        const seconds = await synthesize(s.narration, path.join(dir, `scene-${i}.wav`));
+        scene.audio = `scene-${i}.wav`;
+        scene.frames = Math.ceil((seconds + 0.3) * FPS);
+      }
 
       if (s.imageQuery) {
         const img = await findImage(s.imageQuery, path.join(dir, `image-${i}`)).catch((e) => {
@@ -54,6 +68,19 @@ export async function produceOne() {
       scenes.push(scene);
     }
 
+    // Tek parça seste sahne sürelerini metin uzunluğuna göre paylaştır
+    if (fullAudio) {
+      const total = scenes.reduce((a, s) => a + s.narration.length, 0);
+      const totalFrames = Math.ceil((fullAudio.seconds + 0.6) * FPS);
+      let used = 0;
+      scenes.forEach((s, i) => {
+        s.frames = i === scenes.length - 1
+          ? totalFrames - used
+          : Math.max(30, Math.round((s.narration.length / total) * totalFrames));
+        used += s.frames;
+      });
+    }
+
     // Görseli bulunamayan sahnelere, videoda bulunan diğer görselleri sırayla ver
     const found = scenes.filter((s) => s.image);
     if (!found.length) throw new Error('Bu konu için hiç görsel bulunamadı; video boş görüneceği için gönderilmedi.');
@@ -65,7 +92,7 @@ export async function produceOne() {
     });
 
     const handle = (process.env.INSTAGRAM_HANDLE || '').replace(/^@/, '');
-    const props = { title: script.title, coverTitle: script.coverTitle, scenes, handle };
+    const props = { title: script.title, coverTitle: script.coverTitle, scenes, handle, audio: fullAudio?.file };
     fs.writeFileSync(path.join(dir, 'props.json'), JSON.stringify(props, null, 2));
     log('Video oluşturuluyor...');
     await renderVideo(dir, props);

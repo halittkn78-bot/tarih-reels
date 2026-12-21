@@ -13,7 +13,7 @@ const GOLD = '#E3B45A';
 const INK = '#120E0A';
 const PAPER = '#F4EBDD';
 
-export const HistoryShort = ({ scenes, title, handle }) => {
+export const HistoryShort = ({ scenes, title, handle, audio }) => {
   const { durationInFrames } = useVideoConfig();
   const frame = useCurrentFrame();
   let from = 0;
@@ -29,6 +29,7 @@ export const HistoryShort = ({ scenes, title, handle }) => {
         from += s.frames;
         return seq;
       })}
+      {audio ? <Audio src={staticFile(audio)} /> : null}
       {/* İlerleme çubuğu */}
       <div style={{
         position: 'absolute', top: 0, left: 0, height: 10,
