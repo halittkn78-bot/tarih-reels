@@ -20,13 +20,22 @@ export async function pickTopic() {
     model: env('SCRIPT_MODEL', 'sonnet'),
     system: SYSTEM,
     prompt: `Instagram Reels için yeni bir tarih videosu konusu öner.
-Türkiye'den bir izleyicinin ilgisini çekecek; dünya tarihi, Osmanlı, Anadolu, antik çağ, bilim ve keşif tarihi, ilginç olaylar arasından çeşitlendir.
-Konu dar ve somut olsun (tek olay, tek kişi, tek nesne ya da tek bir "neden" sorusu).
+Her video tarihte NAM SALMIŞ, herkesin adını bildiği ünlü bir kişiyi anlatsın.
+Örnek kişiler: Fatih Sultan Mehmet, Kanuni Sultan Süleyman, Yavuz Sultan Selim, Emir Timur, Cengiz Han, Osman Gazi, Orhan Gazi,
+Yıldırım Bayezid, Alparslan, Selahaddin Eyyubi, Mimar Sinan, Barbaros Hayreddin Paşa, Piri Reis, Evliya Çelebi, Büyük İskender,
+Jül Sezar, Napolyon, Attila, Mete Han, Kılıç Arslan, Sultan Abdülhamid, Kösem Sultan, Hürrem Sultan, Leonardo da Vinci ve benzerleri.
+Bu listeyle sınırlı kalma; Türk ve dünya tarihinden benzer şöhrette başka kişileri de seç, ama hep tanınmış isimler olsun.
+
+Kurallar:
+- Kişiyi genel hatlarıyla anlatma; hayatından TEK, somut, az bilinen ve çarpıcı bir olay, alışkanlık, karar ya da hikâye seç
+  (örn. "Fatih'in İstanbul'dan önce yaptığı gizli hazırlık", "Timur'un Ankara Savaşı öncesi Bayezid'e mektubu").
+- Aynı kişi tekrar gelebilir ama daha önce işlenen açıyı tekrar etme; art arda aynı kişiyi seçme.
+- Güncel siyasete ve etnik/dini gerginliğe dokunan açılardan kaçın; kişiyi övme ya da yerme, olayı anlat.
 
 Daha önce yapılan konular (bunları ve çok benzerlerini tekrar etme):
 ${recent}
 
-JSON: {"title": "kısa çarpıcı başlık", "angle": "videonun ana fikri ve kancası, bir iki cümle"}`,
+JSON: {"title": "kısa çarpıcı başlık (kişinin adı geçsin)", "person": "kişinin adı", "angle": "videonun ana fikri ve kancası, bir iki cümle"}`,
   });
   return idea;
 }
