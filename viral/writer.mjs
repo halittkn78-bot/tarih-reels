@@ -7,6 +7,8 @@ Kurallar:
 - Referans videonun cümlelerini, sırasını ya da spesifik konusunu kopyalama; farklı bir alt konu seç.
 - Yalnızca doğrulanabilir, doğru bilgiler kullan. Emin olmadığın sayı, tarih, alıntı kullanma; tıbbi/finansal tavsiye verme.
 - Güncel siyaset, nefret, şiddet ve yetişkin içerikten kaçın.
+- Hashtag'ler videoyu doğru anlatsın: video animasyon değil, gerçek görüntü/çizim üzerine anlatım; #animasyon, #animasyonhikaye, #gercekhikaye gibi videoyu yanlış tanıtan etiketler KULLANMA.
+- Hikâye uydurmaysa (kurgu) bunu gizleme; "kurgu" alanını true yap.
 - Metin seslendirilecek: sade, akıcı Türkçe; kısaltma ve parantez yok, sayıları okunduğu gibi yaz.
 - Yanıtı yalnızca istenen JSON biçiminde ver.`;
 
@@ -40,6 +42,7 @@ JSON:
   "scenes": [
     {"type": "hook|date|image|fact|quote|outro", "narration": "seslendirilecek metin", "heading": "ekranda büyük yazı, en fazla 6 kelime", "sub": "isteğe bağlı", "year": "isteğe bağlı", "imageQuery": "zorunlu, İngilizce"}
   ],
+  "kurgu": true ya da false (anlatılan hikâye uydurma bir hikâyeyse true, gerçek bilgilere dayanıyorsa false),
   "sources": ["bilgilerin doğrulanabileceği kaynaklar"]
 }`,
   });

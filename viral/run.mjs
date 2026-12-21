@@ -97,6 +97,13 @@ const stages = {
   async gonder() {
     const s = state();
     if (s.skip) return;
+    // Kurgu hikâyeyse açıklamalara not ekle; yanlış tanıtan etiketleri temizle
+    const temizle = (t = '') => t.replace(/\s*#(animasyon\w*|gercekhikaye|gerçekhikaye)\b/gi, '');
+    const kurguNotu = s.script.kurgu ? '\n\nBu video kurgusal bir hikâyedir.' : '';
+    s.meta.caption = temizle(s.meta.caption).replace(/(\n\nDaha fazlası için|\n\nGörseller:)/, `${kurguNotu}$1`);
+    if (s.script.kurgu && !s.meta.caption.includes('kurgusal')) s.meta.caption += kurguNotu;
+    if (s.script.youtubeDescription) s.script.youtubeDescription = temizle(s.script.youtubeDescription) + kurguNotu
+      + (s.meta.caption.includes('Görseller:') ? `\n\n${s.meta.caption.slice(s.meta.caption.indexOf('Görseller:'))}` : '');
     const dir = path.join(OUTPUT_DIR, s.meta.id);
     // Panel için: video, kapak ve özet bilgiler (iş akışı bunları "ciktilar" dalına kaydeder)
     const out = path.join(PANEL_OUT, s.meta.id);
