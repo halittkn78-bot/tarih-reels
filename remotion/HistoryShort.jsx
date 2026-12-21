@@ -83,7 +83,10 @@ const Background = ({ scene, index }) => {
           filter: 'sepia(0.35) contrast(1.05) brightness(0.85)',
         }} />
         <AbsoluteFill style={{
-          background: 'linear-gradient(180deg, rgba(18,14,10,0.75) 0%, rgba(18,14,10,0.1) 35%, rgba(18,14,10,0.2) 55%, rgba(18,14,10,0.92) 100%)',
+          background: scene.type === 'image'
+            ? 'linear-gradient(180deg, rgba(18,14,10,0.75) 0%, rgba(18,14,10,0.1) 35%, rgba(18,14,10,0.2) 55%, rgba(18,14,10,0.92) 100%)'
+            // Yazı ağırlıklı sahnelerde görsel daha koyu kalsın ki yazı okunsun
+            : 'linear-gradient(180deg, rgba(18,14,10,0.82) 0%, rgba(18,14,10,0.55) 40%, rgba(18,14,10,0.6) 60%, rgba(18,14,10,0.94) 100%)',
         }} />
       </AbsoluteFill>
     );

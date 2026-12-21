@@ -56,14 +56,15 @@ Sahne türleri:
 - "quote": kısa ve kaynağı belli bir alıntı (heading alıntı, sub kimin söylediği). Kaynağı belli değilse bu türü kullanma.
 - "outro": kapanış
 
-En az 3 sahne "image" olsun. imageQuery, Wikimedia Commons'ta arama yapmak için İNGİLİZCE, 2-5 kelimelik, somut bir ifade olsun (örn. "Hagia Sophia engraving", "Suleiman the Magnificent portrait"). Telif riski olmasın diye eski gravür, tablo, harita, fotoğraf gibi şeyler ara.
+En az 3 sahne "image" olsun. HER sahneye (türü ne olursa olsun) bir imageQuery yaz; bu görsel sahnenin arka planı olacak.
+imageQuery, Wikimedia Commons'ta arama yapmak için İNGİLİZCE, 2-4 kelimelik, somut ve yaygın bir ifade olsun (örn. "Hagia Sophia engraving", "Suleiman the Magnificent portrait"). Telif riski olmasın diye eski gravür, tablo, harita, fotoğraf gibi şeyler ara.
 
 JSON:
 {
   "title": "video başlığı",
   "caption": "Instagram açıklaması: 2-3 cümle, sonunda 5-8 Türkçe hashtag",
   "scenes": [
-    {"type": "hook|date|image|fact|quote|outro", "narration": "seslendirilecek metin", "heading": "ekranda büyük yazı, en fazla 6 kelime", "sub": "isteğe bağlı küçük yazı", "year": "isteğe bağlı", "imageQuery": "isteğe bağlı"}
+    {"type": "hook|date|image|fact|quote|outro", "narration": "seslendirilecek metin", "heading": "ekranda büyük yazı, en fazla 6 kelime", "sub": "isteğe bağlı küçük yazı", "year": "isteğe bağlı", "imageQuery": "zorunlu, İngilizce"}
   ],
   "sources": ["bilginin doğrulanabileceği kaynaklar: ansiklopedi maddeleri, kitaplar"]
 }`,

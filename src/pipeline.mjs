@@ -37,7 +37,7 @@ export async function produceOne() {
       scene.audio = `scene-${i}.wav`;
       scene.frames = Math.ceil((seconds + 0.3) * FPS);
 
-      if (s.type === 'image' && s.imageQuery) {
+      if (s.imageQuery) {
         const img = await findImage(s.imageQuery, path.join(dir, `image-${i}`)).catch((e) => {
           log(`Görsel hatası: ${e.message}`);
           return null;
@@ -52,6 +52,16 @@ export async function produceOne() {
       }
       scenes.push(scene);
     }
+
+    // Görseli bulunamayan sahnelere, videoda bulunan diğer görselleri sırayla ver
+    const found = scenes.filter((s) => s.image);
+    if (!found.length) throw new Error('Bu konu için hiç görsel bulunamadı; video boş görüneceği için gönderilmedi.');
+    scenes.forEach((s, i) => {
+      if (!s.image) {
+        const pick = found[i % found.length];
+        Object.assign(s, { image: pick.image, credit: pick.credit });
+      }
+    });
 
     const props = { title: script.title, scenes };
     fs.writeFileSync(path.join(dir, 'props.json'), JSON.stringify(props, null, 2));

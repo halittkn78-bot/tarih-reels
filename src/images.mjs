@@ -21,7 +21,7 @@ async function search(query) {
     gsrsearch: `${query} filetype:bitmap`, gsrlimit: '15',
     prop: 'imageinfo', iiprop: 'url|size|extmetadata|mime', iiurlwidth: '1280', maxlag: '5',
   }).forEach(([k, v]) => url.searchParams.set(k, v));
-  for (let attempt = 1; attempt <= 4; attempt++) {
+  for (let attempt = 1; attempt <= 8; attempt++) {
     const res = await fetch(url, { headers: { 'User-Agent': UA, 'Api-User-Agent': UA } });
     const text = await res.text();
     let json = null;
@@ -30,7 +30,7 @@ async function search(query) {
       return Object.values(json.query?.pages ?? {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
     }
     log(`Wikimedia yanıtı (${res.status}, deneme ${attempt}): ${(json?.error?.info ?? text).slice(0, 150)}`);
-    await new Promise((r) => setTimeout(r, 2000 * attempt));
+    await new Promise((r) => setTimeout(r, 3000 * attempt)); // meşgulse giderek daha uzun bekle
   }
   return [];
 }
