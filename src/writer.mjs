@@ -45,8 +45,17 @@ export async function writeScript(idea) {
     prompt: `Konu: ${idea.title}
 Ana fikir: ${idea.angle}
 
-6 ile 9 arası sahneden oluşan bir Reels senaryosu yaz. Toplam anlatım 90-140 kelime olsun.
-İlk sahne ilk 2 saniyede izleyiciyi yakalayan bir kanca olsun. Son sahne merak bırakan kısa bir kapanış ve "takip et" çağrısı olsun.
+6 ile 8 arası sahneden oluşan bir Reels senaryosu yaz. Toplam anlatım 85-110 kelime olsun (yaklaşık 35-45 saniye); izleyici sonuna kadar izlesin diye gereksiz cümle olmasın.
+
+KANCA (ilk sahne, en önemli kısım):
+- İlk cümle en fazla 10 kelime olsun ve izleyiciyi kaydırmaktan alıkoysun.
+- Şu kalıplardan birini kullan: şaşırtıcı bir iddia ("Osmanlı'da bir padişah ... yaptı"), merak boşluğu bırakan bir soru ("... neden hâlâ çözülemedi?"), ya da yanlış bilinen bir şeyi düzelten cümle ("Herkes ... sanır, ama ...").
+- "Merhaba", "bugün size", "biliyor muydunuz" gibi yavaş girişler YASAK. Konu adını sıradan bir başlık gibi söyleme.
+- Kancanın cevabını hemen verme; cevabı videonun son üçte birinde ver ki izleyici sonuna kadar kalsın.
+
+İÇERİK: Her sahne bir öncekinden merak devralsın. En şaşırtıcı, "bunu arkadaşıma göndermeliyim" dedirtecek bilgiyi sona yakın koy.
+
+KAPANIŞ (son sahne, tür "outro"): Anlatımı kısa bir son vurgu cümlesiyle bitir, ardından tam olarak şunu ekle: "Bunu bilmeyen birine gönder, devamı için takip et." Outro'nun heading'i izleyicinin yorum yapmak isteyeceği kısa bir soru olsun (en fazla 6 kelime).
 
 Sahne türleri:
 - "hook": büyük başlık ekranı (heading zorunlu)
@@ -62,7 +71,7 @@ imageQuery, Wikimedia Commons'ta arama yapmak için İNGİLİZCE, 2-4 kelimelik,
 JSON:
 {
   "title": "video başlığı",
-  "caption": "Instagram açıklaması: 2-3 cümle, sonunda 5-8 Türkçe hashtag",
+  "caption": "Instagram açıklaması: ilk satır merak uyandıran tek cümle; ardından 1-2 cümle; sonra izleyiciye yorumlarda cevaplayacağı bir soru; sonra \"Bunu bilmeyen bir arkadaşına gönder 📩\"; en sonda konuyla ilgili 5-8 Türkçe hashtag (#tarih dahil)",
   "scenes": [
     {"type": "hook|date|image|fact|quote|outro", "narration": "seslendirilecek metin", "heading": "ekranda büyük yazı, en fazla 6 kelime", "sub": "isteğe bağlı küçük yazı", "year": "isteğe bağlı", "imageQuery": "zorunlu, İngilizce"}
   ],
