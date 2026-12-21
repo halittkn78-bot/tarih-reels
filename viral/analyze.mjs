@@ -45,10 +45,12 @@ export async function analyzeReference(file, tmpDir) {
   const small = shrink(file, tmpDir);
   const mime = small === file ? (MIME[ext] ?? 'video/mp4') : 'video/mp4';
   const data = fs.readFileSync(small).toString('base64');
-  const models = env('GEMINI_VISION_MODELS', 'gemini-flash-latest,gemini-2.5-flash,gemini-2.0-flash').split(',');
+  const models = env('GEMINI_VISION_MODELS', 'gemini-3.8-flash,gemini-flash-latest,gemini-3.5-flash-lite').split(',');
 
   let lastErr;
-  for (const model of models) {
+  const tries = models.flatMap((m) => [m, m, m]); // her model 3 kez (yoğunluk hatası geçici olabiliyor)
+  for (const [i, model] of tries.entries()) {
+    if (i > 0 && tries[i - 1] === model) await new Promise((r) => setTimeout(r, 15000));
     try {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model.trim()}:generateContent`, {
         method: 'POST',
@@ -67,6 +69,8 @@ export async function analyzeReference(file, tmpDir) {
     } catch (e) {
       log(`Analiz denemesi olmadı: ${e.message}`);
       lastErr = e;
+      // Yoğunluk dışındaki hatalarda (model yok vb.) aynı modeli tekrar deneme
+      if (!/\b(503|429|500)\b/.test(e.message)) while (tries[i + 1] === model) tries.splice(i + 1, 1);
     }
   }
   throw lastErr;
