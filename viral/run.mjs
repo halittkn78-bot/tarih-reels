@@ -8,38 +8,37 @@ import { analyzeReference } from './analyze.mjs';
 import { writeViralScript, factCheckViral } from './writer.mjs';
 import { buildFromScript } from './build.mjs';
 
-// Viral Üretici: referanslar/ klasörüne yüklediğiniz videoların tarzında, aynı konu alanında özgün video üretir.
+/*
+ * Viral Üretici: referanslar/ klasöründeki videoların tarzında, aynı konu alanında özgün video üretir.
+ * Panelde aşamalar canlı görünsün diye iş adımlara bölündü; her adım ayrı çalıştırılır:
+ *   node viral/run.mjs analiz | senaryo | uret | gonder
+ * Adımlar arası durum output/viral-state.json dosyasında tutulur.
+ */
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REF_DIR = path.join(HERE, 'referanslar');
 const DATA = path.join(HERE, 'data');
 const ANALIZ_DIR = path.join(DATA, 'analizler');
 const USAGE_FILE = path.join(DATA, 'kullanim.json');
 const TITLES_FILE = path.join(DATA, 'basliklar.json');
+const STATE_FILE = path.join(OUTPUT_DIR, 'viral-state.json');
+const PANEL_OUT = path.join(OUTPUT_DIR, 'viral-panel');
 const SENDER = 'Viral Üretici';
 const VIDEO_EXT = /\.(mp4|mov|webm|m4v|3gp)$/i;
 
 fs.mkdirSync(ANALIZ_DIR, { recursive: true });
+const state = () => readJson(STATE_FILE, {});
+const save = (s) => writeJson(STATE_FILE, s);
+const esc = (s = '') => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
-/** En az kullanılmış referansı seçer (eşitse en son yükleneni). */
+/** İstenen referans (panelden "bununla üret") ya da en az kullanılmış olan. */
 function pickReference() {
   const files = fs.existsSync(REF_DIR) ? fs.readdirSync(REF_DIR).filter((f) => VIDEO_EXT.test(f)) : [];
   if (!files.length) return null;
+  const wanted = process.env.VIRAL_REFERANS;
+  if (wanted && files.includes(wanted)) return wanted;
   const usage = readJson(USAGE_FILE, {});
-  return files
-    .map((f) => ({ f, n: usage[f] ?? 0, t: fs.statSync(path.join(REF_DIR, f)).mtimeMs }))
-    .sort((a, b) => a.n - b.n || b.t - a.t)[0].f;
+  return files.map((f) => ({ f, n: usage[f] ?? 0 })).sort((a, b) => a.n - b.n || a.f.localeCompare(b.f))[0].f;
 }
-
-async function getAnalysis(file) {
-  const cache = path.join(ANALIZ_DIR, `${slugify(file) || 'video'}.json`);
-  const cached = readJson(cache, null);
-  if (cached) return { analysis: cached, fresh: false };
-  const analysis = await analyzeReference(path.join(REF_DIR, file), OUTPUT_DIR);
-  writeJson(cache, analysis);
-  return { analysis, fresh: true };
-}
-
-const esc = (s = '') => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
 function styleHtml(file, a, fresh) {
   const row = (k, v) => (v ? `<li><b>${k}:</b> ${esc(Array.isArray(v) ? v.join(', ') : v)}</li>` : '');
@@ -49,50 +48,87 @@ function styleHtml(file, a, fresh) {
     ${row('Bu nişte başka konu fikirleri', a.konu_onerileri)}</ul>`;
 }
 
-async function main() {
-  const ref = pickReference();
-  if (!ref) {
-    await sendError('Referans video yok. GitHub deponuzda viral/referanslar klasörüne en az bir video yükleyin (Add file → Upload files). Bir sonraki çalıştırmada o videonun tarzında video üretilecek.', SENDER);
-    log('Referans video yok, çıkılıyor.');
-    return;
-  }
-  log(`Referans: ${ref}`);
-  const { analysis, fresh } = await getAnalysis(ref);
+const stages = {
+  async analiz() {
+    const ref = pickReference();
+    if (!ref) {
+      save({ skip: true });
+      await sendError('Referans video yok. Panelden en az bir referans video yükleyin; bir sonraki çalıştırmada o videonun tarzında video üretilecek.', SENDER);
+      log('Referans video yok.');
+      return;
+    }
+    log(`Referans: ${ref}`);
+    const cache = path.join(ANALIZ_DIR, `${slugify(ref) || 'video'}.json`);
+    let analysis = readJson(cache, null);
+    const fresh = !analysis;
+    if (!analysis) {
+      analysis = await analyzeReference(path.join(REF_DIR, ref), OUTPUT_DIR);
+      writeJson(cache, analysis);
+    }
+    save({ ref, analysis, fresh });
+  },
 
-  const titles = readJson(TITLES_FILE, []);
-  const draft = await writeViralScript(analysis, titles);
-  log(`Senaryo: ${draft.title}`);
-  const checked = await factCheckViral(draft);
-  const script = checked.script ?? draft;
+  async senaryo() {
+    const s = state();
+    if (s.skip) return;
+    const draft = await writeViralScript(s.analysis, readJson(TITLES_FILE, []));
+    log(`Senaryo: ${draft.title}`);
+    const checked = await factCheckViral(draft);
+    const script = checked.script ?? draft;
+    const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
+    const id = `viral-${stamp}-${slugify(script.title || 'video')}`;
+    fs.mkdirSync(path.join(OUTPUT_DIR, id), { recursive: true });
+    const meta = {
+      id, token: crypto.randomBytes(12).toString('hex'), status: 'producing', createdAt: new Date().toISOString(),
+      reference: s.ref, factCheck: { confidence: checked.confidence, notes: checked.notes ?? [] },
+      sender: SENDER, subjectPrefix: '🚀 Viral video', styleNote: styleHtml(s.ref, s.analysis, s.fresh),
+    };
+    saveMeta(meta);
+    save({ ...s, script, meta });
+  },
 
-  const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
-  const id = `viral-${stamp}-${slugify(script.title || 'video')}`;
-  const dir = path.join(OUTPUT_DIR, id);
-  fs.mkdirSync(dir, { recursive: true });
-  const meta = {
-    id, token: crypto.randomBytes(12).toString('hex'), status: 'producing', createdAt: new Date().toISOString(),
-    reference: ref, factCheck: { confidence: checked.confidence, notes: checked.notes ?? [] },
-    sender: SENDER, subjectPrefix: '🚀 Viral video', styleNote: styleHtml(ref, analysis, fresh),
-  };
-  saveMeta(meta);
+  async uret() {
+    const s = state();
+    if (s.skip) return;
+    const meta = await buildFromScript(s.script, path.join(OUTPUT_DIR, s.meta.id), s.meta);
+    save({ ...s, meta });
+  },
 
-  await buildFromScript(script, dir, meta);
-  await sendJob(meta, path.join(dir, 'video.mp4'));
+  async gonder() {
+    const s = state();
+    if (s.skip) return;
+    const dir = path.join(OUTPUT_DIR, s.meta.id);
+    // Panel için: video, kapak ve özet bilgiler (iş akışı bunları "ciktilar" dalına kaydeder)
+    const out = path.join(PANEL_OUT, s.meta.id);
+    fs.mkdirSync(out, { recursive: true });
+    fs.copyFileSync(path.join(dir, 'video.mp4'), path.join(out, 'video.mp4'));
+    if (fs.existsSync(path.join(dir, 'kapak.jpg'))) fs.copyFileSync(path.join(dir, 'kapak.jpg'), path.join(out, 'kapak.jpg'));
+    const m = s.meta;
+    writeJson(path.join(out, 'bilgi.json'), {
+      id: m.id, title: m.title, coverTitle: s.script.coverTitle, createdAt: m.createdAt, seconds: m.seconds,
+      caption: m.caption, reference: m.reference, confidence: m.factCheck?.confidence, notes: m.factCheck?.notes ?? [],
+      sources: m.sources ?? [], analysis: { konu: s.analysis.konu, nis: s.analysis.nis, kanca_teknigi: s.analysis.kanca_teknigi, neden_viral: s.analysis.neden_viral },
+    });
 
-  titles.push(script.title);
-  writeJson(TITLES_FILE, titles);
-  const usage = readJson(USAGE_FILE, {});
-  usage[ref] = (usage[ref] ?? 0) + 1;
-  writeJson(USAGE_FILE, usage);
-  log('E-posta gönderildi.');
-}
+    await sendJob(m, path.join(dir, 'video.mp4')).catch((e) => log(`E-posta gönderilemedi (video panelde): ${e.message}`));
 
+    const titles = readJson(TITLES_FILE, []);
+    titles.push(m.title);
+    writeJson(TITLES_FILE, titles);
+    const usage = readJson(USAGE_FILE, {});
+    usage[s.ref] = (usage[s.ref] ?? 0) + 1;
+    writeJson(USAGE_FILE, usage);
+    log('Tamamlandı.');
+  },
+};
+
+const name = process.argv[2];
 try {
-  await main();
+  if (!stages[name]) throw new Error(`Bilinmeyen adım: ${name}`);
+  await stages[name]();
 } catch (e) {
   console.error(e);
-  const msg = String(e?.message || e);
-  await sendError(`Viral video üretilemedi.\n\n${msg.slice(0, 1500)}\n\nGitHub'daki "Actions" sekmesinde ayrıntılı kaydı görebilirsiniz.`, SENDER)
+  await sendError(`Viral video üretilemedi (${name} adımı).\n\n${String(e?.message || e).slice(0, 1500)}\n\nPaneldeki ya da GitHub Actions'taki kayda bakabilirsiniz.`, SENDER)
     .catch((err) => console.error('E-posta da gönderilemedi:', err.message));
   process.exit(1);
 }

@@ -5,6 +5,11 @@ on:
     # 10:17 UTC = Türkiye saatiyle 13:17
     - cron: '17 10 * * *'
   workflow_dispatch:
+    inputs:
+      referans:
+        description: 'Kullanılacak referans dosyasının adı (boş: sıradaki)'
+        required: false
+        default: ''
 
 concurrency:
   group: video
@@ -25,6 +30,7 @@ jobs:
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
       VIRAL_INSTAGRAM_HANDLE: ${{ vars.VIRAL_INSTAGRAM_HANDLE }}
       VIRAL_BRAND: ${{ vars.VIRAL_BRAND }}
+      VIRAL_REFERANS: ${{ inputs.referans }}
       TTS_PROVIDER: piper
       PIPER_VOICE: tr_TR-dfki-medium
       PIPER_DATA_DIR: voices
@@ -68,8 +74,35 @@ jobs:
             cd voices && python -m piper.download_voices "$PIPER_VOICE"
           fi
 
-      - name: Viral video üret ve e-postayla gönder
-        run: node viral/run.mjs
+      - name: 1 · Referans videoyu analiz et
+        run: node viral/run.mjs analiz
+
+      - name: 2 · Senaryoyu yaz ve doğrula
+        run: node viral/run.mjs senaryo
+
+      - name: 3 · Ses, görsel ve video üret
+        run: node viral/run.mjs uret
+
+      - name: 4 · E-postaya ve panele gönder
+        run: node viral/run.mjs gonder
+
+      - name: 5 · Videoyu panele kaydet
+        run: |
+          [ -d output/viral-panel ] || exit 0
+          git config user.name "tarih-reels-bot"
+          git config user.email "tarih-reels-bot@users.noreply.github.com"
+          rm -rf /tmp/ciktilar && mkdir -p /tmp/ciktilar
+          if git fetch -q origin ciktilar 2>/dev/null; then
+            git --work-tree=/tmp/ciktilar checkout -q origin/ciktilar -- . 2>/dev/null || true
+            git reset -q
+          fi
+          cp -r output/viral-panel/* /tmp/ciktilar/
+          # En yeni 15 videoyu tut, depo büyümesin
+          ls -1d /tmp/ciktilar/viral-*/ 2>/dev/null | sort -r | tail -n +16 | xargs -r rm -rf
+          node -e "const fs=require('fs');const d='/tmp/ciktilar';const l=fs.readdirSync(d).filter(n=>n.startsWith('viral-')&&fs.existsSync(d+'/'+n+'/bilgi.json')).map(n=>JSON.parse(fs.readFileSync(d+'/'+n+'/bilgi.json'))).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));fs.writeFileSync(d+'/index.json',JSON.stringify(l))"
+          cd /tmp/ciktilar && git init -q -b ciktilar && git add -A
+          git -c user.name=tarih-reels-bot -c user.email=tarih-reels-bot@users.noreply.github.com commit -qm "Panel videoları"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ciktilar
 
       - name: Videoyu yedek olarak sakla (7 gün)
         if: always()
