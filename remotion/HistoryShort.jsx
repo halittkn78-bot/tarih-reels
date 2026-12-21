@@ -109,7 +109,7 @@ const Background = ({ scene, index }) => {
 
 const heading = (size) => ({
   fontFamily: SERIF, fontWeight: 900, fontSize: size, lineHeight: 1.08,
-  color: PAPER, textAlign: 'center', textShadow: '0 6px 30px rgba(0,0,0,0.6)',
+  color: PAPER, textAlign: 'center', textShadow: '0 4px 10px rgba(0,0,0,0.85), 0 0 40px rgba(0,0,0,0.6)',
 });
 
 const Hook = ({ scene, pop }) => (
@@ -137,15 +137,12 @@ const DateBlock = ({ scene, pop }) => {
 };
 
 const Fact = ({ scene, pop }) => (
-  <div style={{
-    marginTop: 200, padding: '60px 56px', borderRadius: 28,
-    background: 'rgba(244,235,221,0.08)', border: `2px solid ${GOLD}55`,
-    transform: `translateY(${(1 - pop) * 80}px)`, opacity: pop,
-  }}>
-    <div style={{ fontFamily: SANS, fontWeight: 800, color: GOLD, fontSize: 34, letterSpacing: 6, textAlign: 'center', marginBottom: 24 }}>
+  <div style={{ marginTop: 200, transform: `translateY(${(1 - pop) * 80}px)`, opacity: pop }}>
+    <div style={{ fontFamily: SANS, fontWeight: 800, color: GOLD, fontSize: 34, letterSpacing: 6, textAlign: 'center', marginBottom: 24, textShadow: SHADOW }}>
       BUNU BİLİYOR MUYDUNUZ?
     </div>
-    <div style={heading(84)}>{scene.heading}</div>
+    <div style={{ ...heading(84), textShadow: SHADOW }}>{scene.heading}</div>
+    <div style={{ width: 120 * pop, height: 6, background: GOLD, margin: '36px auto 0' }} />
   </div>
 );
 
@@ -173,33 +170,37 @@ const Outro = ({ scene, pop }) => (
   </div>
 );
 
-const sub = { fontFamily: SANS, fontWeight: 500, fontSize: 40, color: 'rgba(244,235,221,0.8)', textAlign: 'center' };
+const sub = { fontFamily: SANS, fontWeight: 500, fontSize: 40, color: 'rgba(244,235,221,0.9)', textAlign: 'center', textShadow: '0 2px 8px rgba(0,0,0,0.9)' };
 
-/** Anlatımı 3-4 kelimelik parçalar halinde, sesle yaklaşık eş zamanlı gösterir. */
+// Kutusuz, okunaklı yazı için yumuşak gölge ve ince dış hat
+const SHADOW = '0 3px 6px rgba(0,0,0,0.9), 0 0 24px rgba(0,0,0,0.75), 0 0 2px rgba(0,0,0,1)';
+
+/** Anlatımı 3-4 kelimelik parçalar halinde, sesle yaklaşık eş zamanlı gösterir; okunan kelime altın renginde. */
 const Captions = ({ text = '', frames }) => {
   const frame = useCurrentFrame();
   const words = text.split(/\s+/).filter(Boolean);
   if (!words.length) return null;
-  const chunks = [];
-  for (let i = 0; i < words.length; i += 4) chunks.push(words.slice(i, i + 4).join(' '));
-  // Her parçanın süresi uzunluğuyla orantılı
-  const total = chunks.reduce((a, c) => a + c.length, 0);
+  // Her kelimenin süresi uzunluğuyla orantılı
+  const total = words.reduce((a, w) => a + w.length + 1, 0);
   const usable = frames - 6;
   let acc = 0;
-  let idx = chunks.length - 1;
-  for (let i = 0; i < chunks.length; i++) {
-    acc += (chunks[i].length / total) * usable;
-    if (frame < acc) { idx = i; break; }
+  let current = words.length - 1;
+  for (let i = 0; i < words.length; i++) {
+    acc += ((words[i].length + 1) / total) * usable;
+    if (frame < acc) { current = i; break; }
   }
+  const start = Math.floor(current / 4) * 4;
+  const chunk = words.slice(start, start + 4);
   return (
     <div style={{
-      position: 'absolute', left: 60, right: 60, bottom: 430, textAlign: 'center',
+      position: 'absolute', left: 70, right: 70, bottom: 420, textAlign: 'center',
+      fontFamily: SANS, fontWeight: 800, fontSize: 66, lineHeight: 1.2,
+      color: '#fff', textShadow: SHADOW, WebkitTextStroke: '1.5px rgba(0,0,0,0.6)',
+      paintOrder: 'stroke fill',
     }}>
-      <span style={{
-        fontFamily: SANS, fontWeight: 800, fontSize: 62, lineHeight: 1.25, color: '#fff',
-        background: 'rgba(0,0,0,0.55)', padding: '10px 22px', borderRadius: 16,
-        boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone',
-      }}>{chunks[idx]}</span>
+      {chunk.map((w, i) => (
+        <span key={start + i} style={{ color: start + i === current ? GOLD : '#fff' }}>{w}{' '}</span>
+      ))}
     </div>
   );
 };
