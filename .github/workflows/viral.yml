@@ -28,8 +28,8 @@ jobs:
       GEMINI_VOICE: ${{ vars.VIRAL_VOICE || 'Puck' }}
       GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-      VIRAL_INSTAGRAM_HANDLE: ${{ vars.VIRAL_INSTAGRAM_HANDLE }}
-      VIRAL_BRAND: ${{ vars.VIRAL_BRAND }}
+      VIRAL_INSTAGRAM_HANDLE: ${{ vars.VIRAL_INSTAGRAM_HANDLE || 'birdakikalikhikayel' }}
+      VIRAL_BRAND: ${{ vars.VIRAL_BRAND || 'BİR DAKİKALIK HİKÂYE' }}
       VIRAL_REFERANS: ${{ inputs.referans }}
       TTS_PROVIDER: piper
       PIPER_VOICE: tr_TR-dfki-medium
