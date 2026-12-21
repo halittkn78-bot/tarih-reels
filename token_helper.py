@@ -45,7 +45,7 @@ def reader():
             m = URL_RE.search(text)
             if m:
                 state['url'] = m.group(0)
-        m = TOKEN_RE.search(text.replace('\r', '').replace('\n', ''))
+        m = TOKEN_RE.search(text)
         if m:
             state['token'] = m.group(0)
     state['done'] = True
