@@ -24,10 +24,14 @@ Daha önce yapılan videolar (bunları ve çok benzerlerini tekrar etme):
 ${used}
 
 Bu analizdeki niş için (${analysis.nis}) yeni ve özgün bir dikey video senaryosu yaz.
-- Kanca: referanstaki "${analysis.kanca_teknigi}" tekniğini kullan; ilk cümle en fazla 10 kelime, kaydırmayı durdursun. "Merhaba", "bugün size" gibi yavaş girişler YASAK.
-- Yapı ve tempo referansa benzesin ama toplam anlatım 85-115 kelime olsun (35-45 saniye).
-- Kancanın cevabını sona yakın ver; en şaşırtıcı bilgi sona yakın olsun.
-- 6 ile 8 sahne. Son sahne "outro": kısa son vurgu + tam olarak "Bunu bilmeyen birine gönder, devamı için takip et." Outro heading'i yorum yaptıracak kısa bir soru olsun.
+ÖNEMLİ: İzleyiciler ortalama 8-9 saniyede kaydırıp gidiyor. Video KISA ve SIKI olmalı:
+- Toplam anlatım 55-75 kelime (25-32 saniye). Bunu AŞMA; her cümle ya merakı artırsın ya hikâyeyi ilerletsin, süs cümlesi yok.
+- İlk cümle (en fazla 9 kelime) referanstaki "${analysis.kanca_teknigi}" tekniğiyle izleyiciye SONDA bir şey vaat etsin
+  (örn. "Yıllar sonra öğrendiğim şey beni yıktı.", "Son cümleyi duyunca anlayacaksın."). "Merhaba", "bugün size" YASAK.
+- İkinci cümleden itibaren hemen olaya gir; arka plan anlatma.
+- Vaat edilen cevabı/dönüşü EN SONDA ver (son sahneden hemen önce), ortada ipucu bırakıp merakı canlı tut.
+- 5 ile 6 sahne; her sahne 1-2 kısa cümle.
+- Son sahne "outro": tek kısa vurgu cümlesi + tam olarak "Bunu bilmeyen birine gönder." Outro heading'i yorum yaptıracak kısa bir soru olsun.
 
 Sahne türleri: "hook" (heading zorunlu), "date" (year zorunlu; sadece konuda gerçekten önemli bir yıl/sayı varsa), "image" (görsel eşliğinde anlatım), "fact" (çarpıcı tek bilgi, heading zorunlu), "quote" (sadece kaynağı kesin alıntı), "outro".
 HER sahneye Wikimedia Commons'ta aranacak İngilizce, 2-4 kelimelik, somut, yaygın bir imageQuery yaz (sahnenin arka planı olacak).
