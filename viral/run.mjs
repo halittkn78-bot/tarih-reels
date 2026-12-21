@@ -106,10 +106,11 @@ const stages = {
     const m = s.meta;
     writeJson(path.join(out, 'bilgi.json'), {
       id: m.id, title: m.title, coverTitle: s.script.coverTitle, createdAt: m.createdAt, seconds: m.seconds,
-      caption: m.caption, reference: m.reference, confidence: m.factCheck?.confidence, notes: m.factCheck?.notes ?? [],
+      caption: m.caption, youtubeTitle: s.script.youtubeTitle, youtubeDescription: s.script.youtubeDescription, reference: m.reference, confidence: m.factCheck?.confidence, notes: m.factCheck?.notes ?? [],
       sources: m.sources ?? [], analysis: { konu: s.analysis.konu, nis: s.analysis.nis, kanca_teknigi: s.analysis.kanca_teknigi, neden_viral: s.analysis.neden_viral },
     });
 
+    if (s.script.youtubeTitle) m.styleNote = `<h3>▶️ YouTube Shorts</h3><p><b>Başlık:</b> ${esc(s.script.youtubeTitle)}</p><pre style="white-space:pre-wrap;font-family:inherit;background:#f4f1ea;padding:12px;border-radius:8px">${esc(s.script.youtubeDescription || '')}</pre>${m.styleNote || ''}`;
     await sendJob(m, path.join(dir, 'video.mp4')).catch((e) => log(`E-posta gönderilemedi (video panelde): ${e.message}`));
 
     const titles = readJson(TITLES_FILE, []);
