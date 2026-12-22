@@ -1,62 +1,52 @@
 {
-  "tarih": "2026-12-22T19:51:25.329Z",
+  "tarih": "2026-12-22T21:34:00.421Z",
   "kanallar": [
     {
       "handle": "birdakikalikhikayel",
       "title": "Bir Dakikalık Hikâye",
       "subscribers": null,
-      "views": 3437,
-      "videoCount": 5,
+      "views": 3462,
+      "videoCount": 4,
       "videos": [
         {
-          "id": "vAudqAcsw0k",
-          "title": "Gözlüğünü her akşam neden saklıyordu? #shorts",
-          "publishedAt": "2026-12-22T17:28:12+00:00",
+          "id": "AJfVvVNDJpA",
+          "title": "Gece yarısı şoför kapıları üzerime kilitledi #shorts",
+          "publishedAt": "2026-12-22T19:58:51+00:00",
           "seconds": 0,
-          "views": 0,
-          "likes": 1,
+          "views": 4,
+          "likes": 0,
           "comments": 0,
-          "artis": -2
+          "artis": 4
         },
         {
           "id": "FFwNwQIAO88",
           "title": "Ayakkabılarım kışın neden hep sıcaktı? 🥺 #shorts",
           "publishedAt": "2026-12-22T13:59:02+00:00",
           "seconds": 0,
-          "views": 994,
+          "views": 999,
           "likes": 5,
           "comments": 0,
-          "artis": 203
-        },
-        {
-          "id": "08hffCs3vEI",
-          "title": "Annem telefonu neden hep ilk çalışta açardı? 🥺 #shorts",
-          "publishedAt": "2026-12-22T04:26:43+00:00",
-          "seconds": 0,
-          "views": 6,
-          "likes": 1,
-          "comments": 0,
-          "artis": 2
+          "artis": 5
         },
         {
           "id": "Y1nDFU-C8rE",
           "title": "Büyükannem her gün iğneyi neden bana uzatırdı? 🥺 #shorts",
           "publishedAt": "2026-12-21T21:29:31+00:00",
           "seconds": 0,
-          "views": 1350,
+          "views": 1358,
           "likes": 12,
           "comments": 0,
-          "artis": 29
+          "artis": 8
         },
         {
           "id": "IeeQ3feWedE",
           "title": "Dedemin omzu neden hep ıslaktı? 🥺 #shorts",
           "publishedAt": "2026-12-21T20:43:28+00:00",
           "seconds": 0,
-          "views": 1087,
+          "views": 1101,
           "likes": 11,
           "comments": 0,
-          "artis": 30
+          "artis": 14
         }
       ]
     }
