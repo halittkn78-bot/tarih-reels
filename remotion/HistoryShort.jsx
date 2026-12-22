@@ -60,12 +60,7 @@ const Scene = ({ scene, index, total, title, handle }) => {
         {scene.type === 'outro' && <Outro scene={scene} pop={pop} title={title} handle={handle} />}
       </AbsoluteFill>
       <Captions text={scene.narration} frames={durationInFrames} />
-      {scene.credit ? (
-        <div style={{
-          position: 'absolute', top: 30, right: 40, left: 40, textAlign: 'right',
-          fontFamily: SANS, fontSize: 22, color: 'rgba(255,255,255,0.55)',
-        }}>{scene.credit}</div>
-      ) : null}
+      {/* Görsel kaynakları videoda gösterilmez; lisans gereği açıklamada ("Görseller:" satırı) yer alır */}
     </AbsoluteFill>
   );
 };
