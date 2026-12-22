@@ -1,10 +1,14 @@
 import fs from 'node:fs';
 import { findImage } from './images.mjs';
 
-// Görsel bulmayı Claude kotası harcamadan test eder
+// Görsel bulma + Gemini ile sahneye uygun görsel seçimini test eder (Claude kotası harcamaz)
 fs.mkdirSync('output/test', { recursive: true });
-const queries = ['Piri Reis map', 'Christopher Columbus portrait', 'Hagia Sophia engraving', 'Ottoman galley', 'Topkapi Palace'];
-for (const [i, q] of queries.entries()) {
-  const r = await findImage(q, `output/test/img-${i}`);
-  console.log(r ? `OK  ${q} -> ${r.file} (${fs.statSync(r.file).size} bayt) ${r.credit}` : `YOK ${q}`);
+const sahneler = [
+  ['boy reading book to old man painting', 'Kekeleyen çocuk her akşam yaşlı komşusuna yüksek sesle kitap okurdu.'],
+  ['old woman sewing by window painting', 'Büyükannem pencere kenarında her gün iğneye iplik geçirmemi isterdi.'],
+  ['Mehmed the Conqueror portrait', 'Fatih Sultan Mehmet, İstanbul\'u fethettiğinde yirmi bir yaşındaydı.'],
+];
+for (const [i, [q, ctx]] of sahneler.entries()) {
+  const r = await findImage(q, `output/test/img-${i}`, ctx);
+  console.log(r ? `OK  ${q} -> ${r.credit}` : `YOK ${q}`);
 }

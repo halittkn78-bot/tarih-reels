@@ -36,7 +36,7 @@ Bu analizdeki niş için (${analysis.nis}) yeni ve özgün bir dikey video senar
 - Son sahne "outro": tek kısa vurgu cümlesi + tam olarak "Bunu bilmeyen birine gönder." Outro heading'i yorum yaptıracak kısa bir soru olsun.
 
 Sahne türleri: "hook" (heading zorunlu), "date" (year zorunlu; sadece konuda gerçekten önemli bir yıl/sayı varsa), "image" (görsel eşliğinde anlatım), "fact" (çarpıcı tek bilgi, heading zorunlu), "quote" (sadece kaynağı kesin alıntı), "outro".
-HER sahneye Wikimedia Commons'ta aranacak İngilizce, 2-4 kelimelik, somut, yaygın bir imageQuery yaz (sahnenin arka planı olacak).
+HER sahneye Wikimedia Commons'ta aranacak İngilizce, 3-5 kelimelik bir imageQuery yaz (sahnenin arka planı olacak). Sorgu, O SAHNEDE anlatılanı görsel olarak betimlesin: kim + ne yapıyor/nasıl + gerekirse ortam ve 'painting' ya da 'photograph' (örn. 'boy reading book to old man painting', 'old woman sewing by window painting', 'snowy village house winter photograph'). Soyut kavram (sevgi, fedakârlık) yazma, görünen şeyi yaz.
 
 JSON:
 {

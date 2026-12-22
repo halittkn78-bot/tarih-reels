@@ -82,7 +82,7 @@ Sahne türleri:
 - "outro": kapanış
 
 En az 3 sahne "image" olsun. HER sahneye (türü ne olursa olsun) bir imageQuery yaz; bu görsel sahnenin arka planı olacak.
-imageQuery, Wikimedia Commons'ta arama yapmak için İNGİLİZCE, 2-4 kelimelik, somut ve yaygın bir ifade olsun (örn. "Hagia Sophia engraving", "Suleiman the Magnificent portrait"). Telif riski olmasın diye eski gravür, tablo, harita, fotoğraf gibi şeyler ara.
+imageQuery, Wikimedia Commons'ta arama yapmak için İNGİLİZCE, 3-5 kelimelik, O SAHNEDE anlatılanı görsel olarak betimleyen somut bir ifade olsun (örn. sahne Fatih'i anlatıyorsa "Mehmed the Conqueror portrait", kuşatmayı anlatıyorsa "Siege of Constantinople 1453 painting", gemileri anlatıyorsa "Ottoman ships overland painting"). Telif riski olmasın diye eski gravür, tablo, harita, fotoğraf gibi şeyler ara.
 
 JSON:
 {

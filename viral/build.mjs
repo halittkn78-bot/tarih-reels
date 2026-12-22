@@ -33,7 +33,7 @@ export async function buildFromScript(script, dir, meta) {
     }
 
     if (s.imageQuery) {
-      const img = await findImage(s.imageQuery, path.join(dir, `image-${i}`)).catch((e) => {
+      const img = await findImage(s.imageQuery, path.join(dir, `image-${i}`), `${s.heading ? s.heading + ' — ' : ''}${s.narration}`).catch((e) => {
         log(`Görsel hatası: ${e.message}`);
         return null;
       });
