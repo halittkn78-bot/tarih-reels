@@ -2,8 +2,9 @@ name: Viral video üret
 
 on:
   schedule:
-    # 10:17 UTC = Türkiye saatiyle 13:17
+    # 10:17 ve 16:37 UTC = Türkiye saatiyle 13:17 ve 19:37 (akşam paylaşımı için hazır olsun)
     - cron: '17 10 * * *'
+    - cron: '37 16 * * *'
   workflow_dispatch:
     inputs:
       referans:
