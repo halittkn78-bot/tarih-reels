@@ -52,13 +52,19 @@ jobs:
           npm install --no-audit --no-fund
           npx remotion browser ensure
           npm install -g @anthropic-ai/claude-code
-          pip install piper-tts
+          pip install piper-tts faster-whisper numpy
 
       - name: Türkçe ses (önbellekli)
         uses: actions/cache@v4
         with:
           path: voices
           key: piper-${{ env.PIPER_VOICE }}
+
+      - name: Konuşma tanıma modeli (önbellekli)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small
 
       - name: Sesi indir
         run: |

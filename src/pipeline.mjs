@@ -8,6 +8,7 @@ import { pickStyle } from './style.mjs';
 import { synthesize, geminiNarration } from './tts.mjs';
 import { findImage, startImageBudget } from './images.mjs';
 import { renderVideo } from './render.mjs';
+import { hizala, muzik } from './polish.mjs';
 import { FPS } from './constants.mjs';
 
 /** Baştan sona bir video üretir ve onay kuyruğuna ekler. */
@@ -93,8 +94,12 @@ export async function produceOne() {
       }
     });
 
+    // Kelime kelime senkron altyazı ve sahne geçişleri (konuşma tanıma ile)
+    if (fullAudio) await hizala(dir, scenes, fullAudio.file, fullAudio.seconds);
+    // Telifsiz fon müziği
+    const music = process.env.FON_MUZIGI === '0' ? null : await muzik(dir, scenes.reduce((a, s) => a + s.frames, 0) / FPS, 'epik');
     const handle = (process.env.INSTAGRAM_HANDLE || '').replace(/^@/, '');
-    const props = { title: script.title, coverTitle: script.coverTitle, scenes, handle, audio: fullAudio?.file };
+    const props = { title: script.title, coverTitle: script.coverTitle, scenes, handle, audio: fullAudio?.file, music };
     fs.writeFileSync(path.join(dir, 'props.json'), JSON.stringify(props, null, 2));
     log('Video oluşturuluyor...');
     await renderVideo(dir, props);

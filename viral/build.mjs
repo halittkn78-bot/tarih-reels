@@ -4,6 +4,7 @@ import { log, saveMeta } from '../src/lib.mjs';
 import { synthesize, geminiNarration } from '../src/tts.mjs';
 import { findImage, startImageBudget } from '../src/images.mjs';
 import { renderVideo } from '../src/render.mjs';
+import { hizala, muzik } from '../src/polish.mjs';
 import { FPS } from '../src/constants.mjs';
 
 /** Hazır senaryodan ses, görsel ve video üretir (tarih sistemindeki adımların aynısı). */
@@ -71,8 +72,12 @@ export async function buildFromScript(script, dir, meta) {
     }
   });
 
+  // Kelime kelime senkron altyazı ve sahne geçişleri (konuşma tanıma ile)
+  if (fullAudio) await hizala(dir, scenes, fullAudio.file, fullAudio.seconds);
+  // Telifsiz fon müziği
+  const music = process.env.FON_MUZIGI === '0' ? null : await muzik(dir, scenes.reduce((a, s) => a + s.frames, 0) / FPS, 'duygusal');
   const handle = (process.env.VIRAL_INSTAGRAM_HANDLE || '').replace(/^@/, '');
-  const props = { title: script.title, coverTitle: script.coverTitle, scenes, handle, audio: fullAudio?.file, brand: process.env.VIRAL_BRAND || '' };
+  const props = { title: script.title, coverTitle: script.coverTitle, scenes, handle, audio: fullAudio?.file, music, brand: process.env.VIRAL_BRAND || '' };
   fs.writeFileSync(path.join(dir, 'props.json'), JSON.stringify(props, null, 2));
   log('Video oluşturuluyor...');
   await renderVideo(dir, props);

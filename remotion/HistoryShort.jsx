@@ -13,7 +13,7 @@ const GOLD = '#E3B45A';
 const INK = '#120E0A';
 const PAPER = '#F4EBDD';
 
-export const HistoryShort = ({ scenes, title, handle, audio }) => {
+export const HistoryShort = ({ scenes, title, handle, audio, music }) => {
   const { durationInFrames } = useVideoConfig();
   const frame = useCurrentFrame();
   let from = 0;
@@ -30,6 +30,8 @@ export const HistoryShort = ({ scenes, title, handle, audio }) => {
         return seq;
       })}
       {audio ? <Audio src={staticFile(audio)} /> : null}
+      {/* Fon müziği anlatımın altında kısık çalar */}
+      {music ? <Audio src={staticFile(music)} volume={0.13} /> : null}
       {/* Filigran: video başka hesaplarda paylaşılırsa kaynağı belli olsun. Platform düğmelerinin çakışmadığı sol üstte */}
       {handle ? (
         <div style={{
@@ -66,7 +68,7 @@ const Scene = ({ scene, index, total, title, handle }) => {
         {scene.type === 'image' && scene.heading && <ImageTitle scene={scene} pop={pop} />}
         {scene.type === 'outro' && <Outro scene={scene} pop={pop} title={title} handle={handle} />}
       </AbsoluteFill>
-      <Captions text={scene.narration} frames={durationInFrames} />
+      <Captions text={scene.narration} frames={durationInFrames} words={scene.words} />
       {/* Görsel kaynakları videoda gösterilmez; lisans gereği açıklamada ("Görseller:" satırı) yer alır */}
     </AbsoluteFill>
   );
@@ -185,8 +187,28 @@ const sub = { fontFamily: SANS, fontWeight: 500, fontSize: 40, color: 'rgba(244,
 const SHADOW = '0 3px 6px rgba(0,0,0,0.9), 0 0 24px rgba(0,0,0,0.75), 0 0 2px rgba(0,0,0,1)';
 
 /** Anlatımı 3-4 kelimelik parçalar halinde, sesle yaklaşık eş zamanlı gösterir; okunan kelime altın renginde. */
-const Captions = ({ text = '', frames }) => {
+const Captions = ({ text = '', frames, words: zamanli }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  // Konuşma tanımadan gelen gerçek kelime zamanları varsa onları kullan (kelimesi kelimesine senkron)
+  if (zamanli?.length) {
+    const t = frame / fps;
+    let current = 0;
+    for (let i = 0; i < zamanli.length; i++) if (zamanli[i].start <= t + 0.05) current = i;
+    const start = Math.floor(current / 4) * 4;
+    const chunk = zamanli.slice(start, start + 4);
+    return (
+      <div style={{
+        position: 'absolute', left: 70, right: 70, bottom: 420, textAlign: 'center',
+        fontFamily: SANS, fontWeight: 800, fontSize: 66, lineHeight: 1.2,
+        color: '#fff', textShadow: SHADOW, WebkitTextStroke: '1.5px rgba(0,0,0,0.6)', paintOrder: 'stroke fill',
+      }}>
+        {chunk.map((w, i) => (
+          <span key={start + i} style={{ color: start + i === current && t >= w.start - 0.05 ? GOLD : '#fff' }}>{w.w}{' '}</span>
+        ))}
+      </div>
+    );
+  }
   const words = text.split(/\s+/).filter(Boolean);
   if (!words.length) return null;
   // Her kelimenin süresi uzunluğuyla orantılı
