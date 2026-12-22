@@ -30,6 +30,13 @@ export const HistoryShort = ({ scenes, title, handle, audio }) => {
         return seq;
       })}
       {audio ? <Audio src={staticFile(audio)} /> : null}
+      {/* Filigran: video başka hesaplarda paylaşılırsa kaynağı belli olsun. Platform düğmelerinin çakışmadığı sol üstte */}
+      {handle ? (
+        <div style={{
+          position: 'absolute', top: 200, left: 48, fontFamily: SANS, fontWeight: 800, fontSize: 30,
+          color: 'rgba(255,255,255,0.6)', textShadow: '0 2px 6px rgba(0,0,0,0.8)', letterSpacing: 0.5,
+        }}>@{handle}</div>
+      ) : null}
       {/* İlerleme çubuğu */}
       <div style={{
         position: 'absolute', top: 0, left: 0, height: 10,
