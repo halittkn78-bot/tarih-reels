@@ -2,11 +2,10 @@ name: Viral video üret
 
 on:
   schedule:
-    # UTC saatleri; Türkiye saatiyle 06:37, 18:37 ve 21:37 (günde 3 duygusal hikâye).
+    # UTC saatleri; Türkiye saatiyle 12:37 ve 19:37 (günde 2 duygusal hikâye; paylaşım 14:00 ve 21:00).
     # GitHub zamanlanmış görevleri 1 saate kadar gecikebildiği için paylaşım saatinden ~1,5 saat önce üretilir.
-    - cron: '37 3 * * *'
-    - cron: '37 15 * * *'
-    - cron: '37 18 * * *'
+    - cron: '37 9 * * *'
+    - cron: '37 16 * * *'
   workflow_dispatch:
     inputs:
       referans:
