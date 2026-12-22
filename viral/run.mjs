@@ -75,8 +75,20 @@ const stages = {
     let analysis = readJson(cache, null);
     const fresh = !analysis;
     if (!analysis) {
-      analysis = await analyzeReference(path.join(REF_DIR, ref), OUTPUT_DIR);
-      writeJson(cache, analysis);
+      try {
+        analysis = await analyzeReference(path.join(REF_DIR, ref), OUTPUT_DIR);
+        writeJson(cache, analysis);
+      } catch (e) {
+        // Gemini yoğunsa üretim durmasın: daha önce analiz edilmiş bir referansla devam et, yenisi sonra denenir
+        const hazir = fs.readdirSync(ANALIZ_DIR).filter((f) => f.endsWith('.json'));
+        if (!hazir.length) throw e;
+        const sec = hazir[Math.floor(Math.random() * hazir.length)];
+        analysis = readJson(path.join(ANALIZ_DIR, sec), null);
+        const eski = fs.readdirSync(REF_DIR).find((f) => `${slugify(f)}.json` === sec) ?? ref;
+        log(`Yeni referans şu an analiz edilemedi (${e.message.slice(0, 80)}); önceki referansla devam: ${eski}`);
+        save({ ref: eski, analysis, fresh: false });
+        return;
+      }
     }
     save({ ref, analysis, fresh });
   },
