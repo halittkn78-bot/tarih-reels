@@ -30,8 +30,21 @@ const state = () => readJson(STATE_FILE, {});
 const save = (s) => writeJson(STATE_FILE, s);
 const esc = (s = '') => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
+/** Panelden parça parça yüklenen büyük videoları (<ad>.parcalar/001, 002…) tek dosyada birleştirir. */
+function parcalariBirlestir() {
+  if (!fs.existsSync(REF_DIR)) return;
+  for (const d of fs.readdirSync(REF_DIR).filter((n) => n.endsWith('.parcalar'))) {
+    const hedef = path.join(REF_DIR, d.replace(/\.parcalar$/, ''));
+    if (fs.existsSync(hedef)) continue;
+    const parcalar = fs.readdirSync(path.join(REF_DIR, d)).sort().map((p) => fs.readFileSync(path.join(REF_DIR, d, p)));
+    fs.writeFileSync(hedef, Buffer.concat(parcalar));
+    log(`Parçalı video birleştirildi: ${path.basename(hedef)} (${parcalar.length} parça)`);
+  }
+}
+
 /** İstenen referans (panelden "bununla üret") ya da en az kullanılmış olan. */
 function pickReference() {
+  parcalariBirlestir();
   const files = fs.existsSync(REF_DIR) ? fs.readdirSync(REF_DIR).filter((f) => VIDEO_EXT.test(f)) : [];
   if (!files.length) return null;
   const wanted = process.env.VIRAL_REFERANS;
