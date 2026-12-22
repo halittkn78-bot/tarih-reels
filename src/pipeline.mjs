@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { OUTPUT_DIR, log, saveMeta, slugify } from './lib.mjs';
 import { pickTopic, writeScript, factCheck, rememberTopic } from './writer.mjs';
+import { pickStyle } from './style.mjs';
 import { synthesize, geminiNarration } from './tts.mjs';
 import { findImage, startImageBudget } from './images.mjs';
 import { renderVideo } from './render.mjs';
@@ -22,7 +23,8 @@ export async function produceOne() {
   log(`Konu: ${idea.title}`);
 
   try {
-    const draft = await writeScript(idea);
+    const style = await pickStyle();
+    const draft = await writeScript(idea, style);
     log('Senaryo yazıldı, doğrulanıyor...');
     const checked = await factCheck(draft);
     const script = checked.script ?? draft;

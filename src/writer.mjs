@@ -47,13 +47,16 @@ export function rememberTopic(title) {
 }
 
 /** Konuyu sahnelere bölünmüş senaryoya çevirir. */
-export async function writeScript(idea) {
+export async function writeScript(idea, style = null) {
   return askJson({
     model: env('SCRIPT_MODEL', 'sonnet'),
     system: SYSTEM,
     prompt: `Konu: ${idea.title}
 Ana fikir: ${idea.angle}
-
+${style ? `
+TARZ ÖRNEĞİ: Beğenilen bir tarih videosunun anlatım tarzı aşağıda. İÇERİĞİNİ ya da cümlelerini KOPYALAMA; yalnızca tonunu, temposunu ve kanca tekniğini örnek al:
+${JSON.stringify(style, null, 2)}
+` : ''}
 6 ile 8 arası sahneden oluşan bir Reels senaryosu yaz. Toplam anlatım 85-110 kelime olsun (yaklaşık 35-45 saniye); izleyici sonuna kadar izlesin diye gereksiz cümle olmasın.
 
 KANCA (ilk sahne, en önemli kısım):
