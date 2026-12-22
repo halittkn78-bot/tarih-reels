@@ -42,7 +42,8 @@ export async function hizala(dir, scenes, audioFile, audioSeconds) {
 export async function muzik(dir, seconds, mod) {
   const file = 'muzik.wav';
   try {
-    await run(PY, [path.join(ROOT, 'src', 'music.py'), path.join(dir, file), String(seconds + 1), mod, String(Date.now() % 100000)], { timeout: 60_000 });
+    const { stdout } = await run(PY, [path.join(ROOT, 'src', 'music.py'), path.join(dir, file), String(seconds + 1), mod, String(Date.now() % 100000)], { timeout: 60_000 });
+    log(stdout.trim());
     return file;
   } catch (e) {
     log(`Fon müziği üretilemedi, müziksiz devam: ${String(e.stderr || e.message).slice(-200)}`);

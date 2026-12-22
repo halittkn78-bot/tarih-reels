@@ -55,13 +55,31 @@ def hizala(script_words, rec):
     return times
 
 
+def wav_oku(yol):
+    import wave
+    import numpy as np
+    with wave.open(yol, 'rb') as w:
+        kanal, gen, hiz, n = w.getnchannels(), w.getsampwidth(), w.getframerate(), w.getnframes()
+        veri = w.readframes(n)
+    if gen != 2:
+        raise SystemExit(f'Beklenmeyen WAV biçimi ({gen * 8} bit)')
+    x = np.frombuffer(veri, dtype='<i2').astype(np.float32) / 32768.0
+    if kanal > 1:
+        x = x.reshape(-1, kanal).mean(axis=1)
+    if hiz != 16000:
+        hedef = np.arange(0, len(x) / hiz, 1 / 16000)
+        x = np.interp(hedef, np.arange(len(x)) / hiz, x).astype(np.float32)
+    return x
+
+
 def main():
     wav, sahne_dosya, cikti = sys.argv[1:4]
     sahneler = json.load(open(sahne_dosya, encoding='utf-8'))
     from faster_whisper import WhisperModel  # yalnızca gerçek çalıştırmada gerekir
 
     model = WhisperModel('small', device='cpu', compute_type='int8')
-    segments, _ = model.transcribe(wav, language='tr', word_timestamps=True, beam_size=1, vad_filter=False,
+    # Sesi kendimiz okuyup 16 kHz'e çeviriyoruz (faster-whisper'ın kendi çözücüsü bazı PyAV sürümleriyle çalışmıyor)
+    segments, _ = model.transcribe(wav_oku(wav), language='tr', word_timestamps=True, beam_size=1, vad_filter=False,
                                    initial_prompt=' '.join(sahneler)[:800])
     rec = [(w.word.strip(), w.start, w.end) for s in segments for w in (s.words or []) if w.word.strip()]
     if not rec:
