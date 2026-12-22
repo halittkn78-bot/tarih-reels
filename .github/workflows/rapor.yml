@@ -1,0 +1,49 @@
+name: YouTube raporu
+
+on:
+  schedule:
+    # 05:47 UTC = Türkiye saatiyle 08:47 (günlük e-posta) ve her 3 saatte bir panel için güncelleme
+    - cron: '47 5 * * *'
+    - cron: '7 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      eposta:
+        description: 'E-posta gönderilsin mi? (1/0)'
+        default: '1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rapor
+  cancel-in-progress: false
+
+jobs:
+  rapor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      YOUTUBE_HANDLES: ${{ vars.YOUTUBE_HANDLES || 'birdakikalikhikayel' }}
+      GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      # Sabah raporu ve elle çalıştırma e-posta atar; 3 saatlik güncellemeler sadece paneli günceller
+      RAPOR_EPOSTA: ${{ github.event_name == 'workflow_dispatch' && inputs.eposta || (github.event.schedule == '47 5 * * *' && '1' || '0') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund nodemailer
+      - run: node stats/youtube.mjs
+      - name: Kaydet
+        run: |
+          git config user.name "tarih-reels-bot"
+          git config user.email "tarih-reels-bot@users.noreply.github.com"
+          for i in 1 2 3; do
+            git add stats/data
+            git diff --cached --quiet && break
+            git commit -qm "YouTube istatistikleri" || break
+            git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break
+            sleep 5
+          done
