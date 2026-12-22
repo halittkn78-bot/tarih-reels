@@ -118,5 +118,12 @@ jobs:
         run: |
           git config user.name "tarih-reels-bot"
           git config user.email "tarih-reels-bot@users.noreply.github.com"
-          git add viral/data
-          git diff --cached --quiet || (git commit -m "Viral: analiz ve kullanım güncellendi" && git pull --rebase -q && git push)
+          rm -rf /tmp/viral-data && cp -r viral/data /tmp/viral-data
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node viral/merge-data.mjs /tmp/viral-data
+            git add viral/data
+            git diff --cached --quiet && break
+            git commit -qm "Viral: analiz ve kullanım güncellendi" && git push -q origin HEAD:main && break
+            sleep 5
+          done
