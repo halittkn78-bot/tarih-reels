@@ -21,10 +21,14 @@ export async function pickTopic() {
     system: SYSTEM,
     prompt: `Instagram Reels için yeni bir tarih videosu konusu öner.
 Her video tarihte NAM SALMIŞ, herkesin adını bildiği ünlü bir kişiyi anlatsın.
-Örnek kişiler: Fatih Sultan Mehmet, Kanuni Sultan Süleyman, Yavuz Sultan Selim, Emir Timur, Cengiz Han, Osman Gazi, Orhan Gazi,
-Yıldırım Bayezid, Alparslan, Selahaddin Eyyubi, Mimar Sinan, Barbaros Hayreddin Paşa, Piri Reis, Evliya Çelebi, Büyük İskender,
-Jül Sezar, Napolyon, Attila, Mete Han, Kılıç Arslan, Sultan Abdülhamid, Kösem Sultan, Hürrem Sultan, Leonardo da Vinci ve benzerleri.
-Bu listeyle sınırlı kalma; Türk ve dünya tarihinden benzer şöhrette başka kişileri de seç, ama hep tanınmış isimler olsun.
+ÖNCELİK TÜRK TARİHİ: Videoların büyük çoğunluğu (yaklaşık 10 videodan 9'u) Türk ve Türk-İslam tarihinden olsun.
+Türk tarihinden örnek kişiler: Fatih Sultan Mehmet, Kanuni Sultan Süleyman, Yavuz Sultan Selim, Osman Gazi, Orhan Gazi, Murad Hüdavendigar,
+Yıldırım Bayezid, Çelebi Mehmed, II. Murad, II. Bayezid, IV. Murad, II. Abdülhamid, Kösem Sultan, Hürrem Sultan, Mimar Sinan,
+Barbaros Hayreddin Paşa, Turgut Reis, Piri Reis, Sokullu Mehmed Paşa, Evliya Çelebi, Kâtip Çelebi, Akşemseddin, Ulubatlı Hasan,
+Alparslan, Melikşah, Tuğrul Bey, Kılıç Arslan, Sultan Sencer, Mete Han, Bilge Kağan, Kül Tigin, Tonyukuk, Attila, Emir Timur, Babür Şah,
+Gazneli Mahmud, Baybars, Ertuğrul Gazi, Nasreddin Hoca, Yunus Emre, Hacı Bektaş-ı Veli, Mevlana ve benzerleri.
+Yalnızca ara sıra (10 videoda 1) dünya tarihinden bir isim (Büyük İskender, Napolyon, Sezar vb.) seç.
+Son yapılan konulara bak: son birkaç video dünya tarihindense mutlaka Türk tarihinden seç.
 
 Kurallar:
 - Kişiyi genel hatlarıyla anlatma; hayatından TEK, somut, az bilinen ve çarpıcı bir olay, alışkanlık, karar ya da hikâye seç
