@@ -79,8 +79,8 @@ def main():
 
     model = WhisperModel('small', device='cpu', compute_type='int8')
     # Sesi kendimiz okuyup 16 kHz'e çeviriyoruz (faster-whisper'ın kendi çözücüsü bazı PyAV sürümleriyle çalışmıyor)
-    segments, _ = model.transcribe(wav_oku(wav), language='tr', word_timestamps=True, beam_size=1, vad_filter=False,
-                                   initial_prompt=' '.join(sahneler)[:800])
+    segments, _ = model.transcribe(wav_oku(wav), language='tr', word_timestamps=True, beam_size=5,
+                                   vad_filter=False, condition_on_previous_text=False)
     rec = [(w.word.strip(), w.start, w.end) for s in segments for w in (s.words or []) if w.word.strip()]
     if not rec:
         raise SystemExit('Konuşma tanınamadı')
