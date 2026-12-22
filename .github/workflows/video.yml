@@ -2,8 +2,8 @@ name: Tarih videosu üret
 
 on:
   schedule:
-    # Saat UTC'dir: 15:17 UTC = Türkiye saatiyle 18:17 (günde 1 tarih videosu)
-    - cron: '17 15 * * *'
+    # Saat UTC'dir: 13:47 UTC = Türkiye saatiyle 16:47 (günde 1 tarih videosu; akşam paylaşımına gecikme payıyla)
+    - cron: '47 13 * * *'
   workflow_dispatch: # "Run workflow" düğmesiyle elle de çalıştırılabilir
 
 concurrency:
