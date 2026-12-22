@@ -100,6 +100,7 @@ export async function geminiNarration(text, outFile) {
       if (!part) throw new Error(`${model}: yanıtta ses yok`);
       let buf = Buffer.from(part.inlineData.data, 'base64');
       if (buf.toString('ascii', 0, 4) !== 'RIFF') buf = pcmToWav(buf, rateOf(part.inlineData.mimeType));
+      buf = trimLeadingSilence(buf);
       fs.writeFileSync(outFile, buf);
       return wavDuration(buf);
     } catch (e) {
@@ -122,4 +123,27 @@ function pcmToWav(pcm, rate) {
   h.writeUInt32LE(rate, 24); h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34);
   h.write('data', 36); h.writeUInt32LE(pcm.length, 40);
   return Buffer.concat([h, pcm]);
+}
+
+/**
+ * WAV'ın başındaki sessizliği keser (0,05 sn pay bırakır). Shorts'ta ilk yarım saniyelik sessizlik bile
+ * kaydırma sebebi olabiliyor. 16 bit mono PCM bekler; başka biçimde dokunmadan döndürür.
+ */
+export function trimLeadingSilence(buf, threshold = 600) {
+  try {
+    if (buf.readUInt16LE(22) !== 1 || buf.readUInt16LE(34) !== 16) return buf;
+    const rate = buf.readUInt32LE(24);
+    let off = 12;
+    while (off + 8 <= buf.length && buf.toString('ascii', off, off + 4) !== 'data') off += 8 + buf.readUInt32LE(off + 4);
+    const start = off + 8;
+    const len = Math.min(buf.readUInt32LE(off + 4), buf.length - start);
+    let i = 0;
+    while (i + 1 < len && Math.abs(buf.readInt16LE(start + i)) < threshold) i += 2;
+    const keep = Math.max(0, i - Math.round(rate * 0.05) * 2);
+    if (keep < rate * 0.1 * 2) return buf; // 0,1 sn'den kısaysa uğraşma
+    const pcm = buf.subarray(start + keep, start + len);
+    return pcmToWav(Buffer.from(pcm), rate);
+  } catch {
+    return buf;
+  }
 }

@@ -31,6 +31,8 @@ Bu analizdeki niş için (${analysis.nis}) yeni ve özgün bir dikey video senar
 - İkinci cümleden itibaren hemen olaya gir; arka plan anlatma.
 - Vaat edilen cevabı/dönüşü EN SONDA ver (son sahneden hemen önce), ortada ipucu bırakıp merakı canlı tut.
 - 5 ile 6 sahne; her sahne 1-2 kısa cümle.
+- İLK SAHNE (hook) en önemli kare: heading, izleyicinin cevabını merak edeceği kısa ve çarpıcı bir soru ya da cümle olsun (en fazla 6 kelime).
+  İlk sahnenin imageQuery'si mutlaka duygusal bir İNSAN YÜZÜ/portresi olsun (örn. "elderly woman portrait painting", "old man face portrait", "mother and child painting"); manzara, nesne ya da bina OLMASIN.
 - Son sahne "outro": tek kısa vurgu cümlesi + tam olarak "Bunu bilmeyen birine gönder." Outro heading'i yorum yaptıracak kısa bir soru olsun.
 
 Sahne türleri: "hook" (heading zorunlu), "date" (year zorunlu; sadece konuda gerçekten önemli bir yıl/sayı varsa), "image" (görsel eşliğinde anlatım), "fact" (çarpıcı tek bilgi, heading zorunlu), "quote" (sadece kaynağı kesin alıntı), "outro".

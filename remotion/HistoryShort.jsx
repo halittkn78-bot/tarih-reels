@@ -45,7 +45,8 @@ const Scene = ({ scene, index, total, title, handle }) => {
   const { fps, durationInFrames } = useVideoConfig();
   // İlk sahne kararmadan başlasın: platformlar ilk kareyi kapak yapınca siyah görünmesin
   const fadeIn = index === 0 ? 1 : interpolate(frame, [0, 8], [0, 1], { extrapolateRight: 'clamp' });
-  const pop = spring({ frame, fps, config: { damping: 14, stiffness: 120 } });
+  // İlk sahne ilk kareden itibaren tam görünür: kaydırma kararı ilk yarım saniyede veriliyor
+  const pop = index === 0 ? 1 : spring({ frame, fps, config: { damping: 14, stiffness: 120 } });
 
   return (
     <AbsoluteFill style={{ opacity: fadeIn }}>
