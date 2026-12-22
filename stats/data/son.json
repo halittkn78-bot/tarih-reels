@@ -1,52 +1,62 @@
 {
-  "tarih": "2026-12-22T16:23:27.646Z",
+  "tarih": "2026-12-22T17:38:23.835Z",
   "kanallar": [
     {
       "handle": "birdakikalikhikayel",
       "title": "Bir Dakikalık Hikâye",
       "subscribers": null,
-      "views": 2915,
-      "videoCount": 4,
+      "views": 3124,
+      "videoCount": 5,
       "videos": [
+        {
+          "id": "vAudqAcsw0k",
+          "title": "Gözlüğünü her akşam neden saklıyordu? #shorts",
+          "publishedAt": "2026-12-22T17:28:12+00:00",
+          "seconds": 0,
+          "views": 1,
+          "likes": 1,
+          "comments": 0,
+          "artis": 1
+        },
         {
           "id": "FFwNwQIAO88",
           "title": "Ayakkabılarım kışın neden hep sıcaktı? 🥺 #shorts",
           "publishedAt": "2026-12-22T13:59:02+00:00",
           "seconds": 0,
-          "views": 531,
-          "likes": 4,
+          "views": 701,
+          "likes": 6,
           "comments": 0,
-          "artis": 143
+          "artis": 170
         },
         {
           "id": "08hffCs3vEI",
           "title": "Annem telefonu neden hep ilk çalışta açardı? 🥺 #shorts",
           "publishedAt": "2026-12-22T04:26:43+00:00",
           "seconds": 0,
-          "views": 4,
+          "views": 5,
           "likes": 1,
           "comments": 0,
-          "artis": 0
+          "artis": 1
         },
         {
           "id": "Y1nDFU-C8rE",
           "title": "Büyükannem her gün iğneyi neden bana uzatırdı? 🥺 #shorts",
           "publishedAt": "2026-12-21T21:29:31+00:00",
           "seconds": 0,
-          "views": 1321,
+          "views": 1343,
           "likes": 12,
           "comments": 0,
-          "artis": 0
+          "artis": 22
         },
         {
           "id": "IeeQ3feWedE",
           "title": "Dedemin omzu neden hep ıslaktı? 🥺 #shorts",
           "publishedAt": "2026-12-21T20:43:28+00:00",
           "seconds": 0,
-          "views": 1059,
-          "likes": 10,
+          "views": 1074,
+          "likes": 11,
           "comments": 0,
-          "artis": 62
+          "artis": 15
         }
       ]
     }
