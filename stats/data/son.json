@@ -1,22 +1,32 @@
 {
-  "tarih": "2026-12-23T09:49:41.747Z",
+  "tarih": "2026-12-23T11:37:22.820Z",
   "kanallar": [
     {
       "handle": "birdakikalikhikayel",
       "title": "Bir Dakikalık Hikâye",
       "subscribers": null,
-      "views": 3957,
-      "videoCount": 5,
+      "views": 4392,
+      "videoCount": 6,
       "videos": [
+        {
+          "id": "E-J5-hHimV0",
+          "title": "Öğretmenim her gün neden fazladan simit alırdı? #shorts",
+          "publishedAt": "2026-12-23T10:13:41+00:00",
+          "seconds": 0,
+          "views": 327,
+          "likes": 5,
+          "comments": 0,
+          "artis": 327
+        },
         {
           "id": "Gwu3HFyvmMo",
           "title": "Yaşlı komşum her gece neden duvarıma vururdu? #shorts",
           "publishedAt": "2026-12-23T00:39:52+00:00",
           "seconds": 0,
-          "views": 438,
-          "likes": 5,
+          "views": 546,
+          "likes": 6,
           "comments": 0,
-          "artis": 438
+          "artis": 546
         },
         {
           "id": "AJfVvVNDJpA",
