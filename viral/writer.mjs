@@ -1,4 +1,30 @@
-import { askJson, env } from '../src/lib.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { askJson, env, ROOT } from '../src/lib.mjs';
+
+// Kanalın gerçek sonuçları: hangi videolar tuttu, hangileri tutmadı (günlük rapordan)
+function performans() {
+  try {
+    const son = JSON.parse(fs.readFileSync(path.join(ROOT, 'stats', 'data', 'son.json'), 'utf8'));
+    const kanal = son.kanallar.find((k) => k.handle === env('VIRAL_INSTAGRAM_HANDLE', 'birdakikalikhikayel')) || son.kanallar[0];
+    const yas = (v) => (Date.parse(son.tarih) - Date.parse(v.publishedAt)) / 3600e3;
+    const olgun = kanal.videos.filter((v) => yas(v) >= 6).sort((a, b) => b.views - a.views);
+    if (olgun.length < 2) return '';
+    const en = olgun[0].views;
+    const tuttu = olgun.filter((v) => v.views >= en * 0.5).slice(0, 5);
+    const tutmadi = olgun.filter((v) => v.views < en * 0.2).slice(0, 5);
+    const satir = (v) => `- "${v.title.replace(/\s*#shorts/i, '')}" — ${v.views} izlenme`;
+    return `KANALIN GERÇEK SONUÇLARI (en önemli bölüm; buna göre yaz):
+TUTANLAR:
+${tuttu.map(satir).join('\n')}
+${tutmadi.length ? `TUTMAYANLAR:\n${tutmadi.map(satir).join('\n')}\n` : ''}Tutanların ortak formülünü (konu türü, başlık kalıbı, duygusal dönüş) koru; tutmayanlara benzeyen konu ve tondan uzak dur.
+Ama aynı kişi + aynı nesneyi tekrar etme: formül aynı, hikâye yeni olsun.
+`;
+  } catch {
+    return '';
+  }
+}
+
 
 const SYSTEM = `Sen viral kısa video (Reels/TikTok/Shorts) senaryoları yazan deneyimli bir Türk içerik üreticisisin.
 Sana başarılı bir referans videonun analizi verilecek. Görevin: aynı konu alanında, aynı izleyiciyi hedefleyen,
@@ -23,12 +49,14 @@ ${JSON.stringify(analysis, null, 2)}
 Daha önce yapılan videolar (bunları ve çok benzerlerini tekrar etme):
 ${used}
 
-ÇEŞİTLİLİK (çok önemli; videolar birbirine benzerse izleyici kaydırıyor ve YouTube seri üretim sanıyor):
-- Hikâyedeki ilişkiyi son videolardan FARKLI seç. Dede/nine/anne son videolarda çok kullanıldıysa bu sefer başka biri olsun:
-  baba, kardeş, öğretmen, komşu, yabancı biri, arkadaş, eş, evlat, işçi/esnaf, hayvan dostu, hemşire/doktor, şoför vb.
-- Başlık kalıbını değiştir: son başlıklar "…neden hep…?" kalıbındaysa bu sefer başka bir kalıp kullan
-  (itiraf: "Bunu kimseye anlatmadım", şaşırtıcı cümle: "Babam 20 yıl aynı otobüse bindi", "Son cümleyi bekle", rakam, alıntı vb.).
-  Her başlığa 🥺 koyma; emojiyi ya hiç kullanma ya da farklı bir tane kullan.
+${performans()}
+KAZANAN FORMÜL (kanalda 1000+ izlenme alan videoların ortak noktası):
+- Sevilen birinin (dede, nine, anne, baba, abla, öğretmen, komşu, esnaf, yabancı biri…) her gün tekrarladığı küçük, tuhaf bir alışkanlığı ya da gizemi
+  → sonunda bunun aslında anlatıcı için yapılmış gizli bir fedakârlık olduğu ortaya çıkar.
+- Başlık bu gizemi soru olarak sorar: "X neden hep …?" / "X her gün neden …?" kalıbı çalışıyor; kullanmaktan çekinme.
+- Gerilim/korku/polisiye tonu (örn. kapıları kilitleyen şoför) bu kanalda TUTMADI; kullanma.
+ÇEŞİTLİLİK: Formül sabit kalsın ama kişi ve gizemli nesne/alışkanlık son videolardan FARKLI olsun (omuz, iğne, ayakkabı kullanıldı; yenisini bul).
+Emojiyi her başlığa koyma; bazen hiç koyma.
 
 Bu analizdeki niş için (${analysis.nis}) yeni ve özgün bir dikey video senaryosu yaz.
 ÖNEMLİ: İzleyiciler ortalama 8-9 saniyede kaydırıp gidiyor. Video KISA ve SIKI olmalı:
@@ -37,7 +65,10 @@ Bu analizdeki niş için (${analysis.nis}) yeni ve özgün bir dikey video senar
   (örn. "Cenazesinde masasının çekmecesini açtım.", "Kapıyı açtığımda elinde benim eski mektubum vardı.", "O gün otobüste yanımda ağlayan adam babamdı.").
   "Dedem hep…", "Annem her gün…", "Küçükken…" gibi genel/özet girişler YASAK. "Merhaba", "bugün size" YASAK.
   Referanstaki "${analysis.kanca_teknigi}" tekniğini bu kurala uydurarak kullan.
-- İkinci cümleden itibaren hemen olaya gir; arka plan anlatma.
+- İLK SAHNE en fazla 2,5 saniye sürsün (tek cümle). İkinci sahneden itibaren hemen olaya gir; arka plan anlatma.
+- İzleyicilerin %40'ı ilk 8-10 saniyede kaydırıyor: 7-9. saniye civarına (2. ya da 3. sahne) yeni bir merak kancası koy
+  (örn. "Ama bir gün çekmecede başka bir şey buldum.", "Asıl sebebini yıllar sonra öğrendim."). Cevabı hâlâ verme.
+- DÖNGÜ: Son vurgu cümlesi, videonun ilk cümlesine/başlıktaki soruya geri bağlansın; izleyici başa sardığında anlam tamamlansın (tekrar izlenme kazandırır).
 - Vaat edilen cevabı/dönüşü EN SONDA ver (son sahneden hemen önce), ortada ipucu bırakıp merakı canlı tut.
 - 5 ile 6 sahne; her sahne 1-2 kısa cümle.
 - İLK SAHNE (hook) en önemli kare: heading, izleyicinin cevabını merak edeceği kısa ve çarpıcı bir soru ya da cümle olsun (en fazla 6 kelime).
