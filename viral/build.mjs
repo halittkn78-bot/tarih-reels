@@ -34,7 +34,7 @@ export async function buildFromScript(script, dir, meta) {
     }
 
     if (s.imageQuery) {
-      const img = await findImage(s.imageQuery, path.join(dir, `image-${i}`), `${s.heading ? s.heading + ' — ' : ''}${s.narration}`).catch((e) => {
+      const img = await findImage(s.imageQuery, path.join(dir, `image-${i}`), `${s.heading ? s.heading + ' — ' : ''}${s.narration}`, i === 0 ? { yuz: true, yedekler: ['emotional face portrait painting', 'old woman face portrait', 'old man face portrait', 'crying woman portrait painting', 'pensive man portrait painting'] } : {}).catch((e) => {
         log(`Görsel hatası: ${e.message}`);
         return null;
       });

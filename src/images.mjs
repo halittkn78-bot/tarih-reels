@@ -45,19 +45,19 @@ async function search(query) {
  * Bulamazsa sorguyu kısaltarak tekrar dener.
  * Döndürür: { file, credit } ya da bulunamazsa null
  */
-export async function findImage(query, outBase, context = '') {
+export async function findImage(query, outBase, context = '', { yuz = false, yedekler = [] } = {}) {
   const words = query.split(/\s+/);
-  const tries = [...new Set([query, words.slice(0, 3).join(' '), words.slice(0, 2).join(' ')])];
+  const tries = [...new Set([query, words.slice(0, 3).join(' '), words.slice(0, 2).join(' '), ...yedekler])];
   for (const q of tries) {
-    if (Date.now() > deadline) { log(`Görsel süresi doldu, "${query}" atlandı`); return null; }
-    const r = await tryQuery(q, outBase, context);
+    if (Date.now() > deadline + (yuz ? 120_000 : 0)) { log(`Görsel süresi doldu, "${query}" atlandı`); return null; }
+    const r = await tryQuery(q, outBase, context, yuz);
     if (r) return r;
     await new Promise((res) => setTimeout(res, 800));
   }
   return null;
 }
 
-async function tryQuery(query, outBase, context) {
+async function tryQuery(query, outBase, context, yuz = false) {
   const pages = await search(query);
   const skipped = [];
   const adaylar = [];
@@ -87,7 +87,7 @@ async function tryQuery(query, outBase, context) {
   // Gemini adaylara bakıp sahneye en uygununu seçer; hiçbiri uymuyorsa null döner (başka sorgu denenir)
   let secilen = indirilen[0];
   if (context && process.env.GEMINI_API_KEY && indirilen.length) {
-    const karar = await gorselSec(indirilen, context).catch((e) => { log(`Görsel seçimi yapılamadı, ilk aday kullanılıyor: ${e.message.slice(0, 80)}`); return -1; });
+    const karar = await gorselSec(indirilen, context, yuz).catch((e) => { log(`Görsel seçimi yapılamadı, ilk aday kullanılıyor: ${e.message.slice(0, 80)}`); return -1; });
     if (karar === 0) { log(`"${query}": adayların hiçbiri sahneye uymadı`); return null; }
     if (karar > 0 && indirilen[karar - 1]) secilen = indirilen[karar - 1];
   }
@@ -97,9 +97,9 @@ async function tryQuery(query, outBase, context) {
 }
 
 /** Gemini'ye aday görselleri gösterip sahne metnine en uygun olanın numarasını sorar (0 = hiçbiri). */
-async function gorselSec(adaylar, context) {
+async function gorselSec(adaylar, context, yuz = false) {
   const models = (process.env.GEMINI_SELECT_MODELS || 'gemini-3.5-flash-lite,gemini-flash-latest').split(',');
-  const parts = [{ text: `Bir kısa video sahnesi için arka plan görseli seçiyoruz. Sahnede anlatılan:\n"${context}"\n\nAşağıda ${adaylar.length} aday görsel var (sırayla 1, 2, 3...). Sahnenin anlattığı kişiyi, nesneyi, duyguyu ya da ortamı EN İYİ yansıtan görseli seç. Bariz alakasız olanları (harita, belge, logo, alakasız bina/manzara, metin dolu sayfa) seçme. Hiçbiri sahneyle ilgili değilse 0 ver.\nYalnızca JSON: {"secim": numara}` }];
+  const parts = [{ text: `Bir kısa video sahnesi için arka plan görseli seçiyoruz. Sahnede anlatılan:\n"${context}"\n\nAşağıda ${adaylar.length} aday görsel var (sırayla 1, 2, 3...). Sahnenin anlattığı kişiyi, nesneyi, duyguyu ya da ortamı EN İYİ yansıtan görseli seç. Bariz alakasız olanları (harita, belge, logo, alakasız bina/manzara, metin dolu sayfa) seçme. Hiçbiri sahneyle ilgili değilse 0 ver.${yuz ? '\nBU VİDEONUN İLK KARESİ: İzleyiciyi ilk saniyede durduracak görsel lazım. YALNIZCA bir insan yüzünün YAKIN PLAN, net ve duygusu okunur göründüğü görseli seç (portre, yüz ifadesi belli). Kalabalık sahne, uzak çekim, sokak, manzara, yüzü küçük ya da belirsiz görseller UYMAZ; böyleyse 0 ver.' : ''}\nYalnızca JSON: {"secim": numara}` }];
   adaylar.forEach((a, i) => { parts.push({ text: `Görsel ${i + 1}:` }); parts.push({ inline_data: { mime_type: a.mime, data: a.buf.toString('base64') } }); });
   let son;
   for (const model of models) {

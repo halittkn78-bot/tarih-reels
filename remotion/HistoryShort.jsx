@@ -80,20 +80,26 @@ const Background = ({ scene, index }) => {
   if (scene.image) {
     const p = frame / durationInFrames;
     const zoomIn = index % 2 === 0;
-    const scale = zoomIn ? 1.05 + p * 0.15 : 1.2 - p * 0.15;
-    const x = interpolate(p, [0, 1], index % 3 === 0 ? [-30, 30] : [30, -30]);
+    const ilk = index === 0;
+    // İlk sahne: ilk karede yakın plan ve hızlı bir hareket (izleyici kaydırmadan önce gözü yakalasın)
+    const scale = ilk
+      ? interpolate(frame, [0, 18], [1.45, 1.18], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) }) + p * 0.06
+      : zoomIn ? 1.05 + p * 0.15 : 1.2 - p * 0.15;
+    const x = ilk ? 0 : interpolate(p, [0, 1], index % 3 === 0 ? [-30, 30] : [30, -30]);
     return (
       <AbsoluteFill>
         <Img src={staticFile(scene.image)} style={{
           width: '100%', height: '100%', objectFit: 'cover',
           transform: `scale(${scale}) translateX(${x}px)`,
-          filter: 'sepia(0.35) contrast(1.05) brightness(0.85)',
+          filter: ilk ? 'sepia(0.15) contrast(1.2) brightness(1.0) saturate(1.1)' : 'sepia(0.2) contrast(1.12) brightness(1.0)',
         }} />
         <AbsoluteFill style={{
-          background: scene.type === 'image'
-            ? 'linear-gradient(180deg, rgba(18,14,10,0.75) 0%, rgba(18,14,10,0.1) 35%, rgba(18,14,10,0.2) 55%, rgba(18,14,10,0.92) 100%)'
+          background: ilk
+            ? 'linear-gradient(180deg, rgba(18,14,10,0.7) 0%, rgba(18,14,10,0.35) 30%, rgba(18,14,10,0.05) 50%, rgba(18,14,10,0.85) 100%)'
+            : scene.type === 'image'
+            ? 'linear-gradient(180deg, rgba(18,14,10,0.55) 0%, rgba(18,14,10,0) 30%, rgba(18,14,10,0.05) 55%, rgba(18,14,10,0.85) 100%)'
             // Yazı ağırlıklı sahnelerde görsel daha koyu kalsın ki yazı okunsun
-            : 'linear-gradient(180deg, rgba(18,14,10,0.82) 0%, rgba(18,14,10,0.55) 40%, rgba(18,14,10,0.6) 60%, rgba(18,14,10,0.94) 100%)',
+            : 'linear-gradient(180deg, rgba(18,14,10,0.7) 0%, rgba(18,14,10,0.35) 40%, rgba(18,14,10,0.4) 60%, rgba(18,14,10,0.9) 100%)',
         }} />
       </AbsoluteFill>
     );
@@ -120,8 +126,8 @@ const heading = (size) => ({
 });
 
 const Hook = ({ scene, pop }) => (
-  <div style={{ marginTop: 200, transform: `scale(${0.85 + pop * 0.15})`, opacity: pop }}>
-    <div style={heading(118)}>{scene.heading}</div>
+  <div style={{ marginTop: 120, transform: `scale(${0.85 + pop * 0.15})`, opacity: pop }}>
+    <div style={{ ...heading(138), textShadow: '0 6px 14px rgba(0,0,0,0.95), 0 0 60px rgba(0,0,0,0.8)' }}>{scene.heading}</div>
     <div style={{ width: 160 * pop, height: 8, background: GOLD, margin: '40px auto 0' }} />
     {scene.sub ? <div style={{ ...sub, marginTop: 30 }}>{scene.sub}</div> : null}
   </div>
