@@ -31,7 +31,7 @@ export const HistoryShort = ({ scenes, title, handle, audio, music }) => {
       })}
       {audio ? <Audio src={staticFile(audio)} /> : null}
       {/* Fon müziği anlatımın altında kısık çalar */}
-      {music ? <Audio src={staticFile(music)} volume={0.13} /> : null}
+      {music ? <Audio src={staticFile(music)} volume={0.06} /> : null}
       {/* Filigran: video başka hesaplarda paylaşılırsa kaynağı belli olsun. Platform düğmelerinin çakışmadığı sol üstte */}
       {handle ? (
         <div style={{
