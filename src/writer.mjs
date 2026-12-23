@@ -65,13 +65,18 @@ ${JSON.stringify(style, null, 2)}
 
 KANCA (ilk sahne, en önemli kısım):
 - İlk cümle en fazla 10 kelime olsun ve izleyiciyi kaydırmaktan alıkoysun.
+- İSİM SONDA (bu hesapta en çok izlenen video böyleydi: "Rehin düşen bir genç…" diye başlayıp sonunda Jül Sezar çıktı):
+  Kişinin adını ilk cümlede ve ilk sahnenin heading'inde VERME. Onu tanıtan şaşırtıcı bir olayla/detayla başla
+  ("Korsanlara rehin düşen bir genç…", "Babası onu tahttan indirmek istedi…"), adı ancak videonun son üçte birinde açıkla.
+  Kapak yazısı (coverTitle) da adı vermeden merak uyandırsın. İlk sahnenin görseli yine o kişinin portresi/heykeli olabilir.
+- 7-9. saniye civarına yeni bir merak cümlesi koy ("Ama asıl şaşırtıcı olan sonradan oldu.") ki izleyici ilk saniyelerden sonra kaydırmasın.
 - Şu kalıplardan birini kullan: şaşırtıcı bir iddia ("Osmanlı'da bir padişah ... yaptı"), merak boşluğu bırakan bir soru ("... neden hâlâ çözülemedi?"), ya da yanlış bilinen bir şeyi düzelten cümle ("Herkes ... sanır, ama ...").
 - "Merhaba", "bugün size", "biliyor muydunuz" gibi yavaş girişler YASAK. Konu adını sıradan bir başlık gibi söyleme.
 - Kancanın cevabını hemen verme; cevabı videonun son üçte birinde ver ki izleyici sonuna kadar kalsın.
 
 İÇERİK: Her sahne bir öncekinden merak devralsın. En şaşırtıcı, "bunu arkadaşıma göndermeliyim" dedirtecek bilgiyi sona yakın koy.
 
-KAPANIŞ (son sahne, tür "outro"): Anlatımı kısa bir son vurgu cümlesiyle bitir, ardından tam olarak şunu ekle: "Bunu bilmeyen birine gönder, devamı için takip et." Outro'nun heading'i izleyicinin yorum yapmak isteyeceği kısa bir soru olsun (en fazla 6 kelime).
+KAPANIŞ (son sahne, tür "outro"): Seslendirme YALNIZCA tek bir döngü cümlesi olsun: ilk cümleye geri bağlansın, izleyici başa sardığında anlam tamamlansın (örn. başta "Korsanlara rehin düşen bir genç…", sonda "…ve o rehine, Jül Sezar'dı."). "Gönder", "takip et" gibi çağrıları SESLENDİRME; ekranda zaten yazıyor. Video bu cümleyle bitsin. Outro'nun heading'i izleyicinin yorum yapmak isteyeceği kısa bir soru olsun (en fazla 6 kelime).
 
 Sahne türleri:
 - "hook": büyük başlık ekranı (heading zorunlu)
