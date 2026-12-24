@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { spawn } from 'node:child_process';
 import { env } from './lib.mjs';
@@ -75,12 +76,13 @@ export function wavDuration(buf) {
  * Google AI Studio'nun ücretsiz anahtarıyla çalışır (kart gerekmez). Tek istek, ücretsiz günlük
  * kotayı korur. Döndürür: süre (saniye). Hata olursa çağıran taraf Piper'a döner.
  */
-export async function geminiNarration(text, outFile) {
+export async function geminiNarration(text, outFile, deneme = 0) {
+  const kelime = text.split(/\s+/).filter(Boolean).length;
   const key = env('GEMINI_API_KEY');
   const voice = env('GEMINI_VOICE', 'Puck');
   const models = env('GEMINI_TTS_MODELS', 'gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts').split(',');
   const tarz = env('GEMINI_STYLE', 'belgesel') === 'duygusal'
-    ? 'as a warm, deeply emotional storyteller telling a true memory about someone they loved: soft and intimate voice, slow calm pace, gentle pauses before the key sentences, a slight tremble of emotion and a lump in the throat at the reveal near the end, sincere and heartfelt, never dramatic or theatrical, never rushed'
+    ? 'as a warm, emotional storyteller telling a true memory about someone they loved: sincere, heartfelt and intimate, with a touch of emotion at the reveal near the end. Keep a natural, steady speaking pace like a short social media video (about 2.5 words per second): only short pauses between paragraphs, no long silences, no sighs or crying sounds, never slow or dragging, never theatrical'
     : 'as an energetic, gripping documentary narrator for a viral short video: fast pace, confident, dramatic emphasis on surprising facts, short pauses between paragraphs, never monotone';
   const prompt = `Read the following Turkish text aloud in Turkish ${tarz}. Only read the Turkish text, nothing else.\n\n${text}`;
   let lastErr;
@@ -105,7 +107,28 @@ export async function geminiNarration(text, outFile) {
       if (buf.toString('ascii', 0, 4) !== 'RIFF') buf = pcmToWav(buf, rateOf(part.inlineData.mimeType));
       buf = trimLeadingSilence(buf);
       fs.writeFileSync(outFile, buf);
-      return wavDuration(buf);
+      const sure = wavDuration(buf);
+      // Anlatım fazla yavaşsa (saniyede 1,6 kelimeden az) bir kez yeniden dene, olmazsa hızlandır
+      const sinir = kelime * 0.62 + 2;
+      if (kelime > 10 && sure > sinir) {
+        console.log(`Anlatım fazla yavaş (${sure.toFixed(1)} sn / ${kelime} kelime)`);
+        if (deneme === 0) {
+          const yedek = outFile.replace(/\.wav$/, '-ilk.wav');
+          fs.copyFileSync(outFile, yedek);
+          const ikinci = await geminiNarration(text, outFile, 1).catch(() => Infinity);
+          if (ikinci <= sure) { fs.unlinkSync(yedek); return ikinci; }
+          fs.renameSync(yedek, outFile);
+        }
+        const hedef = kelime / 2.4 + 1;
+        const oran = Math.min(1.35, sure / hedef);
+        const gecici = outFile.replace(/\.wav$/, '-hizli.wav');
+        execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', outFile, '-filter:a', `atempo=${oran.toFixed(3)}`, gecici]);
+        fs.renameSync(gecici, outFile);
+        const yeni = wavDuration(fs.readFileSync(outFile));
+        console.log(`Anlatım ${oran.toFixed(2)}x hızlandırıldı: ${yeni.toFixed(1)} sn`);
+        return yeni;
+      }
+      return sure;
     } catch (e) {
       lastErr = e;
     }
