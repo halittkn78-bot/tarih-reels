@@ -28,6 +28,7 @@ jobs:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_VOICE: ${{ vars.VIRAL_VOICE || 'Puck' }}
+      GEMINI_STYLE: duygusal
       GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
       VIRAL_INSTAGRAM_HANDLE: ${{ vars.VIRAL_INSTAGRAM_HANDLE || 'birdakikalikhikayel' }}

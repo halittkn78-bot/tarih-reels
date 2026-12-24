@@ -1,16 +1,25 @@
 name: Ses testi
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
-      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      GEMINI_STYLE: duygusal
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save dotenv nodemailer
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npm install --no-save dotenv
       - run: node src/test-voice.mjs
+      - name: Örnekleri ses-test dalına koy
+        run: |
+          cd output/ses
+          git init -q -b ses-test
+          git add .
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Ses örnekleri"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ses-test
