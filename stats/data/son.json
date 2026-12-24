@@ -1,13 +1,23 @@
 {
-  "tarih": "2026-12-24T18:43:32.990Z",
+  "tarih": "2026-12-24T21:35:15.187Z",
   "kanallar": [
     {
       "handle": "birdakikalikhikayel",
       "title": "Bir Dakikalık Hikâye",
       "subscribers": null,
-      "views": 7885,
-      "videoCount": 9,
+      "views": 8190,
+      "videoCount": 10,
       "videos": [
+        {
+          "id": "YZq6ApRsda8",
+          "title": "Komşu teyze tuzu neden hep bana sorardı? #shorts",
+          "publishedAt": "2026-12-24T21:33:21+00:00",
+          "seconds": 0,
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "artis": 0
+        },
         {
           "id": "_UCm72GEgHk",
           "title": "Ablam saçını neden iki kışta bir kestirirdi? #shorts",
@@ -33,30 +43,30 @@
           "title": "Babamın kemerinde neden beş yeni delik vardı? #shorts",
           "publishedAt": "2026-12-23T18:20:53+00:00",
           "seconds": 0,
-          "views": 1334,
-          "likes": 9,
+          "views": 1582,
+          "likes": 10,
           "comments": 0,
-          "artis": 695
+          "artis": 943
         },
         {
           "id": "E-J5-hHimV0",
           "title": "Öğretmenim her gün neden fazladan simit alırdı? #shorts",
           "publishedAt": "2026-12-23T10:13:41+00:00",
           "seconds": 0,
-          "views": 1685,
-          "likes": 9,
+          "views": 1730,
+          "likes": 10,
           "comments": 0,
-          "artis": 295
+          "artis": 340
         },
         {
           "id": "Gwu3HFyvmMo",
           "title": "Yaşlı komşum her gece neden duvarıma vururdu? #shorts",
           "publishedAt": "2026-12-23T00:39:52+00:00",
           "seconds": 0,
-          "views": 1079,
+          "views": 1080,
           "likes": 10,
           "comments": 0,
-          "artis": 188
+          "artis": 189
         },
         {
           "id": "AJfVvVNDJpA",
@@ -83,20 +93,20 @@
           "title": "Büyükannem her gün iğneyi neden bana uzatırdı? 🥺 #shorts",
           "publishedAt": "2026-12-21T21:29:31+00:00",
           "seconds": 0,
-          "views": 1406,
+          "views": 1414,
           "likes": 13,
           "comments": 0,
-          "artis": 30
+          "artis": 38
         },
         {
           "id": "IeeQ3feWedE",
           "title": "Dedemin omzu neden hep ıslaktı? 🥺 #shorts",
           "publishedAt": "2026-12-21T20:43:28+00:00",
           "seconds": 0,
-          "views": 1165,
+          "views": 1168,
           "likes": 12,
           "comments": 0,
-          "artis": 21
+          "artis": 24
         }
       ]
     }
