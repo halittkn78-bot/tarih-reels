@@ -1,82 +1,102 @@
 {
-  "tarih": "2026-12-24T09:50:17.145Z",
+  "tarih": "2026-12-24T12:52:32.866Z",
   "kanallar": [
     {
       "handle": "birdakikalikhikayel",
       "title": "Bir Dakikalık Hikâye",
       "subscribers": null,
-      "views": 7501,
-      "videoCount": 7,
+      "views": 7685,
+      "videoCount": 9,
       "videos": [
+        {
+          "id": "_UCm72GEgHk",
+          "title": "Ablam saçını neden iki kışta bir kestirirdi? #shorts",
+          "publishedAt": "2026-12-24T12:03:32+00:00",
+          "seconds": 0,
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "artis": 0
+        },
+        {
+          "id": "vBwztoskUoY",
+          "title": "Babamın tırnakları neden hep maviydi? #shorts",
+          "publishedAt": "2026-12-24T10:30:33+00:00",
+          "seconds": 0,
+          "views": 4,
+          "likes": 0,
+          "comments": 0,
+          "artis": 4
+        },
         {
           "id": "oSDlNf0VF-U",
           "title": "Babamın kemerinde neden beş yeni delik vardı? #shorts",
           "publishedAt": "2026-12-23T18:20:53+00:00",
           "seconds": 0,
-          "views": 1211,
+          "views": 1267,
           "likes": 9,
           "comments": 0,
-          "artis": 572
+          "artis": 628
         },
         {
           "id": "E-J5-hHimV0",
           "title": "Öğretmenim her gün neden fazladan simit alırdı? #shorts",
           "publishedAt": "2026-12-23T10:13:41+00:00",
           "seconds": 0,
-          "views": 1559,
+          "views": 1603,
           "likes": 9,
           "comments": 0,
-          "artis": 169
+          "artis": 213
         },
         {
           "id": "Gwu3HFyvmMo",
           "title": "Yaşlı komşum her gece neden duvarıma vururdu? #shorts",
           "publishedAt": "2026-12-23T00:39:52+00:00",
           "seconds": 0,
-          "views": 1026,
-          "likes": 9,
+          "views": 1056,
+          "likes": 10,
           "comments": 0,
-          "artis": 135
+          "artis": 165
         },
         {
           "id": "AJfVvVNDJpA",
           "title": "Gece yarısı şoför kapıları üzerime kilitledi #shorts",
           "publishedAt": "2026-12-22T19:58:51+00:00",
           "seconds": 0,
-          "views": 10,
+          "views": 12,
           "likes": 1,
           "comments": 0,
-          "artis": 2
+          "artis": 4
         },
         {
           "id": "FFwNwQIAO88",
           "title": "Ayakkabılarım kışın neden hep sıcaktı? 🥺 #shorts",
           "publishedAt": "2026-12-22T13:59:02+00:00",
           "seconds": 0,
-          "views": 1153,
+          "views": 1193,
           "likes": 7,
           "comments": 0,
-          "artis": 136
+          "artis": 176
         },
         {
           "id": "Y1nDFU-C8rE",
           "title": "Büyükannem her gün iğneyi neden bana uzatırdı? 🥺 #shorts",
           "publishedAt": "2026-12-21T21:29:31+00:00",
           "seconds": 0,
-          "views": 1389,
+          "views": 1394,
           "likes": 12,
           "comments": 0,
-          "artis": 13
+          "artis": 18
         },
         {
           "id": "IeeQ3feWedE",
           "title": "Dedemin omzu neden hep ıslaktı? 🥺 #shorts",
           "publishedAt": "2026-12-21T20:43:28+00:00",
           "seconds": 0,
-          "views": 1153,
+          "views": 1156,
           "likes": 12,
           "comments": 0,
-          "artis": 9
+          "artis": 12
         }
       ]
     }
