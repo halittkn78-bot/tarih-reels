@@ -40,6 +40,7 @@ Kurallar:
 
 export async function writeViralScript(analysis, usedTitles) {
   const used = usedTitles.slice(-100).map((t) => `- ${t}`).join('\n') || '(henüz yok)';
+  const sonBaslar = [...new Set(usedTitles.slice(-4).map((t) => t.split(/\s+/)[0]))].join(', ');
   return askJson({
     model: env('SCRIPT_MODEL', 'sonnet'),
     system: SYSTEM,
@@ -55,7 +56,8 @@ KAZANAN FORMÜL (kanalda 1000+ izlenme alan videoların ortak noktası):
   → sonunda bunun aslında anlatıcı için yapılmış gizli bir fedakârlık olduğu ortaya çıkar.
 - Başlık bu gizemi soru olarak sorar: "X neden hep …?" / "X her gün neden …?" kalıbı çalışıyor; kullanmaktan çekinme.
 - Gerilim/korku/polisiye tonu (örn. kapıları kilitleyen şoför) bu kanalda TUTMADI; kullanma.
-ÇEŞİTLİLİK: Formül sabit kalsın ama kişi ve gizemli nesne/alışkanlık son videolardan FARKLI olsun (omuz, iğne, ayakkabı kullanıldı; yenisini bul).
+ÇEŞİTLİLİK: Başlık, son videoların başladığı kelimeyle (${sonBaslar || '-'}) BAŞLAMASIN; kişi de son videolardakiyle aynı olmasın (art arda iki "Babam…" olmaz). YouTube birbirine çok benzeyen art arda videoları dağıtmayabiliyor.
+Formül sabit kalsın ama kişi ve gizemli nesne/alışkanlık son videolardan FARKLI olsun (omuz, iğne, ayakkabı kullanıldı; yenisini bul).
 Emojiyi her başlığa koyma; bazen hiç koyma.
 
 Bu analizdeki niş için (${analysis.nis}) yeni ve özgün bir dikey video senaryosu yaz.
