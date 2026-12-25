@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { log, saveMeta } from '../src/lib.mjs';
 import { synthesize, geminiNarration } from '../src/tts.mjs';
-import { findImage, startImageBudget } from '../src/images.mjs';
+import { yuzSec, findImage, startImageBudget } from '../src/images.mjs';
 import { renderVideo } from '../src/render.mjs';
 import { hizala, muzik } from '../src/polish.mjs';
 import { FPS } from '../src/constants.mjs';
@@ -60,6 +60,25 @@ export async function buildFromScript(script, dir, meta) {
         : Math.max(30, Math.round((s.narration.length / total) * totalFrames));
       used += s.frames;
     });
+  }
+
+  // İlk kare için yüz bulunamadıysa: Wikimedia meşgul olabilir, bir kez daha dene; olmazsa bulunanlar arasından en iyi yüzü seç
+  const ilkSahne = script.scenes[0];
+  if (!scenes[0].image) {
+    startImageBudget(3);
+    const tekrar = await findImage(ilkSahne.imageQuery || 'emotional face portrait painting', path.join(dir, 'image-0b'), ilkSahne.narration,
+      { yuz: true, yedekler: ['emotional face portrait painting', 'old woman face portrait', 'old man face portrait', 'woman portrait painting face', 'child face portrait painting'] }).catch(() => null);
+    if (tekrar) {
+      Object.assign(scenes[0], { image: path.basename(tekrar.file), credit: tekrar.credit });
+      credits.push(tekrar.credit);
+    } else {
+      const secilen = await yuzSec(dir, [...new Set(scenes.filter((s) => s.image).map((s) => s.image))], ilkSahne.narration);
+      if (secilen) {
+        const kaynak = scenes.find((s) => s.image === secilen);
+        Object.assign(scenes[0], { image: secilen, credit: kaynak.credit });
+        log('İlk kare için videodaki görsellerden yakın plan yüz seçildi');
+      } else log('UYARI: İlk kare için yüz bulunamadı');
+    }
   }
 
   // Görseli bulunamayan sahnelere, videoda bulunan diğer görselleri sırayla ver

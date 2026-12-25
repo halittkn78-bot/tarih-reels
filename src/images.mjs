@@ -97,6 +97,14 @@ async function tryQuery(query, outBase, context, yuz = false) {
 }
 
 /** Gemini'ye aday görselleri gösterip sahne metnine en uygun olanın numarasını sorar (0 = hiçbiri). */
+/** Videoda bulunan görseller arasından ilk kare için en iyi yakın plan yüzü seçer (dosya adı ya da null). */
+export async function yuzSec(dir, dosyalar, context) {
+  if (!dosyalar.length) return null;
+  const adaylar = dosyalar.map((f) => ({ f, buf: fs.readFileSync(path.join(dir, f)), mime: f.endsWith('.png') ? 'image/png' : 'image/jpeg' }));
+  const n = await gorselSec(adaylar, context, true).catch(() => 0);
+  return n >= 1 && n <= adaylar.length ? adaylar[n - 1].f : null;
+}
+
 async function gorselSec(adaylar, context, yuz = false) {
   const models = (process.env.GEMINI_SELECT_MODELS || 'gemini-3.5-flash-lite,gemini-flash-latest').split(',');
   const parts = [{ text: `Bir kısa video sahnesi için arka plan görseli seçiyoruz. Sahnede anlatılan:\n"${context}"\n\nAşağıda ${adaylar.length} aday görsel var (sırayla 1, 2, 3...). Sahnenin anlattığı kişiyi, nesneyi, duyguyu ya da ortamı EN İYİ yansıtan görseli seç. Bariz alakasız olanları (harita, belge, logo, alakasız bina/manzara, metin dolu sayfa) seçme. Hiçbiri sahneyle ilgili değilse 0 ver. Çıplaklık, derin dekolte, açık omuz/göğüs, şiddet ya da kan içeren görselleri ASLA seçme (YouTube dağıtımı kısıtlayabilir); böyle görseller uygun değildir.${yuz ? '\nBU VİDEONUN İLK KARESİ: İzleyiciyi ilk saniyede durduracak görsel lazım. YALNIZCA bir insan yüzünün YAKIN PLAN, net ve duygusu okunur göründüğü görseli seç (portre, yüz ifadesi belli). Kalabalık sahne, uzak çekim, sokak, manzara, yüzü küçük ya da belirsiz görseller UYMAZ; böyleyse 0 ver.' : ''}\nYalnızca JSON: {"secim": numara}` }];
