@@ -1,22 +1,42 @@
 {
-  "tarih": "2026-12-25T09:46:10.252Z",
+  "tarih": "2026-12-25T12:48:06.344Z",
   "kanallar": [
     {
       "handle": "birdakikalikhikayel",
       "title": "Bir Dakikalık Hikâye",
       "subscribers": null,
-      "views": 9449,
-      "videoCount": 10,
+      "views": 9467,
+      "videoCount": 12,
       "videos": [
+        {
+          "id": "OM5YEYOU1iI",
+          "title": "Abim filmi neden hep kapıda beklerdi? #shorts",
+          "publishedAt": "2026-12-25T10:25:39+00:00",
+          "seconds": 0,
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "artis": 0
+        },
+        {
+          "id": "zaeYuqZRENw",
+          "title": "Annem gece yarısı neden kazağını söküyordu? #shorts",
+          "publishedAt": "2026-12-25T09:47:13+00:00",
+          "seconds": 0,
+          "views": 5,
+          "likes": 1,
+          "comments": 0,
+          "artis": 5
+        },
         {
           "id": "YZq6ApRsda8",
           "title": "Komşu teyze tuzu neden hep bana sorardı? #shorts",
           "publishedAt": "2026-12-24T21:33:21+00:00",
           "seconds": 0,
-          "views": 1103,
+          "views": 1106,
           "likes": 6,
           "comments": 0,
-          "artis": 1102
+          "artis": 1105
         },
         {
           "id": "_UCm72GEgHk",
@@ -43,10 +63,10 @@
           "title": "Babamın kemerinde neden beş yeni delik vardı? #shorts",
           "publishedAt": "2026-12-23T18:20:53+00:00",
           "seconds": 0,
-          "views": 1658,
+          "views": 1665,
           "likes": 10,
           "comments": 0,
-          "artis": 76
+          "artis": 83
         },
         {
           "id": "E-J5-hHimV0",
@@ -93,10 +113,10 @@
           "title": "Büyükannem her gün iğneyi neden bana uzatırdı? 🥺 #shorts",
           "publishedAt": "2026-12-21T21:29:31+00:00",
           "seconds": 0,
-          "views": 1425,
+          "views": 1428,
           "likes": 13,
           "comments": 0,
-          "artis": 11
+          "artis": 14
         },
         {
           "id": "IeeQ3feWedE",
