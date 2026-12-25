@@ -105,7 +105,18 @@ def bestele(sure, mod, tohum):
     s = s[: int(sure * SR)]
     s *= zarf(len(s), 1.0, 2.5)
     tepe = np.max(np.abs(s)) or 1
-    return (s / tepe * 0.8).astype(np.float32)
+    s = s / tepe * 0.8
+    # Açılış vuruşu: ilk saniyede dikkat çeken derin bir "bum" (videoda ilk saniye sesi yükseltilir)
+    n = int(1.2 * SR)
+    t = np.arange(n) / SR
+    faz = 2 * np.pi * np.cumsum(np.linspace(62, 38, n)) / SR
+    bum = np.sin(faz) * np.exp(-t * 3.5)
+    rng = np.random.default_rng(tohum)
+    tiz = rng.standard_normal(n) * np.exp(-t * 18) * 0.15
+    vurus = (bum + tiz) * np.minimum(1, t / 0.004)
+    vurus = vurus / (np.max(np.abs(vurus)) or 1)
+    s[:n] = np.clip(s[:n] * 0.3 + vurus, -1, 1)
+    return s.astype(np.float32)
 
 
 def main():
