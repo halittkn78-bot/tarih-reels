@@ -1,5 +1,16 @@
 name: Ses testi
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      stil:
+        description: 'duygusal / epik / belgesel'
+        default: duygusal
+      sesler:
+        description: 'Virgülle ses adları'
+        default: 'Sulafat,Achernar,Gacrux,Enceladus,Puck'
+      metin:
+        description: 'Okunacak metin (boşsa örnek)'
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -7,7 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      GEMINI_STYLE: duygusal
+      GEMINI_STYLE: ${{ inputs.stil }}
+      TEST_VOICES: ${{ inputs.sesler }}
+      TEST_TEXT: ${{ inputs.metin }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

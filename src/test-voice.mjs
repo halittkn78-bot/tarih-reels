@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { geminiNarration } from './tts.mjs';
 
 // Duygusal anlatım için birkaç sesi dener, mp3 olarak output/ses'e yazar
-const text = process.env.TEST_TEXT || 'Öğretmenimin çantasından her sabah fazladan bir simit çıkardı.\n\nYanlışlıkla iki tane aldım derdi, hep aynı bahane.\n\nYıllar sonra simitçiyi buldum. Bana tek bir cümle söyledi.\n\nO simidi her gün senin için alırdı evlat, çünkü evden aç geldiğini biliyordu.';
+const text = (process.env.TEST_TEXT || '').trim() || 'Öğretmenimin çantasından her sabah fazladan bir simit çıkardı.\n\nYanlışlıkla iki tane aldım derdi, hep aynı bahane.\n\nYıllar sonra simitçiyi buldum. Bana tek bir cümle söyledi.\n\nO simidi her gün senin için alırdı evlat, çünkü evden aç geldiğini biliyordu.';
 fs.mkdirSync('output/ses', { recursive: true });
 for (const voice of (process.env.TEST_VOICES || 'Sulafat,Achernar,Gacrux,Enceladus,Puck').split(',')) {
   process.env.GEMINI_VOICE = voice;

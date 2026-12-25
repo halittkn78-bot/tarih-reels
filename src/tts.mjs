@@ -81,7 +81,10 @@ export async function geminiNarration(text, outFile, deneme = 0) {
   const key = env('GEMINI_API_KEY');
   const voice = env('GEMINI_VOICE', 'Puck');
   const models = env('GEMINI_TTS_MODELS', 'gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts').split(',');
-  const tarz = env('GEMINI_STYLE', 'belgesel') === 'duygusal'
+  const stil = env('GEMINI_STYLE', 'belgesel');
+  const tarz = stil === 'epik'
+    ? 'as a deep-voiced, powerful epic narrator, like a historical war film trailer: low, strong and commanding voice, full of pride and intensity, building excitement and goosebumps, heavy emphasis on key words and dates, energetic steady pace (about 2.5 words per second), short dramatic pauses only, never slow, never monotone, never cheesy'
+    : stil === 'duygusal'
     ? 'as a warm, emotional storyteller telling a true memory about someone they loved: sincere, heartfelt and intimate, with a touch of emotion at the reveal near the end. Keep a natural, steady speaking pace like a short social media video (about 2.5 words per second): only short pauses between paragraphs, no long silences, no sighs or crying sounds, never slow or dragging, never theatrical'
     : 'as an energetic, gripping documentary narrator for a viral short video: fast pace, confident, dramatic emphasis on surprising facts, short pauses between paragraphs, never monotone';
   const prompt = `Read the following Turkish text aloud in Turkish ${tarz}. Only read the Turkish text, nothing else.\n\n${text}`;
