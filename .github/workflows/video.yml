@@ -2,8 +2,11 @@ name: Tarih videosu üret
 
 on:
   schedule:
-    # Saat UTC'dir: 13:47 UTC = Türkiye saatiyle 16:47 (günde 1 tarih videosu; akşam paylaşımına gecikme payıyla)
-    - cron: '47 13 * * *'
+    # Saat UTC'dir. Türkiye saatiyle 16:07 / 16:37 / 17:07 denemeleri: GitHub geciktirirse diğeri yetişir;
+    # son 5 saatte tarih videosu üretildiyse (elle başlatılan dahil) diğer denemeler hiçbir şey yapmadan kapanır.
+    - cron: '7 13 * * *'
+    - cron: '37 13 * * *'
+    - cron: '7 14 * * *'
   workflow_dispatch: # "Run workflow" düğmesiyle elle de çalıştırılabilir
 
 concurrency:
@@ -14,7 +17,26 @@ permissions:
   contents: write # işlenen konuları hatırlamak için data/ klasörünü kaydeder
 
 jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    outputs:
+      calis: ${{ steps.k.outputs.calis }}
+    steps:
+      - id: k
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "calis=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          SON=$(gh api "repos/${{ github.repository }}/commits?path=data/topics.json&per_page=1" --jq '.[0].commit.committer.date' 2>/dev/null || echo "")
+          if [ -n "$SON" ] && [ "$(date -u -d "$SON" +%s)" -ge "$(date -u -d '5 hours ago' +%s)" ]; then
+            echo "Son tarih videosu $SON tarihinde üretildi, bu deneme atlanıyor."; echo "calis=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "calis=1" >> "$GITHUB_OUTPUT"
+          fi
+
   uret:
+    needs: kontrol
+    if: needs.kontrol.outputs.calis == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
