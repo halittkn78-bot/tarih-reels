@@ -2,10 +2,15 @@ name: Viral video üret
 
 on:
   schedule:
-    # UTC saatleri; Türkiye saatiyle 12:37 ve 19:37 (günde 2 duygusal hikâye; paylaşım 14:00 ve 21:00).
-    # GitHub zamanlanmış görevleri 1 saate kadar gecikebildiği için paylaşım saatinden ~1,5 saat önce üretilir.
-    - cron: '37 9 * * *'
-    - cron: '37 16 * * *'
+    # UTC saatleri. GitHub zamanlanmış görevleri bazen 1 saatten fazla geciktiği için her paylaşım için
+    # 3 deneme saati var (TR 11:07 / 11:37 / 12:07 ve 18:07 / 18:37 / 19:07). Hangisi önce çalışırsa video
+    # onu üretir; son 2,5 saatte video üretildiyse diğerleri hiçbir şey yapmadan kapanır.
+    - cron: '7 8 * * *'
+    - cron: '37 8 * * *'
+    - cron: '7 9 * * *'
+    - cron: '7 15 * * *'
+    - cron: '37 15 * * *'
+    - cron: '7 16 * * *'
   workflow_dispatch:
     inputs:
       referans:
@@ -21,7 +26,27 @@ permissions:
   contents: write
 
 jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    outputs:
+      calis: ${{ steps.k.outputs.calis }}
+    steps:
+      - id: k
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "calis=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          SON=$(gh api "repos/${{ github.repository }}/contents/index.json?ref=ciktilar" -H "Accept: application/vnd.github.raw" --jq '.[0].createdAt' 2>/dev/null || echo "")
+          SINIR=$(date -u -d '150 minutes ago' +%s)
+          if [ -n "$SON" ] && [ "$(date -u -d "$SON" +%s)" -ge "$SINIR" ]; then
+            echo "Son video $SON tarihinde üretildi (2,5 saatten yeni), bu deneme atlanıyor."; echo "calis=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "calis=1" >> "$GITHUB_OUTPUT"
+          fi
+
   uret:
+    needs: kontrol
+    if: needs.kontrol.outputs.calis == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 50
     env:
