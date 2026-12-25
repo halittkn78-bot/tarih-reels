@@ -83,7 +83,7 @@ export async function geminiNarration(text, outFile, deneme = 0) {
   const models = env('GEMINI_TTS_MODELS', 'gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts').split(',');
   const stil = env('GEMINI_STYLE', 'belgesel');
   const tarz = stil === 'epik'
-    ? 'as a deep-voiced, powerful epic narrator, like a historical war film trailer: low, strong and commanding voice, full of pride and intensity, building excitement and goosebumps, heavy emphasis on key words and dates, energetic steady pace (about 2.5 words per second), short dramatic pauses only, never slow, never monotone, never cheesy'
+    ? 'as a serious documentary narrator with a deep, low, steady voice: plain and flat natural intonation like reading the news, NO sing-song melody, NO rising and falling tune, NO theatrical or dramatic acting, no exaggerated emphasis, calm confident authority, steady even pace (about 2 words per second), short natural pauses between paragraphs only'
     : stil === 'duygusal'
     ? 'as a warm, emotional storyteller telling a true memory about someone they loved: sincere, heartfelt and intimate, with a touch of emotion at the reveal near the end. Keep a natural, steady speaking pace like a short social media video (about 2.5 words per second): only short pauses between paragraphs, no long silences, no sighs or crying sounds, never slow or dragging, never theatrical'
     : 'as an energetic, gripping documentary narrator for a viral short video: fast pace, confident, dramatic emphasis on surprising facts, short pauses between paragraphs, never monotone';
@@ -114,7 +114,7 @@ export async function geminiNarration(text, outFile, deneme = 0) {
       // Anlatım fazla yavaşsa (saniyede 1,6 kelimeden az) bir kez yeniden dene, olmazsa hızlandır
       const epik = env('GEMINI_STYLE', 'belgesel') === 'epik';
       // Epik tarih anlatımı daha ağır ve tok kalsın (saniyede ~1,75 kelime)
-      const sinir = epik ? kelime * 0.6 + 1 : kelime * 0.62 + 2;
+      const sinir = epik ? kelime * 0.72 + 2 : kelime * 0.62 + 2;
       if (kelime > 10 && sure > sinir) {
         console.log(`Anlatım fazla yavaş (${sure.toFixed(1)} sn / ${kelime} kelime)`);
         if (deneme === 0) {
@@ -124,8 +124,8 @@ export async function geminiNarration(text, outFile, deneme = 0) {
           if (ikinci <= sure) { fs.unlinkSync(yedek); return ikinci; }
           fs.renameSync(yedek, outFile);
         }
-        const hedef = epik ? kelime / 1.75 + 1 : kelime / 2.4 + 1;
-        const oran = Math.min(1.35, sure / hedef);
+        const hedef = epik ? kelime / 1.6 + 1 : kelime / 2.4 + 1;
+        const oran = Math.min(epik ? 1.12 : 1.35, sure / hedef);
         const gecici = outFile.replace(/\.wav$/, '-hizli.wav');
         execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', outFile, '-filter:a', `atempo=${oran.toFixed(3)}`, gecici]);
         fs.renameSync(gecici, outFile);
