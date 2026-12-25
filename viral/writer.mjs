@@ -68,6 +68,10 @@ Bu analizdeki niş için (${analysis.nis}) yeni ve özgün bir dikey video senar
   "Dedem hep…", "Annem her gün…", "Küçükken…" gibi genel/özet girişler YASAK. "Merhaba", "bugün size" YASAK.
   Referanstaki "${analysis.kanca_teknigi}" tekniğini bu kurala uydurarak kullan.
 - İLK SAHNE en fazla 2,5 saniye sürsün (tek cümle). İkinci sahneden itibaren hemen olaya gir; arka plan anlatma.
+- İKİNCİ SAHNE (3-8. saniye) kritik: Kanalın verisine göre izleyicilerin %40'ı tam burada, ilk soru bittiğinde kaydırıyor.
+  İkinci cümle gerilimi HEMEN artırsın: soruyu daha da tuhaflaştıran yeni, somut ve şaşırtıcı bir detay versin, cevabı ASLA vermesin.
+  Arka plan, tanıtım, "o yıllarda…" gibi yavaş girişler YASAK. Örn. "Öğretmenim her gün fazladan simit alırdı." → "Ama o simidi hiç yemezdi, çantasında saklardı."
+  İkinci sahne en fazla 2-3 saniye (tek kısa cümle) sürsün.
 - İzleyicilerin %40'ı ilk 8-10 saniyede kaydırıyor: 7-9. saniye civarına (2. ya da 3. sahne) yeni bir merak kancası koy
   (örn. "Ama bir gün çekmecede başka bir şey buldum.", "Asıl sebebini yıllar sonra öğrendim."). Cevabı hâlâ verme.
 - DÖNGÜ: Son vurgu cümlesi, videonun ilk cümlesine/başlıktaki soruya geri bağlansın; izleyici başa sardığında anlam tamamlansın (tekrar izlenme kazandırır).
