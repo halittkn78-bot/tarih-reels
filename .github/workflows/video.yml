@@ -20,7 +20,8 @@ jobs:
     env:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      GEMINI_VOICE: ${{ vars.GEMINI_VOICE || 'Puck' }}
+      GEMINI_VOICE: ${{ vars.TARIH_VOICE || 'Algenib' }}
+      GEMINI_STYLE: epik
       GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
       INSTAGRAM_HANDLE: ${{ vars.INSTAGRAM_HANDLE || 'tarihinarkasii' }}

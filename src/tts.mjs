@@ -112,7 +112,9 @@ export async function geminiNarration(text, outFile, deneme = 0) {
       fs.writeFileSync(outFile, buf);
       const sure = wavDuration(buf);
       // Anlatım fazla yavaşsa (saniyede 1,6 kelimeden az) bir kez yeniden dene, olmazsa hızlandır
-      const sinir = kelime * 0.62 + 2;
+      const epik = env('GEMINI_STYLE', 'belgesel') === 'epik';
+      // Epik tarih anlatımı daha ağır ve tok kalsın (saniyede ~1,75 kelime)
+      const sinir = epik ? kelime * 0.6 + 1 : kelime * 0.62 + 2;
       if (kelime > 10 && sure > sinir) {
         console.log(`Anlatım fazla yavaş (${sure.toFixed(1)} sn / ${kelime} kelime)`);
         if (deneme === 0) {
@@ -122,7 +124,7 @@ export async function geminiNarration(text, outFile, deneme = 0) {
           if (ikinci <= sure) { fs.unlinkSync(yedek); return ikinci; }
           fs.renameSync(yedek, outFile);
         }
-        const hedef = kelime / 2.4 + 1;
+        const hedef = epik ? kelime / 1.75 + 1 : kelime / 2.4 + 1;
         const oran = Math.min(1.35, sure / hedef);
         const gecici = outFile.replace(/\.wav$/, '-hizli.wav');
         execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', outFile, '-filter:a', `atempo=${oran.toFixed(3)}`, gecici]);
