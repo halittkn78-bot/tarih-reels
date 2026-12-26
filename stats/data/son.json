@@ -1,22 +1,32 @@
 {
-  "tarih": "2026-12-26T15:31:29.537Z",
+  "tarih": "2026-12-26T18:38:26.998Z",
   "kanallar": [
     {
       "handle": "birdakikalikhikayel",
       "title": "Bir Dakikalık Hikâye",
       "subscribers": null,
-      "views": 12014,
-      "videoCount": 14,
+      "views": 13006,
+      "videoCount": 15,
       "videos": [
+        {
+          "id": "GKEoAEDq-HU",
+          "title": "Fırıncı neden bana hep yamuk ekmek verirdi? #shorts",
+          "publishedAt": "2026-12-26T15:57:05+00:00",
+          "seconds": 0,
+          "views": 923,
+          "likes": 9,
+          "comments": 0,
+          "artis": 923
+        },
         {
           "id": "Y9dgTVLQtAs",
           "title": "Terzi amca paçamı neden hiç kesmezdi? #shorts",
           "publishedAt": "2026-12-26T09:05:28+00:00",
           "seconds": 0,
-          "views": 1046,
+          "views": 1111,
           "likes": 8,
           "comments": 0,
-          "artis": 1046
+          "artis": 1111
         },
         {
           "id": "KYOOpkTibHE",
@@ -83,10 +93,10 @@
           "title": "Babamın kemerinde neden beş yeni delik vardı? #shorts",
           "publishedAt": "2026-12-23T18:20:53+00:00",
           "seconds": 0,
-          "views": 1770,
-          "likes": 10,
+          "views": 1774,
+          "likes": 11,
           "comments": 0,
-          "artis": 65
+          "artis": 69
         },
         {
           "id": "E-J5-hHimV0",
