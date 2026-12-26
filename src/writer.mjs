@@ -61,7 +61,7 @@ ${style ? `
 TARZ ÖRNEĞİ: Beğenilen bir tarih videosunun anlatım tarzı aşağıda. İÇERİĞİNİ ya da cümlelerini KOPYALAMA; yalnızca tonunu, temposunu ve kanca tekniğini örnek al:
 ${JSON.stringify(style, null, 2)}
 ` : ''}
-6 ile 8 arası sahneden oluşan bir Reels senaryosu yaz. Toplam anlatım 85-110 kelime olsun (yaklaşık 35-45 saniye); izleyici sonuna kadar izlesin diye gereksiz cümle olmasın.
+5 ile 7 arası sahneden oluşan bir Reels senaryosu yaz. Toplam anlatım 65-80 kelime olsun (ağır ve tok anlatımla yaklaşık 40-50 saniye; 80 kelimeyi ASLA geçme); izleyici sonuna kadar izlesin diye gereksiz cümle olmasın.
 
 KANCA (ilk sahne, en önemli kısım):
 - İlk cümle en fazla 10 kelime olsun ve izleyiciyi kaydırmaktan alıkoysun.
