@@ -1,13 +1,23 @@
 {
-  "tarih": "2026-12-27T15:30:56.906Z",
+  "tarih": "2026-12-27T18:38:43.619Z",
   "kanallar": [
     {
       "handle": "birdakikalikhikayel",
       "title": "Bir Dakikalık Hikâye",
       "subscribers": null,
-      "views": 14372,
+      "views": 13246,
       "videoCount": 15,
       "videos": [
+        {
+          "id": "Ob8eqbCrK10",
+          "title": "Üvey babam avucunu neden benden saklardı? #shorts",
+          "publishedAt": "2026-12-27T18:31:35+00:00",
+          "seconds": 0,
+          "views": 96,
+          "likes": 2,
+          "comments": 0,
+          "artis": 96
+        },
         {
           "id": "OrNYmM9bJfo",
           "title": "Hademe amca neden sadece benim sıramı taşırdı? #shorts",
@@ -23,10 +33,10 @@
           "title": "Fırıncı neden bana hep yamuk ekmek verirdi? #shorts",
           "publishedAt": "2026-12-26T15:57:05+00:00",
           "seconds": 0,
-          "views": 1798,
+          "views": 1992,
           "likes": 12,
           "comments": 0,
-          "artis": 607
+          "artis": 801
         },
         {
           "id": "Y9dgTVLQtAs",
@@ -43,10 +53,10 @@
           "title": "Postacı neden hep pulsuz mektup getirirdi? 💌 #shorts",
           "publishedAt": "2026-12-25T21:56:33+00:00",
           "seconds": 0,
-          "views": 1201,
+          "views": 1197,
           "likes": 3,
           "comments": 0,
-          "artis": 158
+          "artis": 154
         },
         {
           "id": "OM5YEYOU1iI",
@@ -73,10 +83,10 @@
           "title": "Komşu teyze tuzu neden hep bana sorardı? #shorts",
           "publishedAt": "2026-12-24T21:33:21+00:00",
           "seconds": 0,
-          "views": 1204,
+          "views": 1205,
           "likes": 7,
           "comments": 0,
-          "artis": 3
+          "artis": 4
         },
         {
           "id": "_UCm72GEgHk",
@@ -103,10 +113,10 @@
           "title": "Babamın kemerinde neden beş yeni delik vardı? #shorts",
           "publishedAt": "2026-12-23T18:20:53+00:00",
           "seconds": 0,
-          "views": 1893,
+          "views": 1915,
           "likes": 10,
           "comments": 0,
-          "artis": 67
+          "artis": 89
         },
         {
           "id": "E-J5-hHimV0",
@@ -145,16 +155,6 @@
           "seconds": 0,
           "views": 1198,
           "likes": 7,
-          "comments": 0,
-          "artis": 0
-        },
-        {
-          "id": "Y1nDFU-C8rE",
-          "title": "Büyükannem her gün iğneyi neden bana uzatırdı? 🥺 #shorts",
-          "publishedAt": "2026-12-21T21:29:31+00:00",
-          "seconds": 0,
-          "views": 1435,
-          "likes": 13,
           "comments": 0,
           "artis": 0
         }
