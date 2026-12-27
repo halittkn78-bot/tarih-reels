@@ -76,6 +76,38 @@ export function wavDuration(buf) {
  * Google AI Studio'nun ücretsiz anahtarıyla çalışır (kart gerekmez). Tek istek, ücretsiz günlük
  * kotayı korur. Döndürür: süre (saniye). Hata olursa çağıran taraf Piper'a döner.
  */
+
+/** Anlatıcının ortalama ses perdesi (Hz). 16 bit mono WAV tamponundan kabaca hesaplanır. */
+export function sesPerdesi(buf) {
+  const rate = buf.readUInt32LE(24);
+  let off = 12;
+  while (off < buf.length - 8 && buf.toString('ascii', off, off + 4) !== 'data') off += 8 + buf.readUInt32LE(off + 4);
+  const start = off + 8;
+  const n = Math.floor((buf.length - start) / 2);
+  const x = new Float32Array(n);
+  for (let i = 0; i < n; i++) x[i] = buf.readInt16LE(start + i * 2);
+  const w = Math.round(rate * 0.064), lo = Math.floor(rate / 400), hi = Math.floor(rate / 70);
+  const sonuc = [];
+  for (let i = 0; i + w < n && sonuc.length < 400; i += w) {
+    let ort = 0, guc = 0;
+    for (let j = 0; j < w; j++) ort += x[i + j];
+    ort /= w;
+    for (let j = 0; j < w; j++) guc += (x[i + j] - ort) ** 2;
+    if (Math.sqrt(guc / w) < 1500) continue;
+    let enIyi = 0, k0 = 0;
+    for (let k = lo; k <= hi; k++) {
+      let t = 0;
+      for (let j = 0; j + k < w; j++) t += (x[i + j] - ort) * (x[i + j + k] - ort);
+      if (t > enIyi) { enIyi = t; k0 = k; }
+    }
+    if (k0 && enIyi > 0.4 * guc) sonuc.push(rate / k0);
+  }
+  if (!sonuc.length) return 0;
+  sonuc.sort((a, b) => a - b);
+  return sonuc[Math.floor(sonuc.length / 2)];
+}
+
+const sesDenemesi = {};
 export async function geminiNarration(text, outFile, deneme = 0) {
   const kelime = text.split(/\s+/).filter(Boolean).length;
   const key = env('GEMINI_API_KEY');
@@ -88,8 +120,8 @@ export async function geminiNarration(text, outFile, deneme = 0) {
     ? 'as a warm, emotional storyteller telling a true memory about someone they loved: sincere, heartfelt and intimate, with a touch of emotion at the reveal near the end. Keep a natural, steady speaking pace like a short social media video (about 2.5 words per second): only short pauses between paragraphs, no long silences, no sighs or crying sounds, never slow or dragging, never theatrical'
     : 'as an energetic, gripping documentary narrator for a viral short video: fast pace, confident, dramatic emphasis on surprising facts, short pauses between paragraphs, never monotone';
   const prompt = `Read the following Turkish text aloud in Turkish ${tarz}. Only read the Turkish text, nothing else.\n\n${text}`;
-  let lastErr;
-  for (const model of models) {
+  let lastErr, inceYedek = null;
+  for (const model of [...models, ...models]) {
     try {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model.trim()}:generateContent`, {
         method: 'POST',
@@ -109,6 +141,14 @@ export async function geminiNarration(text, outFile, deneme = 0) {
       let buf = Buffer.from(part.inlineData.data, 'base64');
       if (buf.toString('ascii', 0, 4) !== 'RIFF') buf = pcmToWav(buf, rateOf(part.inlineData.mimeType));
       buf = trimLeadingSilence(buf);
+      // Gemini bazen istenen erkek sesi yerine farklı (ince/kadın) bir ses üretebiliyor: perdeyi ölç, öyleyse yeniden dene
+      const perde = sesPerdesi(buf);
+      const ust = Number(env('GEMINI_MAX_HZ', '175'));
+      if (perde > ust && (sesDenemesi[outFile] = (sesDenemesi[outFile] || 0) + 1) <= 3) {
+        console.log(`Ses beklenenden ince çıktı (${Math.round(perde)} Hz), yeniden üretiliyor...`);
+        inceYedek = buf;
+        continue;
+      }
       fs.writeFileSync(outFile, buf);
       const sure = wavDuration(buf);
       // Anlatım fazla yavaşsa (saniyede 1,6 kelimeden az) bir kez yeniden dene, olmazsa hızlandır
@@ -137,6 +177,11 @@ export async function geminiNarration(text, outFile, deneme = 0) {
     } catch (e) {
       lastErr = e;
     }
+  }
+  if (inceYedek) {
+    console.log('Uygun perdede ses alınamadı, son üretilen ses kullanılıyor');
+    fs.writeFileSync(outFile, inceYedek);
+    return wavDuration(inceYedek);
   }
   throw lastErr;
 }
