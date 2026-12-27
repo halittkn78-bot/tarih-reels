@@ -34,7 +34,7 @@ export async function buildFromScript(script, dir, meta) {
     }
 
     if (s.imageQuery) {
-      const img = await findImage(s.imageQuery, path.join(dir, `image-${i}`), `${s.heading ? s.heading + ' — ' : ''}${s.narration}`, i === 0 ? { yuz: true, yedekler: ['emotional face portrait painting', 'old woman face portrait', 'old man face portrait', 'crying woman portrait painting', 'pensive man portrait painting'] } : {}).catch((e) => {
+      const img = await findImage(s.imageQuery, path.join(dir, `image-${i}`), `${s.heading ? s.heading + ' — ' : ''}${s.narration}`, i === 0 ? { yuz: true, foto: true, yedekler: ['elderly woman face close up photograph', 'old man face close up photograph', 'sad woman portrait photograph', 'child face close up photograph', 'pensive man portrait photograph'] } : { foto: true }).catch((e) => {
         log(`Görsel hatası: ${e.message}`);
         return null;
       });
@@ -66,8 +66,8 @@ export async function buildFromScript(script, dir, meta) {
   const ilkSahne = script.scenes[0];
   if (!scenes[0].image) {
     startImageBudget(3);
-    const tekrar = await findImage(ilkSahne.imageQuery || 'emotional face portrait painting', path.join(dir, 'image-0b'), ilkSahne.narration,
-      { yuz: true, yedekler: ['emotional face portrait painting', 'old woman face portrait', 'old man face portrait', 'woman portrait painting face', 'child face portrait painting'] }).catch(() => null);
+    const tekrar = await findImage(ilkSahne.imageQuery || 'elderly woman face close up photograph', path.join(dir, 'image-0b'), ilkSahne.narration,
+      { yuz: true, foto: true, yedekler: ['elderly woman face close up photograph', 'old man face close up photograph', 'sad woman portrait photograph', 'child face close up photograph', 'pensive man portrait photograph'] }).catch(() => null);
     if (tekrar) {
       Object.assign(scenes[0], { image: path.basename(tekrar.file), credit: tekrar.credit });
       credits.push(tekrar.credit);

@@ -79,11 +79,11 @@ Bu analizdeki niş için (${analysis.nis}) yeni ve özgün bir dikey video senar
 - 5 ile 6 sahne; her sahne 1-2 kısa cümle.
 - İLK SAHNE (hook) en önemli kare: heading, izleyicinin cevabını merak edeceği kısa ve çarpıcı bir soru olsun (en fazla 6 kelime).
 - İLK SAHNENİN SESLENDİRMESİ, heading ile AYNI cümle olsun (kelimesi kelimesine). Ekranda yazan soruyu anlatıcı da ilk saniyede söyler; göz ve kulak aynı merakı yakalar. Örn. heading "Komşu teyze tuzu neden bana sorardı?" → narration "Komşu teyze tuzu neden hep bana sorardı?" (en fazla 1-2 kelime fark olabilir). Başına "Hiç düşündünüz mü", "Size bir hikâye anlatayım" gibi dolgu koyma.
-  İlk sahnenin imageQuery'si mutlaka duygusal bir İNSAN YÜZÜ/portresi olsun (örn. "elderly woman portrait painting", "old man face portrait", "mother and child painting"); manzara, nesne ya da bina OLMASIN.
+  İlk sahnenin imageQuery'si mutlaka duygusal bir İNSAN YÜZÜ yakın plan FOTOĞRAFI olsun (örn. "elderly woman face close up photograph", "old man smiling portrait photograph", "mother hugging child photograph"); manzara, nesne ya da bina OLMASIN.
 - Son sahne "outro": seslendirmesi YALNIZCA döngü cümlesi olsun (ilk cümleye/başlıktaki soruya bağlanan kısa vurgu cümlesi); "takip et", "gönder" gibi çağrıları SESLENDİRME, ekranda zaten yazıyor. Video bu cümleyle bitsin ki başa sarınca kesintisiz devam etsin. Outro heading'i yorum yaptıracak kısa bir soru olsun.
 
 Sahne türleri: "hook" (heading zorunlu), "date" (year zorunlu; sadece konuda gerçekten önemli bir yıl/sayı varsa), "image" (görsel eşliğinde anlatım), "fact" (çarpıcı tek bilgi, heading zorunlu), "quote" (sadece kaynağı kesin alıntı), "outro".
-HER sahneye Wikimedia Commons'ta aranacak İngilizce, 3-5 kelimelik bir imageQuery yaz (sahnenin arka planı olacak). Sorgu, O SAHNEDE anlatılanı görsel olarak betimlesin: kim + ne yapıyor/nasıl + gerekirse ortam ve 'painting' ya da 'photograph' (örn. 'boy reading book to old man painting', 'old woman sewing by window painting', 'snowy village house winter photograph'). Soyut kavram (sevgi, fedakârlık) yazma, görünen şeyi yaz.
+HER sahneye Wikimedia Commons'ta aranacak İngilizce, 3-5 kelimelik bir imageQuery yaz (sahnenin arka planı olacak). Sorgu, O SAHNEDE anlatılanı görsel olarak betimlesin: kim + ne yapıyor/nasıl + gerekirse ortam + SONUNDA HER ZAMAN 'photograph' (örn. 'boy reading book to grandfather photograph', 'old woman sewing by window photograph', 'snowy village house winter photograph'). Tablo, gravür, ünlü kişi portresi ARAMA ('painting', 'portrait of' + ünlü isim YOK); gündelik hayattan gerçek fotoğraflar olsun. Soyut kavram (sevgi, fedakârlık) yazma, görünen şeyi yaz.
 
 JSON:
 {

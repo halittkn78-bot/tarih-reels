@@ -45,19 +45,19 @@ async function search(query) {
  * Bulamazsa sorguyu kısaltarak tekrar dener.
  * Döndürür: { file, credit } ya da bulunamazsa null
  */
-export async function findImage(query, outBase, context = '', { yuz = false, yedekler = [] } = {}) {
+export async function findImage(query, outBase, context = '', { yuz = false, yedekler = [], foto = false } = {}) {
   const words = query.split(/\s+/);
   const tries = [...new Set([query, words.slice(0, 3).join(' '), words.slice(0, 2).join(' '), ...yedekler])];
   for (const q of tries) {
     if (Date.now() > deadline + (yuz ? 120_000 : 0)) { log(`Görsel süresi doldu, "${query}" atlandı`); return null; }
-    const r = await tryQuery(q, outBase, context, yuz);
+    const r = await tryQuery(q, outBase, context, yuz, foto);
     if (r) return r;
     await new Promise((res) => setTimeout(res, 800));
   }
   return null;
 }
 
-async function tryQuery(query, outBase, context, yuz = false) {
+async function tryQuery(query, outBase, context, yuz = false, foto = false) {
   const pages = await search(query);
   const skipped = [];
   const adaylar = [];
@@ -87,7 +87,7 @@ async function tryQuery(query, outBase, context, yuz = false) {
   // Gemini adaylara bakıp sahneye en uygununu seçer; hiçbiri uymuyorsa null döner (başka sorgu denenir)
   let secilen = indirilen[0];
   if (context && process.env.GEMINI_API_KEY && indirilen.length) {
-    const karar = await gorselSec(indirilen, context, yuz).catch((e) => { log(`Görsel seçimi yapılamadı, ilk aday kullanılıyor: ${e.message.slice(0, 80)}`); return -1; });
+    const karar = await gorselSec(indirilen, context, yuz, foto).catch((e) => { log(`Görsel seçimi yapılamadı, ilk aday kullanılıyor: ${e.message.slice(0, 80)}`); return -1; });
     if (karar === 0) { log(`"${query}": adayların hiçbiri sahneye uymadı`); return null; }
     if (karar > 0 && indirilen[karar - 1]) secilen = indirilen[karar - 1];
   }
@@ -105,9 +105,9 @@ export async function yuzSec(dir, dosyalar, context) {
   return n >= 1 && n <= adaylar.length ? adaylar[n - 1].f : null;
 }
 
-async function gorselSec(adaylar, context, yuz = false) {
+async function gorselSec(adaylar, context, yuz = false, foto = false) {
   const models = (process.env.GEMINI_SELECT_MODELS || 'gemini-3.5-flash-lite,gemini-flash-latest').split(',');
-  const parts = [{ text: `Bir kısa video sahnesi için arka plan görseli seçiyoruz. Sahnede anlatılan:\n"${context}"\n\nAşağıda ${adaylar.length} aday görsel var (sırayla 1, 2, 3...). Sahnenin anlattığı kişiyi, nesneyi, duyguyu ya da ortamı EN İYİ yansıtan görseli seç. Bariz alakasız olanları (harita, belge, logo, alakasız bina/manzara, metin dolu sayfa) seçme. Hiçbiri sahneyle ilgili değilse 0 ver. Kişinin/konunun kareyi DOLDURDUĞU yakın ya da orta plan görselleri tercih et; altın çerçevesi, müze duvarı ya da paspartusu görünen tablo fotoğraflarını ve figürlerin küçük kaldığı uzak sahneleri seçme. Çıplaklık, derin dekolte, açık omuz/göğüs, şiddet ya da kan içeren görselleri ASLA seçme (YouTube dağıtımı kısıtlayabilir); böyle görseller uygun değildir.${yuz ? '\nBU VİDEONUN İLK KARESİ: İzleyiciyi ilk saniyede durduracak görsel lazım. YALNIZCA bir insan yüzünün YAKIN PLAN, net ve duygusu okunur göründüğü görseli seç (portre, yüz ifadesi belli). Kalabalık sahne, uzak çekim, sokak, manzara, yüzü küçük ya da belirsiz görseller UYMAZ; böyleyse 0 ver.' : ''}\nYalnızca JSON: {"secim": numara}` }];
+  const parts = [{ text: `Bir kısa video sahnesi için arka plan görseli seçiyoruz. Sahnede anlatılan:\n"${context}"\n\nAşağıda ${adaylar.length} aday görsel var (sırayla 1, 2, 3...). Sahnenin anlattığı kişiyi, nesneyi, duyguyu ya da ortamı EN İYİ yansıtan görseli seç. Bariz alakasız olanları (harita, belge, logo, alakasız bina/manzara, metin dolu sayfa) seçme. Hiçbiri sahneyle ilgili değilse 0 ver.${foto ? ' YALNIZCA gerçek FOTOĞRAF seç: tablo, gravür, çizim, illüstrasyon, heykel ve ünlü/tarihî kişi portreleri UYMAZ (bu bir tarih videosu değil, gündelik bir hikâye). Sıradan insanların doğal fotoğrafı olsun; böyle bir aday yoksa 0 ver.' : ''} Kişinin/konunun kareyi DOLDURDUĞU yakın ya da orta plan görselleri tercih et; altın çerçevesi, müze duvarı ya da paspartusu görünen tablo fotoğraflarını ve figürlerin küçük kaldığı uzak sahneleri seçme. Çıplaklık, derin dekolte, açık omuz/göğüs, şiddet ya da kan içeren görselleri ASLA seçme (YouTube dağıtımı kısıtlayabilir); böyle görseller uygun değildir.${yuz ? '\nBU VİDEONUN İLK KARESİ: İzleyiciyi ilk saniyede durduracak görsel lazım. YALNIZCA bir insan yüzünün YAKIN PLAN, net ve duygusu okunur göründüğü görseli seç (portre, yüz ifadesi belli). Kalabalık sahne, uzak çekim, sokak, manzara, yüzü küçük ya da belirsiz görseller UYMAZ; böyleyse 0 ver.' : ''}\nYalnızca JSON: {"secim": numara}` }];
   adaylar.forEach((a, i) => { parts.push({ text: `Görsel ${i + 1}:` }); parts.push({ inline_data: { mime_type: a.mime, data: a.buf.toString('base64') } }); });
   let son;
   for (const model of models) {
