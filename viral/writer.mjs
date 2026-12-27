@@ -85,9 +85,14 @@ Bu analizdeki niş için (${analysis.nis}) yeni ve özgün bir dikey video senar
 Sahne türleri: "hook" (heading zorunlu), "date" (year zorunlu; sadece konuda gerçekten önemli bir yıl/sayı varsa), "image" (görsel eşliğinde anlatım), "fact" (çarpıcı tek bilgi, heading zorunlu), "quote" (sadece kaynağı kesin alıntı), "outro".
 HER sahneye Wikimedia Commons'ta aranacak İngilizce, 3-5 kelimelik bir imageQuery yaz (sahnenin arka planı olacak). Sorgu, O SAHNEDE anlatılanı görsel olarak betimlesin: kim + ne yapıyor/nasıl + gerekirse ortam + SONUNDA HER ZAMAN 'photograph' (örn. 'boy reading book to grandfather photograph', 'old woman sewing by window photograph', 'snowy village house winter photograph'). Tablo, gravür, ünlü kişi portresi ARAMA ('painting', 'portrait of' + ünlü isim YOK); gündelik hayattan gerçek fotoğraflar olsun. Soyut kavram (sevgi, fedakârlık) yazma, görünen şeyi yaz.
 
+ANLATICI SESİ: Hikâye birinci ağızdan anlatılıyor. Anlatan kişinin cinsiyetini hikâyeye göre belirle ve "anlatici" alanına yaz:
+"kadin" (anlatan bir kız/kadınsa, örn. "kızım", "ablam bana…" diyen kız kardeş, gelin, anne olan anlatıcı) ya da "erkek".
+Video bu seçime göre kadın ya da erkek sesiyle seslendirilir; metindeki hitaplar ve ifadeler bu cinsiyete uygun olsun ("kızım" denen biri erkek sesle anlatılmasın).
+
 JSON:
 {
   "title": "video başlığı",
+  "anlatici": "kadin | erkek",
   "coverTitle": "kapakta büyük yazılacak, merak uyandıran 3-6 kelime",
   "caption": "Instagram açıklaması: ilk satır merak uyandıran tek cümle; ardından 1-2 cümle; sonra yorumlarda cevaplanacak bir soru; sonra \\"Bunu bilmeyen bir arkadaşına gönder 📩\\"; en sonda konuya özel TAM OLARAK 5 Türkçe hashtag",
   "sabitYorum": "videonun altına kanal sahibinin sabitleyeceği yorum: izleyicinin kendi hikâyesini anlatmaya davet eden kısa, samimi bir soru (1-2 cümle, sonunda bir emoji)",

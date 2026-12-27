@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { log, saveMeta } from '../src/lib.mjs';
+import { env, log, saveMeta } from '../src/lib.mjs';
 import { synthesize, geminiNarration } from '../src/tts.mjs';
 import { yuzSec, findImage, startImageBudget } from '../src/images.mjs';
 import { renderVideo } from '../src/render.mjs';
@@ -13,6 +13,11 @@ export async function buildFromScript(script, dir, meta) {
   let fullAudio = null;
   if (process.env.GEMINI_API_KEY) {
     try {
+      // Anlatıcı kadınsa kadın sesi, erkekse erkek sesi (ses perdesi kontrolü de buna göre)
+      const kadin = String(script.anlatici || '').toLowerCase().startsWith('kad');
+      process.env.GEMINI_VOICE = kadin ? env('VIRAL_VOICE_KADIN', 'Achernar') : env('VIRAL_VOICE_ERKEK', 'Puck');
+      process.env.GEMINI_MAX_HZ = kadin ? '1000' : '175';
+      log(`Anlatıcı: ${kadin ? 'kadın' : 'erkek'} (${process.env.GEMINI_VOICE})`);
       const seconds = await geminiNarration(script.scenes.map((s) => s.narration).join('\n\n'), path.join(dir, 'anlatim.wav'));
       fullAudio = { file: 'anlatim.wav', seconds };
       log(`Gemini seslendirmesi hazır (${seconds.toFixed(1)} sn)`);
