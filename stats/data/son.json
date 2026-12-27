@@ -1,11 +1,11 @@
 {
-  "tarih": "2026-12-26T21:30:29.960Z",
+  "tarih": "2026-12-27T00:52:44.553Z",
   "kanallar": [
     {
       "handle": "birdakikalikhikayel",
       "title": "Bir Dakikalık Hikâye",
       "subscribers": null,
-      "views": 13519,
+      "views": 13857,
       "videoCount": 15,
       "videos": [
         {
@@ -13,20 +13,20 @@
           "title": "Fırıncı neden bana hep yamuk ekmek verirdi? #shorts",
           "publishedAt": "2026-12-26T15:57:05+00:00",
           "seconds": 0,
-          "views": 1191,
+          "views": 1470,
           "likes": 9,
           "comments": 0,
-          "artis": 1191
+          "artis": 279
         },
         {
           "id": "Y9dgTVLQtAs",
           "title": "Terzi amca paçamı neden hiç kesmezdi? #shorts",
           "publishedAt": "2026-12-26T09:05:28+00:00",
           "seconds": 0,
-          "views": 1151,
-          "likes": 9,
+          "views": 1170,
+          "likes": 8,
           "comments": 0,
-          "artis": 1151
+          "artis": 19
         },
         {
           "id": "KYOOpkTibHE",
@@ -36,7 +36,7 @@
           "views": 1043,
           "likes": 3,
           "comments": 0,
-          "artis": 1043
+          "artis": 0
         },
         {
           "id": "OM5YEYOU1iI",
@@ -46,7 +46,7 @@
           "views": 1,
           "likes": 0,
           "comments": 0,
-          "artis": 1
+          "artis": 0
         },
         {
           "id": "zaeYuqZRENw",
@@ -63,10 +63,10 @@
           "title": "Komşu teyze tuzu neden hep bana sorardı? #shorts",
           "publishedAt": "2026-12-24T21:33:21+00:00",
           "seconds": 0,
-          "views": 1201,
+          "views": 1202,
           "likes": 7,
           "comments": 0,
-          "artis": 106
+          "artis": 1
         },
         {
           "id": "_UCm72GEgHk",
@@ -83,10 +83,10 @@
           "title": "Babamın tırnakları neden hep maviydi? #shorts",
           "publishedAt": "2026-12-24T10:30:33+00:00",
           "seconds": 0,
-          "views": 7,
+          "views": 8,
           "likes": 0,
           "comments": 0,
-          "artis": 0
+          "artis": 1
         },
         {
           "id": "oSDlNf0VF-U",
@@ -96,27 +96,27 @@
           "views": 1826,
           "likes": 10,
           "comments": 0,
-          "artis": 121
+          "artis": 0
         },
         {
           "id": "E-J5-hHimV0",
           "title": "Öğretmenim her gün neden fazladan simit alırdı? #shorts",
           "publishedAt": "2026-12-23T10:13:41+00:00",
           "seconds": 0,
-          "views": 2127,
+          "views": 2164,
           "likes": 13,
           "comments": 0,
-          "artis": 268
+          "artis": 37
         },
         {
           "id": "Gwu3HFyvmMo",
           "title": "Yaşlı komşum her gece neden duvarıma vururdu? #shorts",
           "publishedAt": "2026-12-23T00:39:52+00:00",
           "seconds": 0,
-          "views": 1108,
+          "views": 1109,
           "likes": 11,
           "comments": 0,
-          "artis": 14
+          "artis": 1
         },
         {
           "id": "AJfVvVNDJpA",
@@ -156,7 +156,7 @@
           "views": 1214,
           "likes": 12,
           "comments": 0,
-          "artis": 1
+          "artis": 0
         }
       ]
     }
