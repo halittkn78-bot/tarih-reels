@@ -68,7 +68,10 @@ const Scene = ({ scene, index, total, title, handle }) => {
         {scene.type === 'image' && scene.heading && <ImageTitle scene={scene} pop={pop} />}
         {scene.type === 'outro' && <Outro scene={scene} pop={pop} title={title} handle={handle} />}
       </AbsoluteFill>
-      <Captions text={scene.narration} frames={durationInFrames} words={scene.words} />
+      {/* İlk sahnede soru zaten büyük yazıyla ekranda; aynı cümleyi altyazıda tekrar gösterip yüzü kapatma */}
+      {!(scene.type === 'hook' && benzer(scene.heading, scene.narration)) && (
+        <Captions text={scene.narration} frames={durationInFrames} words={scene.words} />
+      )}
       {/* Görsel kaynakları videoda gösterilmez; lisans gereği açıklamada ("Görseller:" satırı) yer alır */}
     </AbsoluteFill>
   );
@@ -125,10 +128,17 @@ const heading = (size) => ({
   color: PAPER, textAlign: 'center', textShadow: '0 4px 10px rgba(0,0,0,0.85), 0 0 40px rgba(0,0,0,0.6)',
 });
 
+const sade = (t) => String(t || '').toLocaleLowerCase('tr').replace(/[^a-zçğıöşü0-9 ]/g, '').split(/\s+/).filter(Boolean);
+const benzer = (a, b) => {
+  const x = sade(a), y = new Set(sade(b));
+  return x.length > 0 && x.filter((w) => y.has(w)).length / x.length >= 0.6;
+};
+
 const Hook = ({ scene, pop }) => (
-  <div style={{ marginTop: 120, transform: `scale(${0.85 + pop * 0.15})`, opacity: pop }}>
-    <div style={{ ...heading(138), textShadow: '0 6px 14px rgba(0,0,0,0.95), 0 0 60px rgba(0,0,0,0.8)' }}>{scene.heading}</div>
-    <div style={{ width: 160 * pop, height: 8, background: GOLD, margin: '40px auto 0' }} />
+  <div style={{ marginTop: -70, transform: `scale(${0.85 + pop * 0.15})`, opacity: pop }}>
+    {/* Soru üst kısımda: yüz ekranın ortasında açıkça görünsün */}
+    <div style={{ ...heading(108), lineHeight: 1.08, textShadow: '0 6px 14px rgba(0,0,0,0.95), 0 0 60px rgba(0,0,0,0.8)' }}>{scene.heading}</div>
+    <div style={{ width: 160 * pop, height: 8, background: GOLD, margin: '30px auto 0' }} />
     {scene.sub ? <div style={{ ...sub, marginTop: 30 }}>{scene.sub}</div> : null}
   </div>
 );
