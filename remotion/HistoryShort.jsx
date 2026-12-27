@@ -135,7 +135,7 @@ const benzer = (a, b) => {
 };
 
 const Hook = ({ scene, pop }) => (
-  <div style={{ marginTop: -70, transform: `scale(${0.85 + pop * 0.15})`, opacity: pop }}>
+  <div style={{ marginTop: -20, transform: `scale(${0.85 + pop * 0.15})`, opacity: pop }}>
     {/* Soru üst kısımda: yüz ekranın ortasında açıkça görünsün */}
     <div style={{ ...heading(108), lineHeight: 1.08, textShadow: '0 6px 14px rgba(0,0,0,0.95), 0 0 60px rgba(0,0,0,0.8)' }}>{scene.heading}</div>
     <div style={{ width: 160 * pop, height: 8, background: GOLD, margin: '30px auto 0' }} />
