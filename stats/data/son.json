@@ -1,32 +1,42 @@
 {
-  "tarih": "2026-12-28T15:47:54.562Z",
+  "tarih": "2026-12-28T18:46:47.329Z",
   "kanallar": [
     {
       "handle": "birdakikalikhikayel",
       "title": "Bir Dakikalık Hikâye",
       "subscribers": null,
-      "views": 17897,
+      "views": 17869,
       "videoCount": 15,
       "videos": [
+        {
+          "id": "e3ToYj58h1c",
+          "title": "Halam düğünüme neden eski elbiseyle geldi? #shorts",
+          "publishedAt": "2026-12-28T16:58:05+00:00",
+          "seconds": 0,
+          "views": 828,
+          "likes": 6,
+          "comments": 0,
+          "artis": 828
+        },
         {
           "id": "kTTJtBmlZpM",
           "title": "Eczacı amca fiyatları neden hep karalardı? #shorts",
           "publishedAt": "2026-12-28T11:13:23+00:00",
           "seconds": 0,
-          "views": 814,
-          "likes": 6,
+          "views": 1072,
+          "likes": 5,
           "comments": 0,
-          "artis": 814
+          "artis": 1072
         },
         {
           "id": "Ob8eqbCrK10",
           "title": "Üvey babam avucunu neden benden saklardı? #shorts",
           "publishedAt": "2026-12-27T18:31:35+00:00",
           "seconds": 0,
-          "views": 1990,
+          "views": 2258,
           "likes": 6,
           "comments": 0,
-          "artis": 1081
+          "artis": 1349
         },
         {
           "id": "OrNYmM9bJfo",
@@ -43,20 +53,20 @@
           "title": "Fırıncı neden bana hep yamuk ekmek verirdi? #shorts",
           "publishedAt": "2026-12-26T15:57:05+00:00",
           "seconds": 0,
-          "views": 2444,
+          "views": 2496,
           "likes": 15,
           "comments": 0,
-          "artis": 202
+          "artis": 254
         },
         {
           "id": "Y9dgTVLQtAs",
           "title": "Terzi amca paçamı neden hiç kesmezdi? #shorts",
           "publishedAt": "2026-12-26T09:05:28+00:00",
           "seconds": 0,
-          "views": 1228,
+          "views": 1229,
           "likes": 9,
           "comments": 0,
-          "artis": 5
+          "artis": 6
         },
         {
           "id": "KYOOpkTibHE",
@@ -145,16 +155,6 @@
           "seconds": 0,
           "views": 1198,
           "likes": 7,
-          "comments": 0,
-          "artis": 0
-        },
-        {
-          "id": "Y1nDFU-C8rE",
-          "title": "Büyükannem her gün iğneyi neden bana uzatırdı? 🥺 #shorts",
-          "publishedAt": "2026-12-21T21:29:31+00:00",
-          "seconds": 0,
-          "views": 1435,
-          "likes": 13,
           "comments": 0,
           "artis": 0
         }
