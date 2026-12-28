@@ -1,22 +1,32 @@
 {
-  "tarih": "2026-12-28T09:56:50.883Z",
+  "tarih": "2026-12-28T12:54:34.049Z",
   "kanallar": [
     {
       "handle": "birdakikalikhikayel",
       "title": "Bir Dakikalık Hikâye",
       "subscribers": null,
-      "views": 18094,
+      "views": 17468,
       "videoCount": 15,
       "videos": [
+        {
+          "id": "kTTJtBmlZpM",
+          "title": "Eczacı amca fiyatları neden hep karalardı? #shorts",
+          "publishedAt": "2026-12-28T11:13:23+00:00",
+          "seconds": 0,
+          "views": 385,
+          "likes": 4,
+          "comments": 0,
+          "artis": 385
+        },
         {
           "id": "Ob8eqbCrK10",
           "title": "Üvey babam avucunu neden benden saklardı? #shorts",
           "publishedAt": "2026-12-27T18:31:35+00:00",
           "seconds": 0,
-          "views": 1822,
+          "views": 1990,
           "likes": 6,
           "comments": 0,
-          "artis": 913
+          "artis": 1081
         },
         {
           "id": "OrNYmM9bJfo",
@@ -33,20 +43,20 @@
           "title": "Fırıncı neden bana hep yamuk ekmek verirdi? #shorts",
           "publishedAt": "2026-12-26T15:57:05+00:00",
           "seconds": 0,
-          "views": 2410,
+          "views": 2444,
           "likes": 15,
           "comments": 0,
-          "artis": 168
+          "artis": 202
         },
         {
           "id": "Y9dgTVLQtAs",
           "title": "Terzi amca paçamı neden hiç kesmezdi? #shorts",
           "publishedAt": "2026-12-26T09:05:28+00:00",
           "seconds": 0,
-          "views": 1227,
+          "views": 1228,
           "likes": 9,
           "comments": 0,
-          "artis": 4
+          "artis": 5
         },
         {
           "id": "KYOOpkTibHE",
@@ -145,16 +155,6 @@
           "seconds": 0,
           "views": 1435,
           "likes": 13,
-          "comments": 0,
-          "artis": 0
-        },
-        {
-          "id": "IeeQ3feWedE",
-          "title": "Dedemin omzu neden hep ıslaktı? 🥺 #shorts",
-          "publishedAt": "2026-12-21T20:43:28+00:00",
-          "seconds": 0,
-          "views": 1214,
-          "likes": 12,
           "comments": 0,
           "artis": 0
         }
