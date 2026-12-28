@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { env, log, saveMeta } from '../src/lib.mjs';
 import { synthesize, geminiNarration } from '../src/tts.mjs';
-import { yuzSec, findImage, startImageBudget } from '../src/images.mjs';
+import { gorselleriKaydet, yuzSec, findImage, startImageBudget } from '../src/images.mjs';
 import { renderVideo } from '../src/render.mjs';
 import { hizala, muzik } from '../src/polish.mjs';
 import { FPS } from '../src/constants.mjs';
@@ -29,6 +29,7 @@ export async function buildFromScript(script, dir, meta) {
   const scenes = [];
   startImageBudget(8);
   const credits = [];
+  const secilenler = [];
   for (const [i, s] of script.scenes.entries()) {
     // Viral videolarda tarihe özel "Bunu biliyor muydunuz?" etiketi çıkmasın (senaryo kendi etiketini verebilir)
     const scene = { label: '', ...s };
@@ -47,6 +48,7 @@ export async function buildFromScript(script, dir, meta) {
         scene.image = path.basename(img.file);
         scene.credit = img.credit;
         credits.push(img.credit);
+        secilenler.push(img.title);
       } else {
         log(`"${s.imageQuery}" için uygun lisanslı görsel bulunamadı, görselsiz devam`);
       }
@@ -76,6 +78,7 @@ export async function buildFromScript(script, dir, meta) {
     if (tekrar) {
       Object.assign(scenes[0], { image: path.basename(tekrar.file), credit: tekrar.credit });
       credits.push(tekrar.credit);
+      secilenler.push(tekrar.title);
     } else {
       const secilen = await yuzSec(dir, [...new Set(scenes.filter((s) => s.image).map((s) => s.image))], ilkSahne.narration);
       if (secilen) {
@@ -85,6 +88,8 @@ export async function buildFromScript(script, dir, meta) {
       } else log('UYARI: İlk kare için yüz bulunamadı');
     }
   }
+
+  gorselleriKaydet(secilenler);
 
   // Görseli bulunamayan sahnelere, videoda bulunan diğer görselleri sırayla ver
   const found = scenes.filter((s) => s.image);

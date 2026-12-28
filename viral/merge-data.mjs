@@ -14,3 +14,5 @@ for (const f of fs.existsSync(path.join(backup, 'analizler')) ? fs.readdirSync(p
   const to = path.join(D, 'analizler', f);
   if (!fs.existsSync(to)) { fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(backup, 'analizler', f), to); }
 }
+const gorseller = [...new Set([...read(path.join(D, 'kullanilan-gorseller.json'), []), ...read(path.join(backup, 'kullanilan-gorseller.json'), [])])].slice(-400);
+fs.writeFileSync(path.join(D, 'kullanilan-gorseller.json'), JSON.stringify(gorseller, null, 1));

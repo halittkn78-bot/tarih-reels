@@ -1,5 +1,6 @@
 import fs from 'node:fs';
-import { log } from './lib.mjs';
+import path from 'node:path';
+import { log, ROOT } from './lib.mjs';
 
 // Wikimedia, iletişim adresi içermeyen tarayıcı kimliklerini engelliyor
 const UA = 'TarihReelsBot/1.0 (https://github.com/halittkn78-bot/tarih-reels; kisisel egitim projesi)';
@@ -57,6 +58,20 @@ export async function findImage(query, outBase, context = '', { yuz = false, yed
   return null;
 }
 
+// Son videolarda kullanılan görseller tekrar seçilmesin (viral/data/kullanilan-gorseller.json)
+const KULLANILAN = path.join(ROOT, 'viral', 'data', 'kullanilan-gorseller.json');
+let kullanilan = null;
+function kullanilanlar() {
+  if (!kullanilan) { try { kullanilan = new Set(JSON.parse(fs.readFileSync(KULLANILAN, 'utf8'))); } catch { kullanilan = new Set(); } }
+  return kullanilan;
+}
+export function gorselleriKaydet(basliklar) {
+  const liste = [...kullanilanlar(), ...basliklar.filter(Boolean)];
+  const son = [...new Set(liste)].slice(-400);
+  fs.mkdirSync(path.dirname(KULLANILAN), { recursive: true });
+  fs.writeFileSync(KULLANILAN, JSON.stringify(son, null, 1));
+}
+
 async function tryQuery(query, outBase, context, yuz = false, foto = false) {
   const pages = await search(query);
   const skipped = [];
@@ -64,6 +79,7 @@ async function tryQuery(query, outBase, context, yuz = false, foto = false) {
   for (const p of pages) {
     const info = p.imageinfo?.[0];
     if (!info || !/jpeg|png/.test(info.mime) || info.width < 700) continue;
+    if (kullanilanlar().has(p.title)) continue;
     const meta = info.extmetadata ?? {};
     const license = strip(meta.LicenseShortName?.value);
     if (!OK_LICENSE.test(license)) { skipped.push(`${p.title} [${license || 'lisans yok'}]`); continue; }
@@ -93,7 +109,7 @@ async function tryQuery(query, outBase, context, yuz = false, foto = false) {
   }
   const file = `${outBase}.${secilen.mime === 'image/png' ? 'png' : 'jpg'}`;
   fs.writeFileSync(file, secilen.buf);
-  return { file, credit: `${secilen.artist} · ${secilen.license} · Wikimedia Commons` };
+  return { file, title: secilen.p.title, credit: `${secilen.artist} · ${secilen.license} · Wikimedia Commons` };
 }
 
 /** Gemini'ye aday görselleri gösterip sahne metnine en uygun olanın numarasını sorar (0 = hiçbiri). */
