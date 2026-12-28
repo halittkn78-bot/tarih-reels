@@ -51,6 +51,15 @@ Daha önce yapılan videolar (bunları ve çok benzerlerini tekrar etme):
 ${used}
 
 ${performans()}
+ALTIN ŞABLON (kanalın en iyi tutan videosu "Fırıncı", izleyicilerin ortalama %72'si izledi). Her senaryoyu bu vuruş sırasıyla kur, ama konu/kişi/nesne tamamen yeni olsun:
+1) SORU (≈3 sn): Gündelik, somut ve fiziksel olarak tuhaf bir detay soru olarak. → "Fırıncı neden bana hep yamuk ekmek verirdi?"
+2) TUHAFLAŞTIRMA (≈3 sn): Durumu daha da garipleştiren ikinci bir davranış (çoğunlukla bir ret/inat). → "'Bu satılmaz' der, para da almazdı."
+3) SUÇÜSTÜ (≈4 sn): "Ama bir gün…" ile anlatıcı onu bunu BİLEREK yaparken yakalar. → "Ama bir sabah onu, hamuru bilerek yamulturken gördüm."
+4) SIR / TEK CÜMLE DİYALOG (≈5 sn): Yakalanan kişi kısa, fısıltılı bir cümle söyler; bir sır ya da yasak içerir. → "Şaşkınca baktım. Fırıncı kızardı ve fısıldadı: 'Sakın annene söyleme.'"
+5) ÇÖZÜM (≈8 sn): "Yıllar sonra öğrendim:" + iyiliğin ASIL nedeni; mümkünse birinin onurunu/gururunu korumak gibi ikinci bir katman. → "Paramız yoktu, annem de sadaka kabul etmezdi. Yamuk ekmek, onu utandırmadan bizi doyurmanın yoluymuş."
+6) DÖNGÜ (≈3 sn): Başlıktaki tuhaf detayı cevapla tekrar eden tek cümle. → "İşte bu yüzden ekmeğimiz hep yamuktu."
+Toplam 60-72 kelime, 6 sahne. Görseller: 1) yüz yakın plan, 2-3) eller/nesne detay çekimi (ör. hamur yoğuran eller), 4) şaşırmış ya da duygulu bir yüz, 5) duygusal bir anne/aile fotoğrafı.
+
 KAZANAN FORMÜL (kanalda 1000+ izlenme alan videoların ortak noktası):
 - Sevilen birinin (dede, nine, anne, baba, abla, öğretmen, komşu, esnaf, yabancı biri…) her gün tekrarladığı küçük, tuhaf bir alışkanlığı ya da gizemi
   → sonunda bunun aslında anlatıcı için yapılmış gizli bir fedakârlık olduğu ortaya çıkar.
