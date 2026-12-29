@@ -81,6 +81,7 @@ async function openverseAdaylari(query, foto) {
     const r = await fetch(u, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(20_000) });
     if (!r.ok) { log(`Openverse ${r.status}`); return []; }
     const j = await r.json();
+    log(`Openverse "${sadeSorgu(query)}": ${j.result_count ?? (j.results || []).length} sonuç${(j.results || [])[0] ? `, örnek: ${j.results[0].filetype}/${j.results[0].width}px` : ''}`);
     return (j.results || [])
       .filter((x) => x.url && /jpe?g|png/i.test(x.filetype || x.url) && (!x.width || x.width >= 700))
       .map((x) => ({
