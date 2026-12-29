@@ -72,31 +72,76 @@ export function gorselleriKaydet(basliklar) {
   fs.writeFileSync(KULLANILAN, JSON.stringify(son, null, 1));
 }
 
-async function tryQuery(query, outBase, context, yuz = false, foto = false) {
+const sadeSorgu = (q) => q.replace(/\b(photograph|photo|painting|portrait of)\b/gi, ' ').replace(/\s+/g, ' ').trim();
+
+// Ek görsel kaynakları: Openverse (anahtarsız; Flickr vb. Creative Commons fotoğraflar) ve varsa Pexels (PEXELS_API_KEY)
+async function openverseAdaylari(query, foto) {
+  try {
+    const u = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(sadeSorgu(query))}&license_type=commercial,modification&page_size=20&mature=false${foto ? '&category=photograph' : ''}`;
+    const r = await fetch(u, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(20_000) });
+    if (!r.ok) { log(`Openverse ${r.status}`); return []; }
+    const j = await r.json();
+    return (j.results || [])
+      .filter((x) => x.url && /jpe?g|png/i.test(x.filetype || x.url) && (!x.width || x.width >= 700))
+      .map((x) => ({
+        p: { title: `openverse:${x.id}` },
+        info: { url: x.url, thumburl: x.url, mime: /png/i.test(x.filetype || x.url) ? 'image/png' : 'image/jpeg', width: x.width || 1000 },
+        license: `CC ${String(x.license || '').toUpperCase()} ${x.license_version || ''}`.trim(),
+        artist: x.creator || 'Bilinmiyor',
+        kaynak: `Openverse/${x.source || ''}`,
+      }));
+  } catch (e) { log(`Openverse hatası: ${e.message.slice(0, 60)}`); return []; }
+}
+
+async function pexelsAdaylari(query) {
+  const key = process.env.PEXELS_API_KEY;
+  if (!key) return [];
+  try {
+    const r = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(sadeSorgu(query))}&per_page=15&orientation=portrait`, { headers: { Authorization: key }, signal: AbortSignal.timeout(20_000) });
+    if (!r.ok) { log(`Pexels ${r.status}`); return []; }
+    const j = await r.json();
+    return (j.photos || []).map((x) => ({
+      p: { title: `pexels:${x.id}` },
+      info: { url: x.src?.large2x || x.src?.original, thumburl: x.src?.large2x || x.src?.original, mime: 'image/jpeg', width: x.width },
+      license: 'Pexels Lisansı',
+      artist: x.photographer || 'Pexels',
+      kaynak: 'Pexels',
+    }));
+  } catch (e) { log(`Pexels hatası: ${e.message.slice(0, 60)}`); return []; }
+}
+
+async function wikimediaAdaylari(query) {
   const pages = await search(query);
   const skipped = [];
   const adaylar = [];
   for (const p of pages) {
     const info = p.imageinfo?.[0];
     if (!info || !/jpeg|png/.test(info.mime) || info.width < 700) continue;
-    if (kullanilanlar().has(p.title)) continue;
     const meta = info.extmetadata ?? {};
     const license = strip(meta.LicenseShortName?.value);
     if (!OK_LICENSE.test(license)) { skipped.push(`${p.title} [${license || 'lisans yok'}]`); continue; }
-    adaylar.push({ p, info, license, artist: strip(meta.Artist?.value) || 'Bilinmiyor' });
-    if (adaylar.length >= 6) break;
+    adaylar.push({ p, info, license, artist: strip(meta.Artist?.value) || 'Bilinmiyor', kaynak: 'Wikimedia Commons' });
   }
-  if (!adaylar.length) {
-    log(`"${query}": ${pages.length} sonuç, uygun olmayan lisanslar: ${skipped.slice(0, 4).join(', ') || '-'}`);
-    return null;
-  }
+  if (!adaylar.length && pages.length) log(`"${query}": Wikimedia'da uygun lisans yok: ${skipped.slice(0, 3).join(', ') || '-'}`);
+  return adaylar;
+}
+
+async function tryQuery(query, outBase, context, yuz = false, foto = false) {
+  // Duygusal videolarda önce gerçek hayat fotoğrafları (Pexels, Openverse), tarih videolarında önce Wikimedia
+  const [px, ov, wm] = await Promise.all([foto ? pexelsAdaylari(query) : [], openverseAdaylari(query, foto), wikimediaAdaylari(query)]);
+  const temiz = (l) => l.filter((a) => !kullanilanlar().has(a.p.title));
+  const sira = foto ? [temiz(px).slice(0, 4), temiz(ov).slice(0, 4), temiz(wm).slice(0, 2)] : [temiz(wm).slice(0, 4), temiz(ov).slice(0, 3)];
+  const adaylar = sira.flat().slice(0, 8);
+  if (!adaylar.length) { log(`"${query}": hiçbir kaynakta uygun görsel yok`); return null; }
 
   // Adayları indir (küçük boyda değerlendirmek için tam boy yeterli; 1280 px)
   const indirilen = [];
   for (const a of adaylar) {
-    const img = await fetch(a.info.thumburl ?? a.info.url, { headers: { 'User-Agent': UA } });
+    const img = await fetch(a.info.thumburl ?? a.info.url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30_000) }).catch(() => null);
+    if (!img) continue;
     if (!img.ok) { log(`Görsel indirilemedi (${img.status}): ${a.p.title}`); continue; }
-    indirilen.push({ ...a, buf: Buffer.from(await img.arrayBuffer()), mime: a.info.mime.includes('png') ? 'image/png' : 'image/jpeg' });
+    if (Number(img.headers.get('content-length') || 0) > 15e6) continue;
+    indirilen.push({ ...a, buf: Buffer.from(await img.arrayBuffer()), mime: (img.headers.get('content-type') || a.info.mime).includes('png') ? 'image/png' : 'image/jpeg' });
   }
   if (!indirilen.length) return null;
 
@@ -109,7 +154,7 @@ async function tryQuery(query, outBase, context, yuz = false, foto = false) {
   }
   const file = `${outBase}.${secilen.mime === 'image/png' ? 'png' : 'jpg'}`;
   fs.writeFileSync(file, secilen.buf);
-  return { file, title: secilen.p.title, credit: `${secilen.artist} · ${secilen.license} · Wikimedia Commons` };
+  return { file, title: secilen.p.title, credit: `${secilen.artist} · ${secilen.license} · ${secilen.kaynak || 'Wikimedia Commons'}` };
 }
 
 /** Gemini'ye aday görselleri gösterip sahne metnine en uygun olanın numarasını sorar (0 = hiçbiri). */

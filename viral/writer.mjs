@@ -55,6 +55,10 @@ ${performans()}
 SESLENDİRME DUYGUSU: Her sahneye "ton" alanı yaz (İngilizce, 2-4 kelime). Anlatıcı o sahneyi bu duyguyla okur; cümlenin anlamına göre seç:
 merak → "curious, intrigued"; garip detay → "puzzled, slightly suspicious"; yakalama anı → "tense, excited"; fısıltı/sır → "whispering, secretive"; gerçeğin ortaya çıkışı → "emotional, voice breaking"; son cümle → "soft, quiet, tearful". Aynı tonu üst üste tekrar etme.
 
+KONU SEÇİMİ (çok önemli): Konu HERKESİN hayatında olan, popüler ve tanıdık bir nesne ya da alışkanlık etrafında olsun: ekmek, çay, gazete, telefon, ayakkabı, mont, harçlık, okul çantası, yemek tabağı, otobüs bileti, bayram harçlığı, düğün, doğum günü, karne günü gibi.
+Az bilinen, uzak ya da özel durumlar (koltuk değneği, kantin kavanozu, nadir meslek aletleri) SEÇME. Başlıktaki soru ilk okumada anlaşılsın; izleyici kaydırmadan önce "bu benim de başıma geldi / bunu biliyorum" demeli.
+Kişi de tanıdık olsun: anne, baba, dede, nine, abla, abi, öğretmen, komşu, bakkal, fırıncı, otobüs şoförü gibi.
+
 ALTIN ŞABLON (kanalın en iyi tutan videosu "Fırıncı", izleyicilerin ortalama %72'si izledi). Her senaryoyu bu vuruş sırasıyla kur, ama konu/kişi/nesne tamamen yeni olsun:
 1) SORU (≈3 sn): Gündelik, somut ve fiziksel olarak tuhaf bir detay soru olarak. → "Fırıncı neden bana hep yamuk ekmek verirdi?"
 2) TUHAFLAŞTIRMA (≈3 sn): Durumu daha da garipleştiren ikinci bir davranış (çoğunlukla bir ret/inat). → "'Bu satılmaz' der, para da almazdı."
