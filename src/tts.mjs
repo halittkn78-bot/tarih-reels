@@ -117,7 +117,7 @@ export async function geminiNarration(text, outFile, deneme = 0) {
   const tarz = stil === 'epik'
     ? 'as a serious documentary narrator with a deep, low, steady voice: plain and flat natural intonation like reading the news, NO sing-song melody, NO rising and falling tune, NO theatrical or dramatic acting, no exaggerated emphasis, calm confident authority, steady even pace (about 2 words per second), short natural pauses between paragraphs only'
     : stil === 'duygusal'
-    ? 'as a warm, emotional storyteller telling a true memory about someone they loved: sincere, heartfelt and intimate, with a touch of emotion at the reveal near the end. Keep a calm, unhurried but steady pace, like telling a memory to a friend (about 2 words per second), letting each sentence land: only short pauses between paragraphs, no long silences, no sighs or crying sounds, never slow or dragging, never theatrical'
+    ? 'as a deeply emotional storyteller remembering someone they loved and lost: warm, soft and intimate voice full of feeling, as if holding back tears; the voice softens and slightly trembles at the reveal near the end and on the last sentence, real heartfelt emotion in every line. Calm, unhurried pace (about 2 words per second), short pauses only (never longer than half a second), no sighs, no crying sounds, never theatrical or exaggerated'
     : 'as an energetic, gripping documentary narrator for a viral short video: fast pace, confident, dramatic emphasis on surprising facts, short pauses between paragraphs, never monotone';
   const prompt = `Read the following Turkish text aloud in Turkish ${tarz}. Only read the Turkish text, nothing else.\n\n${text}`;
   let lastErr, inceYedek = null;
