@@ -89,7 +89,8 @@ Bu analizdeki niş için (${analysis.nis}) yeni ve özgün bir dikey video senar
 - İLK SAHNE (hook) en önemli kare: heading, izleyicinin cevabını merak edeceği kısa ve çarpıcı bir soru olsun (en fazla 6 kelime).
 - İLK SAHNENİN SESLENDİRMESİ, heading ile AYNI cümle olsun (kelimesi kelimesine). Ekranda yazan soruyu anlatıcı da ilk saniyede söyler; göz ve kulak aynı merakı yakalar. Örn. heading "Komşu teyze tuzu neden bana sorardı?" → narration "Komşu teyze tuzu neden hep bana sorardı?" (en fazla 1-2 kelime fark olabilir). Başına "Hiç düşündünüz mü", "Size bir hikâye anlatayım" gibi dolgu koyma.
   İlk sahnenin imageQuery'si mutlaka duygusal bir İNSAN YÜZÜ yakın plan FOTOĞRAFI olsun (örn. "elderly woman face close up photograph", "old man smiling portrait photograph", "mother hugging child photograph"); manzara, nesne ya da bina OLMASIN.
-- Son sahne "outro": seslendirmesi YALNIZCA döngü cümlesi olsun (ilk cümleye/başlıktaki soruya bağlanan kısa vurgu cümlesi); "takip et", "gönder" gibi çağrıları SESLENDİRME, ekranda zaten yazıyor. Video bu cümleyle bitsin ki başa sarınca kesintisiz devam etsin. Outro heading'i yorum yaptıracak kısa bir soru olsun.
+- Son sahne "outro": seslendirmesi YALNIZCA döngü cümlesi olsun (ilk cümleye/başlıktaki soruya bağlanan kısa vurgu cümlesi); "takip et", "gönder" gibi çağrıları SESLENDİRME, ekranda zaten yazıyor. Video bu cümleyle bitsin ki başa sarınca kesintisiz devam etsin. Outro heading'i YORUM YAPTIRAN, 1-2 kelimeyle cevaplanabilen kişisel bir soru olsun (örn. "Senin fırıncın kimdi?", "Sana kim böyle baktı?"); ekranda altına "Cevabını yorumlara yaz" yazılır.
+  Outro sahnesine "paylas" alanı ekle: hikâyeye göre kime gönderileceğini söyleyen 3-5 kelime (örn. "Bunu annene gönder", "Bunu ablana gönder", "Bunu en iyi arkadaşına gönder").
 
 Sahne türleri: "hook" (heading zorunlu), "date" (year zorunlu; sadece konuda gerçekten önemli bir yıl/sayı varsa), "image" (görsel eşliğinde anlatım), "fact" (çarpıcı tek bilgi, heading zorunlu), "quote" (sadece kaynağı kesin alıntı), "outro".
 HER sahneye Wikimedia Commons'ta aranacak İngilizce, 3-5 kelimelik bir imageQuery yaz (sahnenin arka planı olacak). Sorgu, O SAHNEDE anlatılanı görsel olarak betimlesin: kim + ne yapıyor/nasıl + gerekirse ortam + SONUNDA HER ZAMAN 'photograph' (örn. 'boy reading book to grandfather photograph', 'old woman sewing by window photograph', 'snowy village house winter photograph'). Tablo, gravür, ünlü kişi portresi ARAMA ('painting', 'portrait of' + ünlü isim YOK); gündelik hayattan gerçek fotoğraflar olsun. Soyut kavram (sevgi, fedakârlık) yazma, görünen şeyi yaz.
@@ -104,11 +105,11 @@ JSON:
   "anlatici": "kadin | erkek",
   "coverTitle": "kapakta büyük yazılacak, merak uyandıran 3-6 kelime",
   "caption": "Instagram açıklaması: ilk satır merak uyandıran tek cümle; ardından 1-2 cümle; sonra yorumlarda cevaplanacak bir soru; sonra \\"Bunu bilmeyen bir arkadaşına gönder 📩\\"; en sonda konuya özel TAM OLARAK 5 Türkçe hashtag",
-  "sabitYorum": "videonun altına kanal sahibinin sabitleyeceği yorum: izleyicinin kendi hikâyesini anlatmaya davet eden kısa, samimi bir soru (1-2 cümle, sonunda bir emoji)",
+  "sabitYorum": "videonun altına kanal sahibinin sabitleyeceği yorum: cevaplaması ÇOK KOLAY, tek kelime/isimle cevaplanabilen kişisel bir soru + basit bir talimat (örn. \"Senin hayatında böyle bir fırıncı var mıydı? Sadece adını yaz, birlikte analım 🤍\"). Uzun hikâye isteme; insanlar kısa cevap yazar.",
   "youtubeTitle": "YouTube Shorts başlığı: merak uyandıran, en fazla 70 karakter, sonunda #shorts; yukarıdaki çeşitlilik kuralına uy",
   "youtubeDescription": "YouTube açıklaması: 2-3 cümle özet, sonra bir yorum sorusu, en sonda 3-5 hashtag (#shorts dahil)",
   "scenes": [
-    {"type": "hook|date|image|fact|quote|outro", "narration": "seslendirilecek metin", "heading": "ekranda büyük yazı, en fazla 6 kelime", "sub": "isteğe bağlı", "year": "isteğe bağlı", "imageQuery": "zorunlu, İngilizce"}
+    {"type": "hook|date|image|fact|quote|outro", "narration": "seslendirilecek metin", "heading": "ekranda büyük yazı, en fazla 6 kelime", "sub": "isteğe bağlı", "year": "isteğe bağlı", "paylas": "sadece outro için", "imageQuery": "zorunlu, İngilizce"}
   ],
   "kurgu": true ya da false (anlatılan hikâye uydurma bir hikâyeyse true, gerçek bilgilere dayanıyorsa false),
   "sources": ["bilgilerin doğrulanabileceği kaynaklar"]

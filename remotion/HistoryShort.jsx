@@ -188,11 +188,13 @@ const ImageTitle = ({ scene, pop }) => (
 const Outro = ({ scene, pop, handle }) => (
   <div style={{ marginTop: 260, textAlign: 'center', transform: `scale(${0.9 + pop * 0.1})`, opacity: pop }}>
     <div style={heading(90)}>{scene.heading || 'Tarihten bir sayfa daha'}</div>
-    <div style={{ ...sub, marginTop: 44, color: PAPER, fontWeight: 800, fontSize: 46 }}>Bunu bilmeyen birine gönder</div>
+    {/* Etkileşim çağrıları: sadece ekranda (seslendirilmez) */}
+    <div style={{ ...sub, marginTop: 36, color: GOLD, fontWeight: 800, fontSize: 48 }}>Cevabını yorumlara yaz</div>
+    <div style={{ ...sub, marginTop: 22, color: PAPER, fontWeight: 800, fontSize: 44 }}>{scene.paylas || 'Bunu bilmeyen birine gönder'}</div>
     <div style={{
       display: 'inline-block', marginTop: 40, padding: '24px 56px', borderRadius: 60,
       background: GOLD, color: INK, fontFamily: SANS, fontWeight: 800, fontSize: 44,
-    }}>Takip et, devamı gelsin</div>
+    }}>Beğen ve takip et</div>
     {handle ? <div style={{ ...sub, marginTop: 28, color: PAPER, fontWeight: 800 }}>@{handle}</div> : null}
   </div>
 );
