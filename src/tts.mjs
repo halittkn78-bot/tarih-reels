@@ -109,7 +109,7 @@ export function sesPerdesi(buf) {
 
 const sesDenemesi = {};
 export async function geminiNarration(text, outFile, deneme = 0) {
-  const kelime = text.split(/\s+/).filter(Boolean).length;
+  const kelime = text.replace(/\[[^\]]*\]/g, ' ').split(/\s+/).filter(Boolean).length;
   const key = env('GEMINI_API_KEY');
   const voice = env('GEMINI_VOICE', 'Puck');
   const models = env('GEMINI_TTS_MODELS', 'gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts').split(',');
@@ -117,9 +117,12 @@ export async function geminiNarration(text, outFile, deneme = 0) {
   const tarz = stil === 'epik'
     ? 'as a serious documentary narrator with a deep, low, steady voice: plain and flat natural intonation like reading the news, NO sing-song melody, NO rising and falling tune, NO theatrical or dramatic acting, no exaggerated emphasis, calm confident authority, steady even pace (about 2 words per second), short natural pauses between paragraphs only'
     : stil === 'duygusal'
-    ? 'as a deeply emotional storyteller remembering someone they loved and lost: warm, soft and intimate voice full of feeling, as if holding back tears; the voice softens and slightly trembles at the reveal near the end and on the last sentence, real heartfelt emotion in every line. Calm, unhurried pace (about 2 words per second), short pauses only (never longer than half a second), no sighs, no crying sounds, never theatrical or exaggerated'
+    ? 'like a real human being, completely natural and conversational, never robotic or monotone, as a deeply emotional storyteller remembering someone they loved and lost: warm, soft and intimate voice full of feeling, as if holding back tears; the voice softens and slightly trembles at the reveal near the end and on the last sentence, real heartfelt emotion in every line. Calm, unhurried pace (about 2 words per second), short pauses only (never longer than half a second), no sighs, no crying sounds, never theatrical or exaggerated'
     : 'as an energetic, gripping documentary narrator for a viral short video: fast pace, confident, dramatic emphasis on surprising facts, short pauses between paragraphs, never monotone';
-  const prompt = `Read the following Turkish text aloud in Turkish ${tarz}. Only read the Turkish text, nothing else.\n\n${text}`;
+  const notlu = /\[[^\]]+\]/.test(text);
+  const prompt = notlu
+    ? `Read the following Turkish text aloud in Turkish ${tarz}. Each paragraph starts with a delivery note in English inside square brackets (for example [whispering, secretive]). Do NOT read the notes aloud; perform that paragraph exactly in the emotion and volume the note describes (excited lines excited, whispered lines quietly whispered, sad lines softly and sadly). Only speak the Turkish words.\n\n${text}`
+    : `Read the following Turkish text aloud in Turkish ${tarz}. Only read the Turkish text, nothing else.\n\n${text}`;
   let lastErr, inceYedek = null;
   for (const model of [...models, ...models]) {
     try {

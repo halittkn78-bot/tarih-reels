@@ -51,6 +51,9 @@ Daha önce yapılan videolar (bunları ve çok benzerlerini tekrar etme):
 ${used}
 
 ${performans()}
+SESLENDİRME DUYGUSU: Her sahneye "ton" alanı yaz (İngilizce, 2-4 kelime). Anlatıcı o sahneyi bu duyguyla okur; cümlenin anlamına göre seç:
+merak → "curious, intrigued"; garip detay → "puzzled, slightly suspicious"; yakalama anı → "tense, excited"; fısıltı/sır → "whispering, secretive"; gerçeğin ortaya çıkışı → "emotional, voice breaking"; son cümle → "soft, quiet, tearful". Aynı tonu üst üste tekrar etme.
+
 ALTIN ŞABLON (kanalın en iyi tutan videosu "Fırıncı", izleyicilerin ortalama %72'si izledi). Her senaryoyu bu vuruş sırasıyla kur, ama konu/kişi/nesne tamamen yeni olsun:
 1) SORU (≈3 sn): Gündelik, somut ve fiziksel olarak tuhaf bir detay soru olarak. → "Fırıncı neden bana hep yamuk ekmek verirdi?"
 2) TUHAFLAŞTIRMA (≈3 sn): Durumu daha da garipleştiren ikinci bir davranış (çoğunlukla bir ret/inat). → "'Bu satılmaz' der, para da almazdı."
@@ -109,7 +112,7 @@ JSON:
   "youtubeTitle": "YouTube Shorts başlığı: merak uyandıran, en fazla 70 karakter, sonunda #shorts; yukarıdaki çeşitlilik kuralına uy",
   "youtubeDescription": "YouTube açıklaması: 2-3 cümle özet, sonra bir yorum sorusu, en sonda 3-5 hashtag (#shorts dahil)",
   "scenes": [
-    {"type": "hook|date|image|fact|quote|outro", "narration": "seslendirilecek metin", "heading": "ekranda büyük yazı, en fazla 6 kelime", "sub": "isteğe bağlı", "year": "isteğe bağlı", "paylas": "sadece outro için", "imageQuery": "zorunlu, İngilizce"}
+    {"type": "hook|date|image|fact|quote|outro", "narration": "seslendirilecek metin", "heading": "ekranda büyük yazı, en fazla 6 kelime", "sub": "isteğe bağlı", "year": "isteğe bağlı", "paylas": "sadece outro için", "ton": "zorunlu, İngilizce 2-4 kelime: bu sahnenin okunuş duygusu", "imageQuery": "zorunlu, İngilizce"}
   ],
   "kurgu": true ya da false (anlatılan hikâye uydurma bir hikâyeyse true, gerçek bilgilere dayanıyorsa false),
   "sources": ["bilgilerin doğrulanabileceği kaynaklar"]

@@ -18,7 +18,9 @@ export async function buildFromScript(script, dir, meta) {
       process.env.GEMINI_VOICE = kadin ? env('VIRAL_VOICE_KADIN', 'Achernar') : env('VIRAL_VOICE_ERKEK', 'Puck');
       process.env.GEMINI_MAX_HZ = kadin ? '1000' : '175';
       log(`Anlatıcı: ${kadin ? 'kadın' : 'erkek'} (${process.env.GEMINI_VOICE})`);
-      const seconds = await geminiNarration(script.scenes.map((s) => s.narration).join('\n\n'), path.join(dir, 'anlatim.wav'));
+      // Her sahne kendi duygusuyla okunsun: [ton] notu Gemini'ye yön verir, seslendirilmez
+      const metin = script.scenes.map((s) => (s.ton ? `[${String(s.ton).replace(/[\[\]]/g, '')}] ` : '') + s.narration).join('\n\n');
+      const seconds = await geminiNarration(metin, path.join(dir, 'anlatim.wav'));
       fullAudio = { file: 'anlatim.wav', seconds };
       log(`Gemini seslendirmesi hazır (${seconds.toFixed(1)} sn)`);
     } catch (e) {
