@@ -111,6 +111,25 @@ async function pexelsAdaylari(query) {
   } catch (e) { log(`Pexels hatası: ${e.message.slice(0, 60)}`); return []; }
 }
 
+async function pixabayAdaylari(query) {
+  const key = process.env.PIXABAY_API_KEY;
+  if (!key) return [];
+  try {
+    const u = `https://pixabay.com/api/?key=${key}&q=${encodeURIComponent(sadeSorgu(query).slice(0, 100))}&image_type=photo&per_page=20&safesearch=true`;
+    const r = await fetch(u, { signal: AbortSignal.timeout(20_000) });
+    if (!r.ok) { log(`Pixabay ${r.status}`); return []; }
+    const j = await r.json();
+    log(`Pixabay "${sadeSorgu(query)}": ${j.totalHits ?? 0} sonuç`);
+    return (j.hits || []).filter((x) => x.largeImageURL && x.imageWidth >= 700).map((x) => ({
+      p: { title: `pixabay:${x.id}` },
+      info: { url: x.largeImageURL, thumburl: x.largeImageURL, mime: /png$/i.test(x.largeImageURL) ? 'image/png' : 'image/jpeg', width: x.imageWidth },
+      license: 'Pixabay Lisansı',
+      artist: x.user || 'Pixabay',
+      kaynak: 'Pixabay',
+    }));
+  } catch (e) { log(`Pixabay hatası: ${e.message.slice(0, 60)}`); return []; }
+}
+
 async function wikimediaAdaylari(query) {
   const pages = await search(query);
   const skipped = [];
@@ -129,10 +148,10 @@ async function wikimediaAdaylari(query) {
 
 async function tryQuery(query, outBase, context, yuz = false, foto = false) {
   // Duygusal videolarda önce gerçek hayat fotoğrafları (Pexels, Openverse), tarih videolarında önce Wikimedia
-  const [px, ov, wm] = await Promise.all([foto ? pexelsAdaylari(query) : [], openverseAdaylari(query, foto), wikimediaAdaylari(query)]);
+  const [px, pb, ov, wm] = await Promise.all([foto ? pexelsAdaylari(query) : [], foto ? pixabayAdaylari(query) : [], openverseAdaylari(query, foto), wikimediaAdaylari(query)]);
   const temiz = (l) => l.filter((a) => !kullanilanlar().has(a.p.title));
-  const sira = foto ? [temiz(px).slice(0, 4), temiz(ov).slice(0, 4), temiz(wm).slice(0, 2)] : [temiz(wm).slice(0, 4), temiz(ov).slice(0, 3)];
-  const adaylar = sira.flat().slice(0, 8);
+  const sira = foto ? [temiz(px).slice(0, 3), temiz(pb).slice(0, 4), temiz(ov).slice(0, 3), temiz(wm).slice(0, 2)] : [temiz(wm).slice(0, 4), temiz(ov).slice(0, 3)];
+  const adaylar = sira.flat().slice(0, 9);
   if (!adaylar.length) { log(`"${query}": hiçbir kaynakta uygun görsel yok`); return null; }
 
   // Adayları indir (küçük boyda değerlendirmek için tam boy yeterli; 1280 px)
