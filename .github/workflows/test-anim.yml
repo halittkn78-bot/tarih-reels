@@ -1,0 +1,20 @@
+name: Animasyon testi
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node src/test-anim.mjs
+      - name: Görselleri anim-test dalına koy
+        run: |
+          cd output/anim
+          git init -q -b anim-test
+          git add .
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Animasyon denemesi"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" anim-test
