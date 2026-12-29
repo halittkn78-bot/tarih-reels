@@ -117,7 +117,7 @@ export async function geminiNarration(text, outFile, deneme = 0) {
   const tarz = stil === 'epik'
     ? 'as a serious documentary narrator with a deep, low, steady voice: plain and flat natural intonation like reading the news, NO sing-song melody, NO rising and falling tune, NO theatrical or dramatic acting, no exaggerated emphasis, calm confident authority, steady even pace (about 2 words per second), short natural pauses between paragraphs only'
     : stil === 'duygusal'
-    ? 'as a warm, emotional storyteller telling a true memory about someone they loved: sincere, heartfelt and intimate, with a touch of emotion at the reveal near the end. Keep a natural, steady speaking pace like a short social media video (about 2.5 words per second): only short pauses between paragraphs, no long silences, no sighs or crying sounds, never slow or dragging, never theatrical'
+    ? 'as a warm, emotional storyteller telling a true memory about someone they loved: sincere, heartfelt and intimate, with a touch of emotion at the reveal near the end. Keep a calm, unhurried but steady pace, like telling a memory to a friend (about 2 words per second), letting each sentence land: only short pauses between paragraphs, no long silences, no sighs or crying sounds, never slow or dragging, never theatrical'
     : 'as an energetic, gripping documentary narrator for a viral short video: fast pace, confident, dramatic emphasis on surprising facts, short pauses between paragraphs, never monotone';
   const prompt = `Read the following Turkish text aloud in Turkish ${tarz}. Only read the Turkish text, nothing else.\n\n${text}`;
   let lastErr, inceYedek = null;
@@ -164,7 +164,7 @@ export async function geminiNarration(text, outFile, deneme = 0) {
           if (ikinci <= sure) { fs.unlinkSync(yedek); return ikinci; }
           fs.renameSync(yedek, outFile);
         }
-        const hedef = epik ? kelime / 1.6 + 1 : kelime / 2.4 + 1;
+        const hedef = epik ? kelime / 1.6 + 1 : kelime / 2.0 + 1;
         const oran = Math.min(epik ? 1.12 : 1.35, sure / hedef);
         const gecici = outFile.replace(/\.wav$/, '-hizli.wav');
         execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', outFile, '-filter:a', `atempo=${oran.toFixed(3)}`, gecici]);
