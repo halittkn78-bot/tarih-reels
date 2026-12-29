@@ -94,7 +94,9 @@ Bu analizdeki niş için (${analysis.nis}) yeni ve özgün bir dikey video senar
 - DÖNGÜ: Son vurgu cümlesi, videonun ilk cümlesine/başlıktaki soruya geri bağlansın; izleyici başa sardığında anlam tamamlansın (tekrar izlenme kazandırır).
 - Vaat edilen cevabı/dönüşü EN SONDA ver (son sahneden hemen önce), ortada ipucu bırakıp merakı canlı tut.
 - 5 ile 6 sahne; her sahne 1-2 kısa cümle.
-- İLK SAHNE (hook) en önemli kare: heading, izleyicinin cevabını merak edeceği kısa ve çarpıcı bir soru olsun (en fazla 6 kelime).
+- İLK SAHNE (hook) en önemli kare: heading, KİŞİYLE BAŞLAYAN merak sorusu olsun (en fazla 7 kelime) ve başlıktaki soruyla aynı olsun.
+  Kişiyi ASLA atma: "Dayım gazeteyi neden ters tutardı?", "Fırıncı neden hep yamuk ekmek verirdi?" DOĞRU; "Biletimi neden hiç yırtmazdı?", "Değneğimi neden her ay alırdı?" YANLIŞ (kim olduğu belli değil, izleyici kaydırıyor — kanal verisi: kişili sorular %40+, kişisiz sorular %21-26 tuttu).
+  İlk sahnenin görseli de o kişiyi göstersin (örn. otobüs şoförü sorusunda bir otobüs şoförünün yüzü).
 - İLK SAHNENİN SESLENDİRMESİ, heading ile AYNI cümle olsun (kelimesi kelimesine). Ekranda yazan soruyu anlatıcı da ilk saniyede söyler; göz ve kulak aynı merakı yakalar. Örn. heading "Komşu teyze tuzu neden bana sorardı?" → narration "Komşu teyze tuzu neden hep bana sorardı?" (en fazla 1-2 kelime fark olabilir). Başına "Hiç düşündünüz mü", "Size bir hikâye anlatayım" gibi dolgu koyma.
   İlk sahnenin imageQuery'si mutlaka duygusal bir İNSAN YÜZÜ yakın plan FOTOĞRAFI olsun (örn. "elderly woman face close up photograph", "old man smiling portrait photograph", "mother hugging child photograph"); manzara, nesne ya da bina OLMASIN.
 - Son sahne "outro": seslendirmesi YALNIZCA döngü cümlesi olsun (ilk cümleye/başlıktaki soruya bağlanan kısa vurgu cümlesi); "takip et", "gönder" gibi çağrıları SESLENDİRME, ekranda zaten yazıyor. Video bu cümleyle bitsin ki başa sarınca kesintisiz devam etsin. Outro heading'i YORUM YAPTIRAN, 1-2 kelimeyle cevaplanabilen kişisel bir soru olsun (örn. "Senin fırıncın kimdi?", "Sana kim böyle baktı?"); ekranda altına "Cevabını yorumlara yaz" yazılır.
