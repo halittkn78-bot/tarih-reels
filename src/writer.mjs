@@ -10,7 +10,10 @@ Kurallar:
 - Efsane ya da tartışmalı bir anlatıysa bunu açıkça "rivayete göre" gibi ifadelerle belirt.
 - Güncel siyasete, etnik ya da dini gruplar arası gerilime dokunan konulardan kaçın.
 - Dil sade, akıcı ve doğal Türkçe olsun; seslendirileceği için kısaltma ve parantez kullanma, sayıları okunduğu gibi yaz (örneğin "bin dört yüz elli üç").
-- Yanıtı yalnızca istenen JSON biçiminde ver.`;
+- Yanıtı yalnızca istenen SESLENDİRME DUYGUSU: Her sahneye "ton" alanı yaz (İngilizce, 2-4 kelime). Anlatıcı tok ve ciddi sesini korur ama o sahneyi bu duyguyla okur; cümlenin anlamına göre seç:
+merak uyandıran giriş → "intriguing, mysterious"; savaş/çatışma → "tense, intense"; zafer → "proud, powerful"; bir hükümdarın son sözleri ya da ölüm → "grave, quiet"; şaşırtıcı bilgi → "surprised, emphatic"; son cümle → "calm, reflective". Abartma; aynı tonu üst üste tekrar etme.
+
+JSON biçiminde ver.`;
 
 /** Daha önce işlenmemiş yeni bir konu bulur. */
 export async function pickTopic() {
@@ -95,7 +98,7 @@ JSON:
   "coverTitle": "Reels kapağında büyük yazılacak, merak uyandıran 3-6 kelimelik başlık (soru olabilir)",
   "caption": "Instagram açıklaması: ilk satır merak uyandıran tek cümle; ardından 1-2 cümle; sonra izleyiciye yorumlarda cevaplayacağı bir soru; sonra \"Bunu bilmeyen bir arkadaşına gönder 📩\"; en sonda TAM OLARAK 5 hashtag (Instagram en fazla 5'e izin veriyor): #tarih, #tarihinarkasi, ve videonun konusuna özel 3 Türkçe hashtag (kişi, yer ya da olay adı, örn. #pirireis #osmanlı)",
   "scenes": [
-    {"type": "hook|date|image|fact|quote|outro", "narration": "seslendirilecek metin", "heading": "ekranda büyük yazı, en fazla 6 kelime", "sub": "isteğe bağlı küçük yazı", "year": "isteğe bağlı", "imageQuery": "zorunlu, İngilizce"}
+    {"type": "hook|date|image|fact|quote|outro", "narration": "seslendirilecek metin", "ton": "zorunlu, İngilizce 2-4 kelime: bu sahnenin okunuş duygusu", "heading": "ekranda büyük yazı, en fazla 6 kelime", "sub": "isteğe bağlı küçük yazı", "year": "isteğe bağlı", "imageQuery": "zorunlu, İngilizce"}
   ],
   "sources": ["bilginin doğrulanabileceği kaynaklar: ansiklopedi maddeleri, kitaplar"]
 }`,

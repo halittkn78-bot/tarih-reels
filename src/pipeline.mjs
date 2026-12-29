@@ -36,7 +36,9 @@ export async function produceOne() {
     let fullAudio = null;
     if (process.env.GEMINI_API_KEY) {
       try {
-        const seconds = await geminiNarration(script.scenes.map((s) => s.narration).join('\n\n'), path.join(dir, 'anlatim.wav'));
+        // Her sahne kendi duygusuyla okunsun: [ton] notu seslendirilmez, sadece okunuşa yön verir
+        const metin = script.scenes.map((s) => (s.ton ? `[${String(s.ton).replace(/[\[\]]/g, '')}] ` : '') + s.narration).join('\n\n');
+        const seconds = await geminiNarration(metin, path.join(dir, 'anlatim.wav'));
         fullAudio = { file: 'anlatim.wav', seconds };
         log(`Gemini seslendirmesi hazır (${seconds.toFixed(1)} sn)`);
       } catch (e) {
