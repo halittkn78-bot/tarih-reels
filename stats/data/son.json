@@ -1,32 +1,42 @@
 {
-  "tarih": "2026-12-29T12:53:01.594Z",
+  "tarih": "2026-12-29T15:46:34.606Z",
   "kanallar": [
     {
       "handle": "birdakikalikhikayel",
       "title": "Bir Dakikalık Hikâye",
       "subscribers": null,
-      "views": 19549,
+      "views": 20702,
       "videoCount": 15,
       "videos": [
+        {
+          "id": "92sJyXu3_Mk",
+          "title": "Dayım gazeteyi neden hep ters tutardı? #shorts",
+          "publishedAt": "2026-12-29T13:03:57+00:00",
+          "seconds": 0,
+          "views": 863,
+          "likes": 5,
+          "comments": 0,
+          "artis": 863
+        },
         {
           "id": "ySzmojGz1Oo",
           "title": "Kantinci teyze paraları neden hep yere dökerdi? #shorts",
           "publishedAt": "2026-12-29T00:31:11+00:00",
           "seconds": 0,
-          "views": 1136,
+          "views": 1295,
           "likes": 15,
           "comments": 0,
-          "artis": 1136
+          "artis": 1295
         },
         {
           "id": "e3ToYj58h1c",
           "title": "Halam düğünüme neden eski elbiseyle geldi? #shorts",
           "publishedAt": "2026-12-28T16:58:05+00:00",
           "seconds": 0,
-          "views": 2020,
-          "likes": 7,
+          "views": 2163,
+          "likes": 8,
           "comments": 0,
-          "artis": 793
+          "artis": 936
         },
         {
           "id": "kTTJtBmlZpM",
@@ -145,16 +155,6 @@
           "seconds": 0,
           "views": 1110,
           "likes": 11,
-          "comments": 0,
-          "artis": 0
-        },
-        {
-          "id": "AJfVvVNDJpA",
-          "title": "Gece yarısı şoför kapıları üzerime kilitledi #shorts",
-          "publishedAt": "2026-12-22T19:58:51+00:00",
-          "seconds": 0,
-          "views": 12,
-          "likes": 1,
           "comments": 0,
           "artis": 0
         }
