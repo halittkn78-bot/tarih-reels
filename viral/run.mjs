@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { OUTPUT_DIR, log, readJson, writeJson, saveMeta, slugify } from '../src/lib.mjs';
+import { OUTPUT_DIR, ROOT, log, readJson, writeJson, saveMeta, slugify } from '../src/lib.mjs';
 import { sendJob, sendError } from '../src/mailer.mjs';
 import { analyzeReference } from './analyze.mjs';
 import { writeViralScript, factCheckViral } from './writer.mjs';
@@ -96,10 +96,15 @@ const stages = {
   async senaryo() {
     const s = state();
     if (s.skip) return;
-    const draft = await writeViralScript(s.analysis, readJson(TITLES_FILE, []));
+    const SIRADAKI = path.join(ROOT, 'viral', 'data', 'siradaki.json');
+    const duyurulan = readJson(SIRADAKI, {}).baslik || '';
+    const draft = await writeViralScript(s.analysis, readJson(TITLES_FILE, []), duyurulan);
     log(`Senaryo: ${draft.title}`);
     const checked = await factCheckViral(draft);
     const script = checked.script ?? draft;
+    if (!script.sonraki && draft.sonraki) script.sonraki = draft.sonraki;
+    // Bir sonraki videonun konusu şimdiden belli: bu videonun sonunda duyurulur, sonraki üretim onu yazar
+    if (script.sonraki) writeJson(SIRADAKI, { baslik: String(script.sonraki).replace(/\s*#\S+/g, '').trim(), duyuran: script.title, tarih: new Date().toISOString() });
     const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
     const id = `viral-${stamp}-${slugify(script.title || 'video')}`;
     fs.mkdirSync(path.join(OUTPUT_DIR, id), { recursive: true });

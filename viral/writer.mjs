@@ -38,7 +38,7 @@ Kurallar:
 - Metin seslendirilecek: sade, akıcı Türkçe; kısaltma ve parantez yok, sayıları okunduğu gibi yaz.
 - Yanıtı yalnızca istenen JSON biçiminde ver.`;
 
-export async function writeViralScript(analysis, usedTitles) {
+export async function writeViralScript(analysis, usedTitles, siradaki = '') {
   const used = usedTitles.slice(-100).map((t) => `- ${t}`).join('\n') || '(henüz yok)';
   const sonBaslar = [...new Set(usedTitles.slice(-4).map((t) => t.split(/\s+/)[0]))].join(', ');
   return askJson({
@@ -50,6 +50,7 @@ ${JSON.stringify(analysis, null, 2)}
 Daha önce yapılan videolar (bunları ve çok benzerlerini tekrar etme):
 ${used}
 
+${siradaki ? `ÖNCEDEN DUYURULDU: Bir önceki videonun sonunda izleyicilere "Sıradaki hikâye: ${siradaki}" diye söz verildi. Bu videonun konusu MUTLAKA bu olsun ve başlık bu soruyla (aynı ya da çok yakın kelimelerle) başlasın.\n` : ''}
 ${performans()}
 SESLENDİRME DUYGUSU: Her sahneye "ton" alanı yaz (İngilizce, 2-4 kelime). Anlatıcı o sahneyi bu duyguyla okur; cümlenin anlamına göre seç:
 merak → "curious, intrigued"; garip detay → "puzzled, slightly suspicious"; yakalama anı → "tense, excited"; fısıltı/sır → "whispering, secretive"; gerçeğin ortaya çıkışı → "emotional, voice breaking"; son cümle → "soft, quiet, tearful". Aynı tonu üst üste tekrar etme.
@@ -106,6 +107,7 @@ JSON:
 {
   "title": "video başlığı",
   "anlatici": "kadin | erkek",
+  "sonraki": "BİR SONRAKİ videonun başlığı: aynı formülde ama bambaşka kişi ve nesneyle merak uyandıran tek bir soru (en fazla 7 kelime, emoji yok); bu videonun sonunda 'Sıradaki hikâye' olarak duyurulur",
   "coverTitle": "kapakta büyük yazılacak, merak uyandıran 3-6 kelime",
   "caption": "Instagram açıklaması: ilk satır merak uyandıran tek cümle; ardından 1-2 cümle; sonra yorumlarda cevaplanacak bir soru; sonra \\"Bunu bilmeyen bir arkadaşına gönder 📩\\"; en sonda konuya özel TAM OLARAK 5 Türkçe hashtag",
   "sabitYorum": "videonun altına kanal sahibinin sabitleyeceği yorum: cevaplaması ÇOK KOLAY, tek kelime/isimle cevaplanabilen kişisel bir soru + basit bir talimat (örn. \"Senin hayatında böyle bir fırıncı var mıydı? Sadece adını yaz, birlikte analım 🤍\"). Uzun hikâye isteme; insanlar kısa cevap yazar.",

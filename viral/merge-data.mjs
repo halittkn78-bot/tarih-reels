@@ -16,3 +16,5 @@ for (const f of fs.existsSync(path.join(backup, 'analizler')) ? fs.readdirSync(p
 }
 const gorseller = [...new Set([...read(path.join(D, 'kullanilan-gorseller.json'), []), ...read(path.join(backup, 'kullanilan-gorseller.json'), [])])].slice(-400);
 fs.writeFileSync(path.join(D, 'kullanilan-gorseller.json'), JSON.stringify(gorseller, null, 1));
+// Sıradaki hikâye duyurusu: bu çalıştırmanın yazdığı en güncel olandır
+if (fs.existsSync(path.join(backup, 'siradaki.json'))) fs.copyFileSync(path.join(backup, 'siradaki.json'), path.join(D, 'siradaki.json'));
