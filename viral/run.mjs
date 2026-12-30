@@ -104,6 +104,14 @@ const stages = {
     const script = checked.script ?? draft;
     if (!script.sonraki && draft.sonraki) script.sonraki = draft.sonraki;
     // Bir sonraki videonun konusu şimdiden belli: bu videonun sonunda duyurulur, sonraki üretim onu yazar
+    // Sıradaki hikâye sesli de duyurulsun: son sahnenin sonuna kısa tanıtım cümlesi
+    if (!script.sonrakiTanitim && draft.sonrakiTanitim) script.sonrakiTanitim = draft.sonrakiTanitim;
+    const sonSahne = script.scenes?.[script.scenes.length - 1];
+    if (sonSahne && script.sonraki) {
+      const tanitim = String(script.sonrakiTanitim || `Sıradaki hikâyede: ${String(script.sonraki).replace(/\s*#\S+/g, '').trim()} Takipte kal.`).trim();
+      sonSahne.narration = `${String(sonSahne.narration).trim()} ${tanitim}`;
+      if (sonSahne.ton) sonSahne.ton = `${sonSahne.ton}, then warm and inviting for the last sentence`;
+    }
     if (script.sonraki) writeJson(SIRADAKI, { baslik: String(script.sonraki).replace(/\s*#\S+/g, '').trim(), duyuran: script.title, tarih: new Date().toISOString() });
     const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
     const id = `viral-${stamp}-${slugify(script.title || 'video')}`;

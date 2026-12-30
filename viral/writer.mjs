@@ -113,6 +113,7 @@ JSON:
 {
   "title": "video başlığı",
   "anlatici": "kadin | erkek",
+  "sonrakiTanitim": "videonun en sonunda seslendirilecek TEK kısa cümle (en fazla 12 kelime): sıradaki hikâyeyi cevabını vermeden merak uyandırarak tanıtsın ve \"Takipte kal.\" ile bitsin. Örn: \"Sıradaki hikâyede, nenemin harçlığımı neden ütülediğini anlatıyorum. Takipte kal.\"",
   "sonraki": "BİR SONRAKİ videonun başlığı: aynı formülde ama bambaşka kişi ve nesneyle merak uyandıran tek bir soru (en fazla 7 kelime, emoji yok); bu videonun sonunda 'Sıradaki hikâye' olarak duyurulur",
   "coverTitle": "kapakta büyük yazılacak, merak uyandıran 3-6 kelime",
   "caption": "Instagram açıklaması: ilk satır merak uyandıran tek cümle; ardından 1-2 cümle; sonra yorumlarda cevaplanacak bir soru; sonra \\"Bunu bilmeyen bir arkadaşına gönder 📩\\"; en sonda konuya özel TAM OLARAK 5 Türkçe hashtag",
