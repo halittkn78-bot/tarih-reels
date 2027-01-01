@@ -64,6 +64,7 @@ ${son
 - Son sahnenin seslendirmesi ikilemi anlatan kısa cümle olsun; oy çağrısını YAZMA, sistem ekleyecek.
 - "sonraki" alanına "${d.plan.ad} | Bölüm ${n + 1}" yaz.
 - "sabitYorum": "Hikâyenin devamını sen belirle: A mı, B mi? Sadece harfi yaz 👇" gibi olsun; outro heading'i "Sen olsan ne yapardın?" olsun.`}
+- SES: Duygu ile heyecan birlikte olsun. Her bölümde en az iki gerilim/heyecan anı olsun ve bu sahnelerin "ton" alanı buna uysun (örn. "tense, suspenseful", "excited, breathless", "shocked, urgent"); duygulu anlarda "emotional, voice breaking", sırlarda "whispering, secretive". Son ikilem sahnesi "tense, torn, urgent" olsun.
 - "anlatici" alanı "${d.plan.anlatici}" olsun.
 `;
   return { blok, d, n, toplam };
