@@ -1,13 +1,23 @@
 {
-  "tarih": "2027-01-01T09:04:18.717Z",
+  "tarih": "2027-01-01T09:48:50.863Z",
   "kanallar": [
     {
       "handle": "birdakikalikhikayel",
       "title": "Bir Dakikalık Hikâye",
       "subscribers": null,
-      "views": 24707,
+      "views": 24804,
       "videoCount": 15,
       "videos": [
+        {
+          "id": "i1yoez9p6fQ",
+          "title": "Nenemin Kilitli Sandığı | Bölüm 1: Nenem nereye giderdi? #shorts",
+          "publishedAt": "2027-01-01T09:39:20+00:00",
+          "seconds": 0,
+          "views": 89,
+          "likes": 2,
+          "comments": 0,
+          "artis": 89
+        },
         {
           "id": "TwyBdn3QaKk",
           "title": "Dedem ekmeğin ucunu neden cebine koyardı? #shorts",
@@ -23,10 +33,10 @@
           "title": "Nenem bayram harçlığımı neden hep ütülerdi? #shorts",
           "publishedAt": "2026-12-30T13:33:50+00:00",
           "seconds": 0,
-          "views": 3277,
-          "likes": 11,
+          "views": 3283,
+          "likes": 12,
           "comments": 0,
-          "artis": 134
+          "artis": 140
         },
         {
           "id": "MTrKZanC5-s",
@@ -63,20 +73,20 @@
           "title": "Kantinci teyze paraları neden hep yere dökerdi? #shorts",
           "publishedAt": "2026-12-29T00:31:11+00:00",
           "seconds": 0,
-          "views": 1919,
+          "views": 1920,
           "likes": 17,
           "comments": 0,
-          "artis": 37
+          "artis": 38
         },
         {
           "id": "e3ToYj58h1c",
           "title": "Halam düğünüme neden eski elbiseyle geldi? #shorts",
           "publishedAt": "2026-12-28T16:58:05+00:00",
           "seconds": 0,
-          "views": 2888,
+          "views": 2889,
           "likes": 10,
           "comments": 0,
-          "artis": 76
+          "artis": 77
         },
         {
           "id": "kTTJtBmlZpM",
@@ -145,16 +155,6 @@
           "seconds": 0,
           "views": 1207,
           "likes": 7,
-          "comments": 0,
-          "artis": 0
-        },
-        {
-          "id": "_UCm72GEgHk",
-          "title": "Ablam saçını neden iki kışta bir kestirirdi? #shorts",
-          "publishedAt": "2026-12-24T12:03:32+00:00",
-          "seconds": 0,
-          "views": 0,
-          "likes": 0,
           "comments": 0,
           "artis": 0
         }
