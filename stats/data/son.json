@@ -1,22 +1,32 @@
 {
-  "tarih": "2027-01-01T18:43:08.424Z",
+  "tarih": "2027-01-01T21:33:29.771Z",
   "kanallar": [
     {
       "handle": "birdakikalikhikayel",
       "title": "Bir Dakikalık Hikâye",
       "subscribers": null,
-      "views": 26067,
+      "views": 24930,
       "videoCount": 15,
       "videos": [
+        {
+          "id": "CkZtqfk5yHg",
+          "title": "Nenemin Kilitli Sandığı | Bölüm 2: Nenem kime yalvardı? #shorts",
+          "publishedAt": "2027-01-01T20:31:39+00:00",
+          "seconds": 0,
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "artis": 0
+        },
         {
           "id": "i1yoez9p6fQ",
           "title": "Nenemin Kilitli Sandığı | Bölüm 1: Nenem nereye giderdi? #shorts",
           "publishedAt": "2027-01-01T09:39:20+00:00",
           "seconds": 0,
-          "views": 1014,
+          "views": 1016,
           "likes": 7,
           "comments": 0,
-          "artis": 1014
+          "artis": 1016
         },
         {
           "id": "TwyBdn3QaKk",
@@ -33,10 +43,10 @@
           "title": "Nenem bayram harçlığımı neden hep ütülerdi? #shorts",
           "publishedAt": "2026-12-30T13:33:50+00:00",
           "seconds": 0,
-          "views": 3491,
-          "likes": 12,
+          "views": 3520,
+          "likes": 13,
           "comments": 0,
-          "artis": 348
+          "artis": 377
         },
         {
           "id": "MTrKZanC5-s",
@@ -73,20 +83,20 @@
           "title": "Kantinci teyze paraları neden hep yere dökerdi? #shorts",
           "publishedAt": "2026-12-29T00:31:11+00:00",
           "seconds": 0,
-          "views": 2009,
+          "views": 2041,
           "likes": 17,
           "comments": 0,
-          "artis": 127
+          "artis": 159
         },
         {
           "id": "e3ToYj58h1c",
           "title": "Halam düğünüme neden eski elbiseyle geldi? #shorts",
           "publishedAt": "2026-12-28T16:58:05+00:00",
           "seconds": 0,
-          "views": 2926,
+          "views": 2931,
           "likes": 10,
           "comments": 0,
-          "artis": 114
+          "artis": 119
         },
         {
           "id": "kTTJtBmlZpM",
@@ -133,30 +143,20 @@
           "title": "Terzi amca paçamı neden hiç kesmezdi? #shorts",
           "publishedAt": "2026-12-26T09:05:28+00:00",
           "seconds": 0,
-          "views": 1238,
+          "views": 1239,
           "likes": 10,
           "comments": 0,
-          "artis": 0
+          "artis": 1
         },
         {
           "id": "KYOOpkTibHE",
           "title": "Postacı neden hep pulsuz mektup getirirdi? 💌 #shorts",
           "publishedAt": "2026-12-25T21:56:33+00:00",
           "seconds": 0,
-          "views": 1200,
+          "views": 1201,
           "likes": 3,
           "comments": 0,
-          "artis": 0
-        },
-        {
-          "id": "YZq6ApRsda8",
-          "title": "Komşu teyze tuzu neden hep bana sorardı? #shorts",
-          "publishedAt": "2026-12-24T21:33:21+00:00",
-          "seconds": 0,
-          "views": 1207,
-          "likes": 7,
-          "comments": 0,
-          "artis": 0
+          "artis": 1
         }
       ]
     }
