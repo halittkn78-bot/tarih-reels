@@ -1,12 +1,21 @@
 {
- "aktif": true,
- "bolum": 0,
- "gecmis": [],
- "plan": {
-  "ad": "Nenemin Kilitli Sandığı",
-  "anlatici": "kadin",
-  "karakterler": "Anlatıcı: 10 yaşında meraklı bir kız (hikâyeyi yetişkin olarak geriye dönüp anlatıyor). Nenesi: dışarıdan sert görünen ama çok şefkatli yaşlı bir kadın, sandığın anahtarı hep boynunda. Annesi: yorgun, çok çalışan bir kadın.",
-  "baslangic": "Nenem ahşap sandığının anahtarını boynundan hiç çıkarmazdı. Her cuma gecesi herkes uyuyunca sandığı açıp içinden bir şey alır, sabah ezanından önce evden çıkıp dönerdi. Sandıkta ne vardı, nenem her cuma gecesi nereye gidiyordu?",
-  "toplam": 5
- }
+  "aktif": true,
+  "bolum": 1,
+  "gecmis": [
+    {
+      "bolum": 1,
+      "baslik": "Nenemin Kilitli Sandığı | Bölüm 1: Nenem cuma geceleri nereye giderdi?",
+      "metin": "Nenem cuma geceleri nereye giderdi? Sandığının anahtarını boynundan hiç çıkarmaz, uyurken bile avucunda sıkı sıkı tutardı. On yaşındaydım. Bir kez dokunacak oldum, elime vurdu: 'O sandığa yaklaşma!' Sonra gizlice ağladığını duydum. Bir cuma gecesi gıcırtıyla uyandım. Nenem sandıktan beze sarılı bir şey çıkarıp koynuna sakladı. Fısıldıyordu: 'Bu hafta da yetişsin Allah'ım. Kızım duyarsa kahrolur.' Kızım dediği, yorgunluktan uyuyakalan annemdi. Sabah ezanından önce kapı kapandı. Pencereye koştum. O hasta dizleriyle, karanlıkta neredeyse koşuyordu. Arkamı döndüğümde donakaldım. Anahtar sandığın ü",
+      "secenekA": "Sandığı gizlice aç",
+      "secenekB": "Nenemin peşinden git",
+      "secim": null
+    }
+  ],
+  "plan": {
+    "ad": "Nenemin Kilitli Sandığı",
+    "anlatici": "kadin",
+    "karakterler": "Anlatıcı: 10 yaşında meraklı bir kız (hikâyeyi yetişkin olarak geriye dönüp anlatıyor). Nenesi: dışarıdan sert görünen ama çok şefkatli yaşlı bir kadın, sandığın anahtarı hep boynunda. Annesi: yorgun, çok çalışan bir kadın.",
+    "baslangic": "Nenem ahşap sandığının anahtarını boynundan hiç çıkarmazdı. Her cuma gecesi herkes uyuyunca sandığı açıp içinden bir şey alır, sabah ezanından önce evden çıkıp dönerdi. Sandıkta ne vardı, nenem her cuma gecesi nereye gidiyordu?",
+    "toplam": 5
+  }
 }
