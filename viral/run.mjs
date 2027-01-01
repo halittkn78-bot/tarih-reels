@@ -110,7 +110,11 @@ const stages = {
     // Sıradaki hikâye sesli de duyurulsun: son sahnenin sonuna kısa tanıtım cümlesi
     if (!script.sonrakiTanitim && draft.sonrakiTanitim) script.sonrakiTanitim = draft.sonrakiTanitim;
     const sonSahne = script.scenes?.[script.scenes.length - 1];
-    if (sonSahne && script.sonraki) {
+    if (sonSahne && script.secenekA && script.secenekB) {
+      // Etkileşimli dizi: izleyiciye seçim sorulur (yorum toplar)
+      sonSahne.narration = `${String(sonSahne.narration).trim()} Sence ne yapmalıyım? A: ${script.secenekA}. B: ${script.secenekB}. Yorumlara yaz, hikâyenin devamını sen belirle.`;
+      if (sonSahne.ton) sonSahne.ton = `${sonSahne.ton}, then warm, curious and inviting for the question`;
+    } else if (sonSahne && script.sonraki) {
       const tanitim = String(script.sonrakiTanitim || `Sıradaki hikâyede: ${String(script.sonraki).replace(/\s*#\S+/g, '').trim()} Takipte kal.`).trim();
       sonSahne.narration = `${String(sonSahne.narration).trim()} ${tanitim}`;
       if (sonSahne.ton) sonSahne.ton = `${sonSahne.ton}, then warm and inviting for the last sentence`;

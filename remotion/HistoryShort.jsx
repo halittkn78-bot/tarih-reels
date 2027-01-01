@@ -196,7 +196,14 @@ const Outro = ({ scene, pop, handle }) => (
       background: GOLD, color: INK, fontFamily: SANS, fontWeight: 800, fontSize: 44,
     }}>Beğen ve takip et</div>
     {handle ? <div style={{ ...sub, marginTop: 28, color: PAPER, fontWeight: 800 }}>@{handle}</div> : null}
-    {scene.siradaki ? (
+    {scene.secenekA ? (
+      <div style={{ marginTop: 48, padding: '20px 34px', border: `3px solid ${GOLD}`, borderRadius: 18, maxWidth: 880, marginLeft: 'auto', marginRight: 'auto' }}>
+        <div style={{ ...sub, color: GOLD, fontWeight: 800, fontSize: 36, letterSpacing: 2 }}>SEN KARAR VER</div>
+        <div style={{ ...sub, color: PAPER, fontWeight: 700, fontSize: 42, marginTop: 14 }}>A: {scene.secenekA}</div>
+        <div style={{ ...sub, color: PAPER, fontWeight: 700, fontSize: 42, marginTop: 8 }}>B: {scene.secenekB}</div>
+        <div style={{ ...sub, color: GOLD, fontWeight: 800, fontSize: 34, marginTop: 14 }}>Yorumlara A ya da B yaz</div>
+      </div>
+    ) : scene.siradaki ? (
       <div style={{ marginTop: 56, padding: '22px 36px', borderTop: `3px solid ${GOLD}`, display: 'inline-block', maxWidth: 860 }}>
         <div style={{ ...sub, color: GOLD, fontWeight: 800, fontSize: 34, letterSpacing: 2 }}>SIRADAKİ HİKÂYE</div>
         <div style={{ ...sub, color: PAPER, fontWeight: 700, fontSize: 42, marginTop: 10 }}>{scene.siradaki}</div>

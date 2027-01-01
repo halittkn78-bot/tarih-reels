@@ -1,7 +1,8 @@
 import path from 'node:path';
 import { ROOT, askJson, env, log, readJson, writeJson } from '../src/lib.mjs';
 
-// Bölüm bölüm devam eden hikâye (dizi) modu. Durum: viral/data/dizi.json
+// Etkileşimli dizi: özgün bir hikâye bölüm bölüm ilerler, her bölümün sonunda izleyicilere
+// A/B seçeneği sorulur; seçilen yol (panelden ya da sohbetten girilir) bir sonraki bölümde devam eder.
 export const DIZI_FILE = path.join(ROOT, 'viral', 'data', 'dizi.json');
 
 export function diziDurumu() {
@@ -10,18 +11,23 @@ export function diziDurumu() {
 }
 
 async function planYaz(oncekiBasliklar) {
-  const plan = await askJson({ model: env('SCRIPT_MODEL', 'sonnet'), system: 'Sen duygusal kısa video dizileri planlayan bir senaristsin. Sadece geçerli JSON döndürürsün.', prompt: `Bir YouTube Shorts kanalı için Türkçe, duygusal, BÖLÜM BÖLÜM ilerleyen bir hikâye dizisi planla.
-Kanalın tutan formülü: sevilen birinin (dede, nine, anne, baba, abla, komşu, esnaf, öğretmen…) her gün tekrarladığı küçük, tuhaf bir alışkanlığı/gizemi → sonunda anlatıcı için yapılmış gizli, ağır bir fedakârlık ortaya çıkar.
-Dizi bu formülü 5 bölüme yaysın: her bölüm yeni bir ipucu ve daha büyük bir gizem eklesin, her bölüm sonunda güçlü bir merak (cliffhanger) kalsın, asıl dönüş ve duygusal final SADECE 5. bölümde olsun.
-Konu herkesin hayatında olan tanıdık bir şey etrafında olsun (ev, mutfak, bayram, okul, mahalle, aile). Birinci ağızdan anlatılsın.
-Daha önce kullanılan başlıklardan farklı olsun: ${oncekiBasliklar.slice(-30).join(' | ') || '-'}
-Sadece JSON döndür:
-{"ad": "dizinin kısa adı (2-4 kelime, örn. 'Nenemin Sandığı')", "anlatici": "kadin | erkek", "karakterler": "ana karakterlerin kısa tanımı", "bolumler": [{"bolum": 1, "ozet": "bu bölümde ne olur (2 cümle)", "cliffhanger": "bölüm hangi merakla biter"}, ... 5 bölüm]}` });
-  if (!plan?.ad || !Array.isArray(plan.bolumler) || plan.bolumler.length < 3) throw new Error('Dizi planı yazılamadı');
+  const plan = await askJson({
+    model: env('SCRIPT_MODEL', 'sonnet'),
+    system: 'Sen duygusal kısa video dizileri yazan bir senaristsin. Sadece geçerli JSON döndürürsün.',
+    prompt: `YouTube Shorts için Türkçe, ÖZGÜN, duygusal ve merak uyandıran bir hikâye dizisinin başlangıcını kur.
+Dizi 5 bölüm sürecek; her bölümün sonunda izleyicilere iki seçenek sorulacak ve hikâye onların seçimine göre devam edecek.
+Birinci ağızdan anlatılsın; herkesin kendini koyabileceği tanıdık bir dünyada geçsin (aile, mahalle, okul, iş, komşuluk).
+Güçlü bir ana gizem olsun ki izleyici her bölümde "sonra ne oldu?" desin; final duygusal bir dönüşle bitsin (yön seçimlere göre şekillenecek).
+Daha önceki başlıklardan farklı olsun: ${oncekiBasliklar.slice(-30).join(' | ') || '-'}
+Sadece JSON:
+{"ad": "dizinin kısa adı (2-4 kelime)", "anlatici": "kadin | erkek", "karakterler": "ana karakterlerin kısa tanımı", "baslangic": "hikâyenin çıkış noktası ve ana gizem (3 cümle)", "toplam": 5}`,
+  });
+  if (!plan?.ad || !plan?.baslangic) throw new Error('Dizi planı yazılamadı');
+  plan.toplam = Math.min(Math.max(Number(plan.toplam) || 5, 3), 7);
   return plan;
 }
 
-/** Bu çalıştırma bir dizi bölümü ise senaryo yazarına eklenecek talimatı döndürür (yoksa ''). */
+/** Bu çalıştırma bir dizi bölümüyse senaryo yazarına eklenecek talimatı döndürür. */
 export async function diziTalimati(oncekiBasliklar) {
   const d = diziDurumu();
   if (!d) return { blok: '', d: null };
@@ -30,20 +36,33 @@ export async function diziTalimati(oncekiBasliklar) {
     d.bolum = 0;
     d.gecmis = [];
     writeJson(DIZI_FILE, d);
-    log(`Yeni dizi planlandı: ${d.plan.ad} (${d.plan.bolumler.length} bölüm)`);
+    log(`Yeni dizi: ${d.plan.ad}`);
   }
-  const toplam = d.plan.bolumler.length;
+  const toplam = d.plan.toplam;
   const n = (d.bolum || 0) + 1;
-  const bu = d.plan.bolumler[n - 1];
-  const son = n === toplam;
-  const blok = `BU VİDEO BİR DİZİNİN BÖLÜMÜ (en önemli talimat, aşağıdaki şablonlarla çelişirse bu geçerli):
+  const son = n >= toplam;
+  const onceki = d.gecmis?.[d.gecmis.length - 1];
+  let secimMetni = '';
+  if (onceki?.secenekA) {
+    const s = String(onceki.secim || '').toUpperCase();
+    secimMetni = s === 'A' || s === 'B'
+      ? `İZLEYİCİLER ${s} SEÇENEĞİNİ SEÇTİ: "${s === 'A' ? onceki.secenekA : onceki.secenekB}". Bu bölüm bu seçimle başlasın ve seçimin sonucunu göstersin; ikinci cümlede "Siz seçtiniz: …" demeden doğal biçimde o yolu anlat.`
+      : `İzleyici seçimi girilmedi: "${onceki.secenekA}" ile "${onceki.secenekB}" arasından hikâyeyi daha duygusal ve merak uyandırıcı yapanı sen seç.`;
+  }
+  const blok = `BU VİDEO ETKİLEŞİMLİ BİR DİZİNİN BÖLÜMÜ (en önemli talimat; aşağıdaki şablonlar ve kurallarla çelişirse bu geçerli):
 Dizi: "${d.plan.ad}" — Bölüm ${n}/${toplam}. Anlatıcı: ${d.plan.anlatici}. Karakterler: ${d.plan.karakterler}
-Tüm plan: ${d.plan.bolumler.map((b) => `B${b.bolum}: ${b.ozet}`).join(' / ')}
-${d.gecmis?.length ? `Önceki bölümlerde anlatılanlar: ${d.gecmis.map((g) => `B${g.bolum}: ${g.metin}`).join(' / ')}` : ''}
-Bu bölümde anlatılacak: ${bu.ozet}
-- "title" ve "youtubeTitle" "${d.plan.ad} | Bölüm ${n}" ile BAŞLASIN, ardından kişiyle başlayan kısa merak sorusu gelsin.
+Çıkış noktası: ${d.plan.baslangic}
+${d.gecmis?.length ? `Şimdiye kadar: ${d.gecmis.map((g) => `B${g.bolum}: ${g.metin}${g.secim ? ` (izleyici seçimi: ${g.secim})` : ''}`).join(' / ')}` : 'Bu ilk bölüm: karakteri ve ana gizemi tanıt.'}
+${secimMetni}
+- "title" ve "youtubeTitle" "${d.plan.ad} | Bölüm ${n}" ile başlasın, ardından kişiyle başlayan kısa bir merak sorusu gelsin. Altın şablon ve "kazanan formül" bu dizide sadece üslup için örnektir; hikâye özgün olsun.
 - İlk sahne heading'i kişiyle başlayan merak sorusu olsun.${n > 1 ? ' İkinci cümle önceki bölümü TEK kısa cümleyle hatırlatsın.' : ''}
-- ${son ? 'Bu SON bölüm: asıl dönüşü ve ağır, duygusal finali burada ver; döngü cümlesiyle bitir. "sonraki" alanına yeni ve bağımsız bir hikâye başlığı yaz.' : `Bu bölümde çözümü VERME. Altın şablonun "çözüm" adımı yerine bölümü şu merakla bitir: ${bu.cliffhanger}. Son cümle izleyiciyi "devamı ne olacak?" diye bıraksın. "sonraki" alanına "${d.plan.ad} | Bölüm ${n + 1}" yaz; "sonrakiTanitim" "Bölüm ${n + 1}'de …" diye başlasın ve "Takipte kal." ile bitsin.`}
+${son
+  ? `- Bu SON bölüm: ana gizemi çöz, ağır ve duygusal finali ver, döngü cümlesiyle bitir. "secenekA"/"secenekB" YAZMA. "sonraki" alanına yeni, bağımsız bir hikâye başlığı yaz.`
+  : `- Bu bölümde gizemi ÇÖZME. Bölüm, anlatıcının iki yol arasında kaldığı gerçek bir ikilemle bitsin.
+- JSON'a "secenekA" ve "secenekB" ekle: iki seçenek, her biri 3-6 kelime, ikisi de mantıklı ve merak uyandırıcı olsun (örn. "Sandığı gizlice aç" / "Nenemle yüzleş").
+- Son sahnenin seslendirmesi ikilemi anlatan kısa cümle olsun; oy çağrısını YAZMA, sistem ekleyecek.
+- "sonraki" alanına "${d.plan.ad} | Bölüm ${n + 1}" yaz.
+- "sabitYorum": "Hikâyenin devamını sen belirle: A mı, B mi? Sadece harfi yaz 👇" gibi olsun; outro heading'i "Sen olsan ne yapardın?" olsun.`}
 - "anlatici" alanı "${d.plan.anlatici}" olsun.
 `;
   return { blok, d, n, toplam };
@@ -54,7 +73,14 @@ export function diziIlerlet(bilgi, script) {
   if (!bilgi?.d) return;
   const d = bilgi.d;
   d.bolum = bilgi.n;
-  d.gecmis = [...(d.gecmis || []), { bolum: bilgi.n, metin: (script.scenes || []).map((s) => s.narration).join(' ').slice(0, 600) }];
+  d.gecmis = [...(d.gecmis || []), {
+    bolum: bilgi.n,
+    baslik: script.title,
+    metin: (script.scenes || []).map((s) => s.narration).join(' ').slice(0, 600),
+    secenekA: script.secenekA || null,
+    secenekB: script.secenekB || null,
+    secim: null,
+  }];
   if (bilgi.n >= bilgi.toplam) { d.aktif = false; d.bitti = new Date().toISOString(); log(`Dizi tamamlandı: ${d.plan.ad}`); }
   writeJson(DIZI_FILE, d);
 }

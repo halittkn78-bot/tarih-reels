@@ -110,6 +110,7 @@ export async function buildFromScript(script, dir, meta) {
   const handle = (process.env.VIRAL_INSTAGRAM_HANDLE || '').replace(/^@/, '');
   // Son sahnede 'Sıradaki hikâye' duyurusu
   const son = scenes[scenes.length - 1];
+  if (son && script.secenekA && script.secenekB) { son.secenekA = script.secenekA; son.secenekB = script.secenekB; }
   if (son && son.type === 'outro' && script.sonraki) son.siradaki = String(script.sonraki).replace(/\s*#\S+/g, '').trim();
   const props = { title: script.title, coverTitle: script.coverTitle, scenes, handle, audio: fullAudio?.file, music, brand: process.env.VIRAL_BRAND || '' };
   fs.writeFileSync(path.join(dir, 'props.json'), JSON.stringify(props, null, 2));
