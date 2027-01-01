@@ -1,6 +1,6 @@
 {
   "aktif": true,
-  "bolum": 1,
+  "bolum": 2,
   "gecmis": [
     {
       "bolum": 1,
@@ -8,6 +8,14 @@
       "metin": "Nenem cuma geceleri nereye giderdi? Sandığının anahtarını boynundan hiç çıkarmaz, uyurken bile avucunda sıkı sıkı tutardı. On yaşındaydım. Bir kez dokunacak oldum, elime vurdu: 'O sandığa yaklaşma!' Sonra gizlice ağladığını duydum. Bir cuma gecesi gıcırtıyla uyandım. Nenem sandıktan beze sarılı bir şey çıkarıp koynuna sakladı. Fısıldıyordu: 'Bu hafta da yetişsin Allah'ım. Kızım duyarsa kahrolur.' Kızım dediği, yorgunluktan uyuyakalan annemdi. Sabah ezanından önce kapı kapandı. Pencereye koştum. O hasta dizleriyle, karanlıkta neredeyse koşuyordu. Arkamı döndüğümde donakaldım. Anahtar sandığın ü",
       "secenekA": "Sandığı gizlice aç",
       "secenekB": "Nenemin peşinden git",
+      "secim": null
+    },
+    {
+      "bolum": 2,
+      "baslik": "Nenemin Kilitli Sandığı | Bölüm 2: Nenem kime yalvarıyordu?",
+      "metin": "Nenem o kapıda kime yalvarıyordu? Cuma gecesi sandıktan bir bohça alıp evden çıkmıştı. Anahtar ise sandığın üstünde kalmıştı! Elim titredi. Açmadım; anahtarı cebime atıp peşinden fırladım. Nenem camiye sapmadı. Dizlerini tuta tuta çarşıya indi, kepengi yarı kapalı bir dükkânın arka kapısını çaldı. Bohçayı yaşlı bir adama uzattı. Adam içine baktı, başını iki yana salladı: 'Teyze, bu yetmez.' O sert nenem, hayatımda ilk kez birinin önünde boynunu büktü. 'Ne olur,' dedi, 'kızımın haberi olmasın.' Adam sordu: 'Sandıkta başka bir şey kaldı mı?' Nenem uzun uzun sustu. 'Bir tek şey,' dedi. 'O da toru",
+      "secenekA": "Eve koşup sandığı aç",
+      "secenekB": "Nenemin karşısına çık",
       "secim": null
     }
   ],
