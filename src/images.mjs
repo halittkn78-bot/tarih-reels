@@ -174,6 +174,7 @@ async function tryQuery(query, outBase, context, yuz = false, foto = false) {
   }
   const file = `${outBase}.${secilen.mime === 'image/png' ? 'png' : 'jpg'}`;
   fs.writeFileSync(file, secilen.buf);
+  kullanilanlar().add(secilen.p.title); // aynı videoda da tekrar seçilmesin
   return { file, title: secilen.p.title, credit: `${secilen.artist} · ${secilen.license} · ${secilen.kaynak || 'Wikimedia Commons'}` };
 }
 

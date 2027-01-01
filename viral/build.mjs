@@ -48,6 +48,12 @@ export async function buildFromScript(script, dir, meta) {
       });
       if (img) {
         scene.image = path.basename(img.file);
+        // Uzun sahnelerde (≈3,5 sn üstü) ikinci bir görsel: ekran 2-3 saniyede bir yenilensin
+        const kelime = String(s.narration || '').split(/\s+/).filter(Boolean).length;
+        if (i > 0 && kelime >= 8 && scene.type !== 'outro') {
+          const img2 = await findImage(s.imageQuery2 || s.imageQuery, path.join(dir, `image-${i}b`), s.narration, { foto: true }).catch(() => null);
+          if (img2) { scene.image2 = path.basename(img2.file); secilenler.push(img2.title); }
+        }
         scene.credit = img.credit;
         credits.push(img.credit);
         secilenler.push(img.title);

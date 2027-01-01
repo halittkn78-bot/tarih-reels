@@ -122,7 +122,7 @@ JSON:
   "youtubeTitle": "YouTube Shorts başlığı: merak uyandıran, en fazla 70 karakter, sonunda #shorts; yukarıdaki çeşitlilik kuralına uy",
   "youtubeDescription": "YouTube açıklaması: 2-3 cümle özet, sonra bir yorum sorusu, en sonda 3-5 hashtag (#shorts dahil)",
   "scenes": [
-    {"type": "hook|date|image|fact|quote|outro", "narration": "seslendirilecek metin", "heading": "ekranda büyük yazı, en fazla 6 kelime", "sub": "isteğe bağlı", "year": "isteğe bağlı", "paylas": "sadece outro için", "ton": "zorunlu, İngilizce 2-4 kelime: bu sahnenin okunuş duygusu", "imageQuery": "zorunlu, İngilizce"}
+    {"type": "hook|date|image|fact|quote|outro", "narration": "seslendirilecek metin", "heading": "ekranda büyük yazı, en fazla 6 kelime", "sub": "isteğe bağlı", "year": "isteğe bağlı", "paylas": "sadece outro için", "ton": "zorunlu, İngilizce 2-4 kelime: bu sahnenin okunuş duygusu", "imageQuery2": "uzun sahneler için aynı anın FARKLI açıdan ikinci görsel araması (İngilizce, sonu photograph)", "imageQuery": "zorunlu, İngilizce"}
   ],
   "kurgu": true ya da false (anlatılan hikâye uydurma bir hikâyeyse true, gerçek bilgilere dayanıyorsa false),
   "sources": ["bilgilerin doğrulanabileceği kaynaklar"]

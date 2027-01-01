@@ -96,6 +96,14 @@ const Background = ({ scene, index }) => {
           transform: `scale(${scale}) translateX(${x}px)`,
           filter: ilk ? 'sepia(0.15) contrast(1.2) brightness(1.0) saturate(1.1)' : 'sepia(0.2) contrast(1.12) brightness(1.0)',
         }} />
+        {scene.image2 ? (() => {
+          // İkinci görsel sahnenin ortasında yumuşak geçişle gelir ve ters yönde hareket eder
+          const yari = Math.floor(durationInFrames / 2);
+          const op = interpolate(frame, [yari - 6, yari + 6], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+          const p2 = Math.max(0, (frame - yari) / Math.max(1, durationInFrames - yari));
+          const s2 = zoomIn ? 1.2 - p2 * 0.12 : 1.05 + p2 * 0.12;
+          return <Img src={staticFile(scene.image2)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: op, transform: `scale(${s2})`, filter: 'sepia(0.2) contrast(1.12) brightness(1.0)' }} />;
+        })() : null}
         <AbsoluteFill style={{
           background: ilk
             ? 'linear-gradient(180deg, rgba(18,14,10,0.7) 0%, rgba(18,14,10,0.35) 30%, rgba(18,14,10,0.05) 50%, rgba(18,14,10,0.85) 100%)'
