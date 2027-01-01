@@ -38,7 +38,7 @@ Kurallar:
 - Metin seslendirilecek: sade, akıcı Türkçe; kısaltma ve parantez yok, sayıları okunduğu gibi yaz.
 - Yanıtı yalnızca istenen JSON biçiminde ver.`;
 
-export async function writeViralScript(analysis, usedTitles, siradaki = '') {
+export async function writeViralScript(analysis, usedTitles, siradaki = '', ekBlok = '') {
   const used = usedTitles.slice(-100).map((t) => `- ${t}`).join('\n') || '(henüz yok)';
   const sonBaslar = [...new Set(usedTitles.slice(-4).map((t) => t.split(/\s+/)[0]))].join(', ');
   return askJson({
@@ -50,6 +50,7 @@ ${JSON.stringify(analysis, null, 2)}
 Daha önce yapılan videolar (bunları ve çok benzerlerini tekrar etme):
 ${used}
 
+${ekBlok}
 ${siradaki ? `ÖNCEDEN DUYURULDU: Bir önceki videonun sonunda izleyicilere "Sıradaki hikâye: ${siradaki}" diye söz verildi. Bu videonun konusu MUTLAKA bu olsun ve başlık bu soruyla (aynı ya da çok yakın kelimelerle) başlasın.\n` : ''}
 ${performans()}
 SESLENDİRME DUYGUSU: Her sahneye "ton" alanı yaz (İngilizce, 2-4 kelime). Anlatıcı o sahneyi bu duyguyla okur; cümlenin anlamına göre seç:

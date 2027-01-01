@@ -7,6 +7,7 @@ import { sendJob, sendError } from '../src/mailer.mjs';
 import { analyzeReference } from './analyze.mjs';
 import { writeViralScript, factCheckViral } from './writer.mjs';
 import { buildFromScript } from './build.mjs';
+import { diziTalimati, diziIlerlet } from './dizi.mjs';
 
 /*
  * Viral Üretici: referanslar/ klasöründeki videoların tarzında, aynı konu alanında özgün video üretir.
@@ -97,8 +98,10 @@ const stages = {
     const s = state();
     if (s.skip) return;
     const SIRADAKI = path.join(ROOT, 'viral', 'data', 'siradaki.json');
-    const duyurulan = readJson(SIRADAKI, {}).baslik || '';
-    const draft = await writeViralScript(s.analysis, readJson(TITLES_FILE, []), duyurulan);
+    const dizi = await diziTalimati(readJson(TITLES_FILE, []));
+    if (dizi.d) log(`Dizi bölümü: ${dizi.d.plan.ad} ${dizi.n}/${dizi.toplam}`);
+    const duyurulan = dizi.d ? '' : readJson(SIRADAKI, {}).baslik || '';
+    const draft = await writeViralScript(s.analysis, readJson(TITLES_FILE, []), duyurulan, dizi.blok);
     log(`Senaryo: ${draft.title}`);
     const checked = await factCheckViral(draft);
     const script = checked.script ?? draft;
@@ -112,6 +115,7 @@ const stages = {
       sonSahne.narration = `${String(sonSahne.narration).trim()} ${tanitim}`;
       if (sonSahne.ton) sonSahne.ton = `${sonSahne.ton}, then warm and inviting for the last sentence`;
     }
+    diziIlerlet(dizi, script);
     if (script.sonraki) writeJson(SIRADAKI, { baslik: String(script.sonraki).replace(/\s*#\S+/g, '').trim(), duyuran: script.title, tarih: new Date().toISOString() });
     const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
     const id = `viral-${stamp}-${slugify(script.title || 'video')}`;

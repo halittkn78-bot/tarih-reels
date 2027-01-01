@@ -18,3 +18,4 @@ const gorseller = [...new Set([...read(path.join(D, 'kullanilan-gorseller.json')
 fs.writeFileSync(path.join(D, 'kullanilan-gorseller.json'), JSON.stringify(gorseller, null, 1));
 // Sıradaki hikâye duyurusu: bu çalıştırmanın yazdığı en güncel olandır
 if (fs.existsSync(path.join(backup, 'siradaki.json'))) fs.copyFileSync(path.join(backup, 'siradaki.json'), path.join(D, 'siradaki.json'));
+if (fs.existsSync(path.join(backup, 'dizi.json'))) fs.copyFileSync(path.join(backup, 'dizi.json'), path.join(D, 'dizi.json'));
