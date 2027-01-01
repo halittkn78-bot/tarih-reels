@@ -1,4 +1,12 @@
 {
  "aktif": true,
- "istendi": "2027-01-01"
+ "bolum": 0,
+ "gecmis": [],
+ "plan": {
+  "ad": "Nenemin Kilitli Sandığı",
+  "anlatici": "kadin",
+  "karakterler": "Anlatıcı: 10 yaşında meraklı bir kız (hikâyeyi yetişkin olarak geriye dönüp anlatıyor). Nenesi: dışarıdan sert görünen ama çok şefkatli yaşlı bir kadın, sandığın anahtarı hep boynunda. Annesi: yorgun, çok çalışan bir kadın.",
+  "baslangic": "Nenem ahşap sandığının anahtarını boynundan hiç çıkarmazdı. Her cuma gecesi herkes uyuyunca sandığı açıp içinden bir şey alır, sabah ezanından önce evden çıkıp dönerdi. Sandıkta ne vardı, nenem her cuma gecesi nereye gidiyordu?",
+  "toplam": 5
+ }
 }
