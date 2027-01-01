@@ -189,15 +189,18 @@ const Outro = ({ scene, pop, handle }) => (
   <div style={{ marginTop: 260, textAlign: 'center', transform: `scale(${0.9 + pop * 0.1})`, opacity: pop }}>
     <div style={heading(90)}>{scene.heading || 'Tarihten bir sayfa daha'}</div>
     {/* Etkileşim çağrıları: sadece ekranda (seslendirilmez) */}
-    <div style={{ ...sub, marginTop: 36, color: GOLD, fontWeight: 800, fontSize: 48 }}>Cevabını yorumlara yaz</div>
-    <div style={{ ...sub, marginTop: 22, color: PAPER, fontWeight: 800, fontSize: 44 }}>{scene.paylas || 'Bunu bilmeyen birine gönder'}</div>
+    {/* Dizi oylamasında bu satırlar yerine aşağıdaki A/B kutusu var (altyazıyla çakışmasın diye kısa tutulur) */}
+    {scene.secenekA ? null : (<>
+      <div style={{ ...sub, marginTop: 36, color: GOLD, fontWeight: 800, fontSize: 48 }}>Cevabını yorumlara yaz</div>
+      <div style={{ ...sub, marginTop: 22, color: PAPER, fontWeight: 800, fontSize: 44 }}>{scene.paylas || 'Bunu bilmeyen birine gönder'}</div>
+    </>)}
     <div style={{
       display: 'inline-block', marginTop: 40, padding: '24px 56px', borderRadius: 60,
       background: GOLD, color: INK, fontFamily: SANS, fontWeight: 800, fontSize: 44,
     }}>Beğen ve takip et</div>
     {handle ? <div style={{ ...sub, marginTop: 28, color: PAPER, fontWeight: 800 }}>@{handle}</div> : null}
     {scene.secenekA ? (
-      <div style={{ marginTop: 48, padding: '20px 34px', border: `3px solid ${GOLD}`, borderRadius: 18, maxWidth: 880, marginLeft: 'auto', marginRight: 'auto' }}>
+      <div style={{ marginTop: 30, padding: '18px 30px', border: `3px solid ${GOLD}`, borderRadius: 18, maxWidth: 880, marginLeft: 'auto', marginRight: 'auto' }}>
         <div style={{ ...sub, color: GOLD, fontWeight: 800, fontSize: 36, letterSpacing: 2 }}>SEN KARAR VER</div>
         <div style={{ ...sub, color: PAPER, fontWeight: 700, fontSize: 42, marginTop: 14 }}>A: {scene.secenekA}</div>
         <div style={{ ...sub, color: PAPER, fontWeight: 700, fontSize: 42, marginTop: 8 }}>B: {scene.secenekB}</div>
