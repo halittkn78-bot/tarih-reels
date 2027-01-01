@@ -56,7 +56,7 @@ ${d.gecmis?.length ? `Şimdiye kadar: ${d.gecmis.map((g) => `B${g.bolum}: ${g.me
 ${secimMetni}
 - "title" ve "youtubeTitle" "${d.plan.ad} | Bölüm ${n}" ile başlasın, ardından kişiyle başlayan kısa bir merak sorusu gelsin. Altın şablon ve "kazanan formül" bu dizide sadece üslup için örnektir; hikâye özgün olsun.
 - UZUNLUK: Bu bölüm normal videolardan UZUN olsun: toplam 95-115 kelime, 7-8 sahne (yaklaşık 50-58 saniye). Olayları acele etmeden, ayrıntı ve duyguyla anlat; ama her sahne yeni bir bilgi ya da gerilim eklesin, boş cümle olmasın. (Genel kuraldaki kelime sınırı bu dizi için GEÇERSİZ.)
-- İlk sahne heading'i kişiyle başlayan merak sorusu olsun.${n > 1 ? ' İkinci cümle önceki bölümü TEK kısa cümleyle hatırlatsın.' : ''}
+- İlk sahne heading'i kişiyle başlayan, SOMUT bir sayı, nesne ya da risk içeren merak cümlesi/sorusu olsun (örn. "Nenem her cuma 1 altın götürürdü", "Sandıkta 40 yıllık bir sır vardı"); ekranda dizi adı ve bölüm rozeti zaten yazıyor, heading'de tekrar etme.${n > 1 ? ' İkinci cümle önceki bölümü TEK kısa cümleyle hatırlatsın.' : ''}
 ${son
   ? `- Bu SON bölüm: ana gizemi çöz, ağır ve duygusal finali ver, döngü cümlesiyle bitir. "secenekA"/"secenekB" YAZMA. "sonraki" alanına yeni, bağımsız bir hikâye başlığı yaz.`
   : `- Bu bölümde gizemi ÇÖZME. Bölüm, anlatıcının iki yol arasında kaldığı gerçek bir ikilemle bitsin.

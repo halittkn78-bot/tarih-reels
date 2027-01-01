@@ -114,6 +114,9 @@ export async function buildFromScript(script, dir, meta) {
   // Telifsiz fon müziği
   const music = process.env.FON_MUZIGI === '0' ? null : await muzik(dir, scenes.reduce((a, s) => a + s.frames, 0) / FPS, 'duygusal');
   const handle = (process.env.VIRAL_INSTAGRAM_HANDLE || '').replace(/^@/, '');
+  // Dizi bölümü: ilk karede dizi adı ve bölüm rozeti
+  const dz = String(script.title || '').match(/^(.+?)\s*\|\s*Bölüm\s*(\d+)/i);
+  if (dz && scenes[0]) scenes[0].dizi = { ad: dz[1].trim(), bolum: Number(dz[2]) };
   // Son sahnede 'Sıradaki hikâye' duyurusu
   const son = scenes[scenes.length - 1];
   if (son && script.secenekA && script.secenekB) { son.secenekA = script.secenekA; son.secenekB = script.secenekB; }
