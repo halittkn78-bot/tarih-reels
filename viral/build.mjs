@@ -29,7 +29,7 @@ export async function buildFromScript(script, dir, meta) {
   }
 
   const scenes = [];
-  startImageBudget(8);
+  startImageBudget(12);
   const credits = [];
   const secilenler = [];
   for (const [i, s] of script.scenes.entries()) {
@@ -52,7 +52,7 @@ export async function buildFromScript(script, dir, meta) {
         const kelime = String(s.narration || '').split(/\s+/).filter(Boolean).length;
         if (i > 0 && kelime >= 8 && scene.type !== 'outro') {
           const img2 = await findImage(s.imageQuery2 || s.imageQuery, path.join(dir, `image-${i}b`), s.narration, { foto: true }).catch(() => null);
-          if (img2) { scene.image2 = path.basename(img2.file); secilenler.push(img2.title); }
+          if (img2) { scene.image2 = path.basename(img2.file); secilenler.push(img2.title); credits.push(img2.credit); }
         }
         scene.credit = img.credit;
         credits.push(img.credit);
