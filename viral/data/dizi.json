@@ -1,6 +1,6 @@
 {
   "aktif": true,
-  "bolum": 2,
+  "bolum": 3,
   "gecmis": [
     {
       "bolum": 1,
@@ -17,6 +17,14 @@
       "secenekA": "Eve koşup sandığı aç",
       "secenekB": "Nenemin karşısına çık",
       "secim": "A"
+    },
+    {
+      "bolum": 3,
+      "baslik": "Nenemin Kilitli Sandığı | Bölüm 3: Nenem benden ne saklıyordu?",
+      "metin": "Nenem sandıkta bir tek benimkine dokunmamıştı. Onun çarşıda yalvardığını duyunca eve koştum, anahtar hâlâ cebimdeydi. Annem uyuyordu. Kilidi çevirdim, kapak öyle bir gıcırdadı ki nefesim kesildi. Koca sandık neredeyse bomboştu! Ne işlemeli örtüler kalmıştı, ne de nenemin bilezikleri. Yalnız dipte, üstüne adım işlenmiş bir mendil duruyordu. İçinde, doğduğumda bana takılan küçük altın vardı. Altında bir kâğıt buldum. Üstünde annemin adı, altında tek satır: 'Cumartesi son gün.' Cumartesi, bugündü! Tam o sırada bahçe kapısı gıcırdadı. Nenem altını almaya dönmüş olmalıydı. Aynı anda annem seslendi:",
+      "secenekA": "Anneme altını ve kâğıdı göster",
+      "secenekB": "Sandığı kapat, nenemin sırrını sakla",
+      "secim": null
     }
   ],
   "plan": {
