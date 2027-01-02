@@ -157,7 +157,7 @@ export async function geminiNarration(text, outFile, deneme = 0) {
       // Anlatım fazla yavaşsa (saniyede 1,6 kelimeden az) bir kez yeniden dene, olmazsa hızlandır
       const epik = env('GEMINI_STYLE', 'belgesel') === 'epik';
       // Epik tarih anlatımı daha ağır ve tok kalsın (saniyede ~1,75 kelime)
-      const sinir = epik ? kelime * 0.72 + 2 : kelime * 0.62 + 2;
+      const sinir = epik ? kelime * 0.72 + 2 : kelime * 0.55 + 2; // duygusal: saniyede ~1,8 kelimeden yavaşsa
       if (kelime > 10 && sure > sinir) {
         console.log(`Anlatım fazla yavaş (${sure.toFixed(1)} sn / ${kelime} kelime)`);
         if (deneme === 0) {
@@ -167,13 +167,24 @@ export async function geminiNarration(text, outFile, deneme = 0) {
           if (ikinci <= sure) { fs.unlinkSync(yedek); return ikinci; }
           fs.renameSync(yedek, outFile);
         }
-        const hedef = epik ? kelime / 1.6 + 1 : kelime / 2.0 + 1;
+        const hedef = epik ? kelime / 1.6 + 1 : kelime / 2.1 + 1;
         const oran = Math.min(epik ? 1.12 : 1.35, sure / hedef);
         const gecici = outFile.replace(/\.wav$/, '-hizli.wav');
         execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', outFile, '-filter:a', `atempo=${oran.toFixed(3)}`, gecici]);
         fs.renameSync(gecici, outFile);
         const yeni = wavDuration(fs.readFileSync(outFile));
         console.log(`Anlatım ${oran.toFixed(2)}x hızlandırıldı: ${yeni.toFixed(1)} sn`);
+        return yeni;
+      }
+      // Fazla hızlıysa (saniyede ~2,6 kelimeden hızlı) hafifçe yavaşlat: ne koşturmaca ne ağırlık
+      const altSinir = epik ? kelime * 0.5 : kelime * 0.38;
+      if (kelime > 10 && sure < altSinir) {
+        const oran = Math.max(0.88, sure / (kelime / 2.2));
+        const gecici = outFile.replace(/\.wav$/, '-yavas.wav');
+        execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', outFile, '-filter:a', `atempo=${oran.toFixed(3)}`, gecici]);
+        fs.renameSync(gecici, outFile);
+        const yeni = wavDuration(fs.readFileSync(outFile));
+        console.log(`Anlatım fazla hızlıydı, ${oran.toFixed(2)}x yavaşlatıldı: ${yeni.toFixed(1)} sn`);
         return yeni;
       }
       return sure;
