@@ -13,7 +13,7 @@ export function diziDurumu() {
 async function planYaz(oncekiBasliklar) {
   const plan = await askJson({
     model: env('SCRIPT_MODEL', 'sonnet'),
-    system: 'Sen duygusal kısa video dizileri yazan bir senaristsin. Sadece geçerli JSON döndürürsün.',
+    system: 'Sen merak uyandıran, absürt fikirli kısa video dizileri yazan bir senaristsin. Sadece geçerli JSON döndürürsün.',
     prompt: `YouTube Shorts için Türkçe, ÖZGÜN, duygusal ve merak uyandıran bir hikâye dizisinin başlangıcını kur.
 Dizi 5 bölüm sürecek; her bölümün sonunda izleyicilere iki seçenek sorulacak ve hikâye onların seçimine göre devam edecek.
 Birinci ağızdan anlatılsın; herkesin kendini koyabileceği tanıdık bir dünyada geçsin (aile, mahalle, okul, iş, komşuluk).
@@ -54,17 +54,18 @@ Dizi: "${d.plan.ad}" — Bölüm ${n}/${toplam}. Anlatıcı: ${d.plan.anlatici}.
 Çıkış noktası: ${d.plan.baslangic}
 ${d.gecmis?.length ? `Şimdiye kadar: ${d.gecmis.map((g) => `B${g.bolum}: ${g.metin}${g.secim ? ` (izleyici seçimi: ${g.secim})` : ''}`).join(' / ')}` : 'Bu ilk bölüm: karakteri ve ana gizemi tanıt.'}
 ${secimMetni}
-- "title" ve "youtubeTitle" "${d.plan.ad} | Bölüm ${n}" ile başlasın, ardından kişiyle başlayan kısa bir merak sorusu gelsin. Altın şablon ve "kazanan formül" bu dizide sadece üslup için örnektir; hikâye özgün olsun.
+- "title" ve "youtubeTitle" MERAK CÜMLESİYLE başlasın (kişiyle başlayan, somut sayı/absürt ayrıntı içeren, en fazla 7 kelime), SONRA " | ${d.plan.ad} #${n}" gelsin (örn. "Dedemin 48 milyon adımı vardı | ${d.plan.ad} #${n}"). "Bölüm" kelimesini başlığa YAZMA: Shorts akışında "Bölüm 3" gören yeni izleyici kaydırıyor; her bölüm tek başına izlenebilir görünmeli. Altın şablon ve "kazanan formül" bu dizide sadece üslup için örnektir; hikâye özgün olsun.
 - UZUNLUK: Bu bölüm normal videolardan UZUN olsun: toplam 95-115 kelime, 7-8 sahne (yaklaşık 50-58 saniye). Olayları acele etmeden, ayrıntı ve duyguyla anlat; ama her sahne yeni bir bilgi ya da gerilim eklesin, boş cümle olmasın. (Genel kuraldaki kelime sınırı bu dizi için GEÇERSİZ.)
-- İlk sahne heading'i kişiyle başlayan, SOMUT bir sayı, nesne ya da risk içeren merak cümlesi/sorusu olsun (örn. "Nenem her cuma 1 altın götürürdü", "Sandıkta 40 yıllık bir sır vardı"); ekranda dizi adı ve bölüm rozeti zaten yazıyor, heading'de tekrar etme.${n > 1 ? ' İkinci cümle önceki bölümü TEK kısa cümleyle hatırlatsın.' : ''}
+- İlk sahne heading'i kişiyle başlayan, SOMUT bir sayı, nesne ya da risk içeren merak cümlesi/sorusu olsun (örn. "Nenem her cuma 1 altın götürürdü", "Sandıkta 40 yıllık bir sır vardı"); ekranda dizi adı küçük etiket olarak zaten yazıyor, heading'de tekrar etme. Yeni gelen izleyici önceki bölümleri bilmeden de bu cümleyle merak etsin.${n > 1 ? ' İkinci cümle önceki bölümü TEK kısa cümleyle hatırlatsın.' : ''}
 ${son
   ? `- Bu SON bölüm: ana gizemi çöz, ağır ve duygusal finali ver, döngü cümlesiyle bitir. "secenekA"/"secenekB" YAZMA. "sonraki" alanına yeni, bağımsız bir hikâye başlığı yaz.`
   : `- Bu bölümde gizemi ÇÖZME. Bölüm, anlatıcının iki yol arasında kaldığı gerçek bir ikilemle bitsin.
 - JSON'a "secenekA" ve "secenekB" ekle: iki seçenek, her biri 3-6 kelime, ikisi de mantıklı ve merak uyandırıcı olsun (örn. "Sandığı gizlice aç" / "Nenemle yüzleş").
 - Son sahnenin seslendirmesi ikilemi anlatan kısa cümle olsun; oy çağrısını YAZMA, sistem ekleyecek.
-- "sonraki" alanına "${d.plan.ad} | Bölüm ${n + 1}" yaz.
+- "sonraki" alanına "${d.plan.ad} #${n + 1}" yaz.
 - "sabitYorum": "Hikâyenin devamını sen belirle: A mı, B mi? Sadece harfi yaz 👇" gibi olsun; outro heading'i "Sen olsan ne yapardın?" olsun.`}
-- SES: Duygu ile heyecan birlikte olsun. Her bölümde en az iki gerilim/heyecan anı olsun ve bu sahnelerin "ton" alanı buna uysun (örn. "tense, suspenseful", "excited, breathless", "shocked, urgent"); duygulu anlarda "emotional, voice breaking", sırlarda "whispering, secretive". Son ikilem sahnesi "tense, torn, urgent" olsun.
+- TÜR: ${d.plan.tur || 'duygusal ve merak uyandırıcı'}. Her bölüm absürt dünyanın yeni ve şaşırtıcı bir kuralını ya da sonucunu göstersin (somut sayılarla); izleyici "bu dünyada ben olsam ne olurdu?" diye düşünsün.
+- SES: Merak ve heyecan önde, duygu dozunda olsun. Her bölümde en az iki gerilim/heyecan anı olsun ve bu sahnelerin "ton" alanı buna uysun (örn. "tense, suspenseful", "excited, breathless", "shocked, urgent"); duygulu anlarda "emotional, voice breaking", sırlarda "whispering, secretive". Son ikilem sahnesi "tense, torn, urgent" olsun.
 - "anlatici" alanı "${d.plan.anlatici}" olsun.
 `;
   return { blok, d, n, toplam };

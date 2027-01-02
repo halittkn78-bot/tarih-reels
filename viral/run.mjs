@@ -119,6 +119,7 @@ const stages = {
       sonSahne.narration = `${String(sonSahne.narration).trim()} ${tanitim}`;
       if (sonSahne.ton) sonSahne.ton = `${sonSahne.ton}, then warm and inviting for the last sentence`;
     }
+    if (dizi.d) script.dizi = { ad: dizi.d.plan.ad, bolum: dizi.n };
     diziIlerlet(dizi, script);
     if (script.sonraki) writeJson(SIRADAKI, { baslik: String(script.sonraki).replace(/\s*#\S+/g, '').trim(), duyuran: script.title, tarih: new Date().toISOString() });
     const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');

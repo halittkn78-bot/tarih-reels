@@ -1,37 +1,13 @@
 {
   "aktif": true,
-  "bolum": 3,
-  "gecmis": [
-    {
-      "bolum": 1,
-      "baslik": "Nenemin Kilitli Sandığı | Bölüm 1: Nenem cuma geceleri nereye giderdi?",
-      "metin": "Nenem cuma geceleri nereye giderdi? Sandığının anahtarını boynundan hiç çıkarmaz, uyurken bile avucunda sıkı sıkı tutardı. On yaşındaydım. Bir kez dokunacak oldum, elime vurdu: 'O sandığa yaklaşma!' Sonra gizlice ağladığını duydum. Bir cuma gecesi gıcırtıyla uyandım. Nenem sandıktan beze sarılı bir şey çıkarıp koynuna sakladı. Fısıldıyordu: 'Bu hafta da yetişsin Allah'ım. Kızım duyarsa kahrolur.' Kızım dediği, yorgunluktan uyuyakalan annemdi. Sabah ezanından önce kapı kapandı. Pencereye koştum. O hasta dizleriyle, karanlıkta neredeyse koşuyordu. Arkamı döndüğümde donakaldım. Anahtar sandığın ü",
-      "secenekA": "Sandığı gizlice aç",
-      "secenekB": "Nenemin peşinden git",
-      "secim": null
-    },
-    {
-      "bolum": 2,
-      "baslik": "Nenemin Kilitli Sandığı | Bölüm 2: Nenem kime yalvarıyordu?",
-      "metin": "Nenem o kapıda kime yalvarıyordu? Cuma gecesi sandıktan bir bohça alıp evden çıkmıştı. Anahtar ise sandığın üstünde kalmıştı! Elim titredi. Açmadım; anahtarı cebime atıp peşinden fırladım. Nenem camiye sapmadı. Dizlerini tuta tuta çarşıya indi, kepengi yarı kapalı bir dükkânın arka kapısını çaldı. Bohçayı yaşlı bir adama uzattı. Adam içine baktı, başını iki yana salladı: 'Teyze, bu yetmez.' O sert nenem, hayatımda ilk kez birinin önünde boynunu büktü. 'Ne olur,' dedi, 'kızımın haberi olmasın.' Adam sordu: 'Sandıkta başka bir şey kaldı mı?' Nenem uzun uzun sustu. 'Bir tek şey,' dedi. 'O da toru",
-      "secenekA": "Eve koşup sandığı aç",
-      "secenekB": "Nenemin karşısına çık",
-      "secim": "A"
-    },
-    {
-      "bolum": 3,
-      "baslik": "Nenemin Kilitli Sandığı | Bölüm 3: Nenem benden ne saklıyordu?",
-      "metin": "Nenem sandıkta bir tek benimkine dokunmamıştı. Onun çarşıda yalvardığını duyunca eve koştum, anahtar hâlâ cebimdeydi. Annem uyuyordu. Kilidi çevirdim, kapak öyle bir gıcırdadı ki nefesim kesildi. Koca sandık neredeyse bomboştu! Ne işlemeli örtüler kalmıştı, ne de nenemin bilezikleri. Yalnız dipte, üstüne adım işlenmiş bir mendil duruyordu. İçinde, doğduğumda bana takılan küçük altın vardı. Altında bir kâğıt buldum. Üstünde annemin adı, altında tek satır: 'Cumartesi son gün.' Cumartesi, bugündü! Tam o sırada bahçe kapısı gıcırdadı. Nenem altını almaya dönmüş olmalıydı. Aynı anda annem seslendi:",
-      "secenekA": "Anneme altını ve kâğıdı göster",
-      "secenekB": "Sandığı kapat, nenemin sırrını sakla",
-      "secim": null
-    }
-  ],
+  "bolum": 0,
+  "gecmis": [],
   "plan": {
-    "ad": "Nenemin Kilitli Sandığı",
-    "anlatici": "kadin",
-    "karakterler": "Anlatıcı: 10 yaşında meraklı bir kız (hikâyeyi yetişkin olarak geriye dönüp anlatıyor). Nenesi: dışarıdan sert görünen ama çok şefkatli yaşlı bir kadın, sandığın anahtarı hep boynunda. Annesi: yorgun, çok çalışan bir kadın.",
-    "baslangic": "Nenem ahşap sandığının anahtarını boynundan hiç çıkarmazdı. Her cuma gecesi herkes uyuyunca sandığı açıp içinden bir şey alır, sabah ezanından önce evden çıkıp dönerdi. Sandıkta ne vardı, nenem her cuma gecesi nereye gidiyordu?",
+    "ad": "Adım Zengini",
+    "tur": "absürt, merak uyandırıcı, hafif duygusal; bir sabah dünyanın kuralı değişiyor",
+    "anlatici": "erkek",
+    "karakterler": "Anlatıcı: 24 yaşında, evden çıkmayı sevmeyen, parası hep kıt bir genç. Dedesi: 40 yıl köy köy yürüyerek mektup dağıtmış emekli postacı, az konuşan, hep eski ayakkabılarını boyayan biri. Annesi: dedeyi 'boşuna yürüdün o kadar' diye hep azarlayan kadın.",
+    "baslangic": "Bir sabah dünyadaki bütün paralar silindi; herkesin serveti artık hayatı boyunca attığı adım sayısıydı. Haberlere göre dünyanın en zengini 90 milyon adımlı bir maratoncuydu. Benim adım sayım 3 milyondu… ama telefonuma gelen bildirimde dedemin adım sayısı 148 milyon yazıyordu ve dedem o sabahtan beri ortada yoktu.",
     "toplam": 5
   }
 }

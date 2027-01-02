@@ -116,7 +116,8 @@ export async function buildFromScript(script, dir, meta) {
   const handle = (process.env.VIRAL_INSTAGRAM_HANDLE || '').replace(/^@/, '');
   // Dizi bölümü: ilk karede dizi adı ve bölüm rozeti
   const dz = String(script.title || '').match(/^(.+?)\s*\|\s*Bölüm\s*(\d+)/i);
-  if (dz && scenes[0]) scenes[0].dizi = { ad: dz[1].trim(), bolum: Number(dz[2]) };
+  if (script.dizi?.ad && scenes[0]) scenes[0].dizi = { ad: script.dizi.ad, bolum: script.dizi.bolum, kucuk: true };
+  else if (dz && scenes[0]) scenes[0].dizi = { ad: dz[1].trim(), bolum: Number(dz[2]) };
   // Son sahnede 'Sıradaki hikâye' duyurusu
   const son = scenes[scenes.length - 1];
   if (son && script.secenekA && script.secenekB) { son.secenekA = script.secenekA; son.secenekB = script.secenekB; }

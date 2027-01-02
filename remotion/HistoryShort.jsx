@@ -142,10 +142,12 @@ const benzer = (a, b) => {
   return x.length > 0 && x.filter((w) => y.has(w)).length / x.length >= 0.6;
 };
 
-const Hook = ({ scene, pop }) => (
-  <div style={{ marginTop: scene.dizi ? -120 : -20, transform: `scale(${0.85 + pop * 0.15})`, opacity: pop }}>
-    {/* Dizi bölümlerinde kapak gibi: kocaman dizi adı + BÖLÜM rozeti (kaydırırken dizi tanınsın) */}
-    {scene.dizi ? (
+const Hook = ({ scene, pop }) => {
+  const buyuk = scene.dizi && !scene.dizi.kucuk;
+  return (
+  <div style={{ marginTop: buyuk ? -120 : -20, transform: `scale(${0.85 + pop * 0.15})`, opacity: pop }}>
+    {/* Eski dizi kapağı: kocaman dizi adı + BÖLÜM rozeti */}
+    {buyuk ? (
       <div style={{ textAlign: 'center', marginBottom: 26 }}>
         <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: 112, lineHeight: 1.0, color: GOLD, textTransform: 'uppercase', letterSpacing: 2,
           WebkitTextStroke: '3px #1a120a', textShadow: '0 8px 0 #1a120a, 0 0 40px rgba(0,0,0,0.9)' }}>{scene.dizi.ad}</div>
@@ -153,12 +155,20 @@ const Hook = ({ scene, pop }) => (
           fontFamily: SANS, fontWeight: 900, fontSize: 46, letterSpacing: 3, boxShadow: '0 6px 20px rgba(0,0,0,0.7)' }}>{scene.dizi.bolum}. BÖLÜM</div>
       </div>
     ) : null}
+    {/* Yeni dizi etiketi: küçük, merak cümlesi ön planda (yeni izleyici kaydırmasın) */}
+    {scene.dizi?.kucuk ? (
+      <div style={{ textAlign: 'center', marginBottom: 22 }}>
+        <div style={{ display: 'inline-block', padding: '8px 26px', borderRadius: 999, background: 'rgba(0,0,0,0.6)', border: `3px solid ${GOLD}`, color: GOLD,
+          fontFamily: SANS, fontWeight: 900, fontSize: 38, letterSpacing: 2 }}>{scene.dizi.ad} #{scene.dizi.bolum}</div>
+      </div>
+    ) : null}
     {/* Soru üst kısımda: yüz ekranın ortasında açıkça görünsün */}
-    <div style={{ ...heading(scene.dizi ? 78 : 108), lineHeight: 1.08, textShadow: '0 6px 14px rgba(0,0,0,0.95), 0 0 60px rgba(0,0,0,0.8)' }}>{scene.heading}</div>
+    <div style={{ ...heading(buyuk ? 78 : 108), lineHeight: 1.08, textShadow: '0 6px 14px rgba(0,0,0,0.95), 0 0 60px rgba(0,0,0,0.8)' }}>{scene.heading}</div>
     <div style={{ width: 160 * pop, height: 8, background: GOLD, margin: '30px auto 0' }} />
     {scene.sub ? <div style={{ ...sub, marginTop: 30 }}>{scene.sub}</div> : null}
   </div>
-);
+  );
+};
 
 const DateBlock = ({ scene, pop }) => {
   const frame = useCurrentFrame();
