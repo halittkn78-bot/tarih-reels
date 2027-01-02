@@ -1,5 +1,5 @@
 {
-  "aktif": true,
+  "aktif": false,
   "bolum": 1,
   "gecmis": [
     {
@@ -18,5 +18,6 @@
     "karakterler": "Anlatıcı: 27 yaşında, gece vardiyasında çalışan sıradan bir genç; gündüz uyur, pek bir yere gitmez, maaşı ayın 5'ine zor yeter. Annesi: oğlunun gece işinden hep endişelenen kadın. Dünyanın en zengini: 100 milyon adımlı ünlü bir ultra maratoncu (kurgu karakter).",
     "baslangic": "Bir sabah dünyadaki bütün paralar silindi; herkesin serveti artık hayatı boyunca attığı adım sayısıydı. Haberlere göre dünyanın en zengini 100 milyon adımlı bir maratoncuydu. Gece vardiyasından dönüp telefonuma baktığımda benim adım sayım 5 MİLYAR yazıyordu… ve ben bu adımları nerede attığımı hatırlamıyordum. Ana gizem: bu 5 milyar adım nereden geldi, ve herkes neden bir anda beni arıyor?",
     "toplam": 5
-  }
+  },
+  "durduruldu": "2027-01-02"
 }
