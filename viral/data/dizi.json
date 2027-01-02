@@ -1,7 +1,16 @@
 {
   "aktif": true,
-  "bolum": 0,
-  "gecmis": [],
+  "bolum": 1,
+  "gecmis": [
+    {
+      "bolum": 1,
+      "baslik": "Gece işçisinin 5 milyar adımı vardı | Adım Zengini #1",
+      "metin": "Gece işçisinin beş milyar adımı vardı. O işçi bendim. Maaşım ayın beşine zor yeterdi. Ama o sabah bütün paralar silinmişti. Artık herkesin serveti, hayatı boyunca attığı adımdı. Haberlerde dünyanın en zengini vardı: yüz milyon adımlı bir maratoncu. Bende onun tam elli katı yazıyordu. Bakkaldan ekmek aldım, ekrandan kırk adım düştü. Bakkal rakamı görünce dizlerinin üstüne çöktü. Hesap yaptım. Bu sayı, doğduğum günden beri her gün yaklaşık yarım milyon adım demekti. Oysa ben işten eve bile otobüsle dönüyordum. Telefonum susmuyordu. Annem ağlayarak yalvardı: 'Oğlum, kim ararsa arasın, sakın açma.",
+      "secenekA": "Bilinmeyen numarayı hemen ara",
+      "secenekB": "Annemi dinle, telefonu kapat",
+      "secim": null
+    }
+  ],
   "plan": {
     "ad": "Adım Zengini",
     "tur": "absürt, merak uyandırıcı, heyecanlı; bir sabah dünyanın kuralı değişiyor ve sıradan bir gece işçisi bir anda dünyanın en zengini oluyor",
